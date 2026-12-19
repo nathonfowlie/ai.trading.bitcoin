@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+
+# Bot runtime artefacts (regenerable; never commit trade journals or state)
+state/
+journal/
+reports/
+backtest/
+*.jsonl
+
+# Keep the bundled sample fixture tracked (it lives under bot/data/)
+!bot/data/*.json

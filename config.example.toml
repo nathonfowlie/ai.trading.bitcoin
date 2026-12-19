@@ -1,0 +1,68 @@
+# =============================================================================
+# bitcoin-trading-bot v1 — example configuration
+# =============================================================================
+# Copy to config.toml and adjust.  All paths are resolved relative to this
+# file's directory.  Every setting is optional; the values below are the
+# defaults.
+#
+# v1 is PAPER TRADING ONLY: no real orders, no exchange API keys, no money
+# moves.  The bot trades only the owner's own funds (personal-use path under
+# ASIC INFO 225) and journals every event for ATO record keeping.
+# =============================================================================
+
+[feed]
+# auto                 = try Independent Reserve live data, fall back to the
+#                        bundled sample feed when the network is unavailable
+#                        (the switch is journaled)
+# sample               = bundled synthetic fixture only (offline / tests)
+# independent_reserve  = live only; fail loudly instead of falling back
+source = "auto"
+
+# Independent Reserve public API (no auth).  Bitcoin is coded "Xbt" on this
+# exchange (historical, not BTC); the AUD code is discovered at runtime via
+# GetValidSecondaryCurrencyCodes.
+base_url = "https://api.independentreserve.com"
+primary = "Xbt"
+secondary = "Aud"
+
+timeout_s = 10.0            # per-request timeout
+max_retries = 3             # retries per request before giving up
+backoff_s = 0.5             # initial retry backoff (doubles each attempt)
+min_request_interval_s = 0.25  # simple rate limit between requests
+
+# sample_path = "bot/data/sample_feed.json"  # default: bundled fixture
+
+[strategy]
+# sma_cross = short/long simple-moving-average crossover (the demo strategy)
+# dca       = buy a fixed AUD amount on a schedule
+type = "sma_cross"
+
+[strategy.params]
+fast = 5                    # short SMA window (ticks)
+slow = 20                   # long SMA window (ticks)
+order_size_aud = 250.0      # AUD to buy on a golden cross (sell = full balance)
+
+# --- dca alternative (comment the [strategy] block above and use this) ------
+# type = "dca"
+# [strategy.params]
+# amount_aud = 100.0        # AUD per buy
+# interval_seconds = 3600   # seconds between buys
+
+[risk]
+# Conservative defaults.  Every rejection is journaled with its reason.
+max_order_size_aud = 500.0          # largest single order
+max_total_position_aud = 5000.0     # largest total BTC position value
+max_daily_realised_loss_aud = 500.0 # realised loss halts trading for the day
+max_open_orders = 10                # cap on open orders (v1 fills instantly)
+
+[paper]
+initial_cash_aud = 10000.0   # starting cash for a fresh portfolio
+fee_rate = 0.005             # 0.5% taker — Independent Reserve base tier
+fill_price = "last"          # fill at "last", "bid" or "ask"
+state_file = "state/portfolio.json"
+
+[journal]
+file = "journal/events.jsonl"  # append-only JSONL event log
+
+[run]
+interval_s = 60.0            # seconds between ticks in continuous mode

@@ -1,0 +1,5409 @@
+{
+ "note": "Synthetic sample market data for offline runs, backtests and tests. NOT a record of real Independent Reserve trades. Regenerate with scripts/make_sample_feed.py (deterministic, seed 42).",
+ "generated_by": "scripts/make_sample_feed.py",
+ "primary": "Xbt",
+ "secondary": "Aud",
+ "tick_interval_seconds": 60,
+ "ticks": [
+  {
+   "timestamp": "2026-12-01T00:00:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74244.75,
+   "bid": 74231.2,
+   "ask": 74258.3,
+   "volume_24h": 16.68
+  },
+  {
+   "timestamp": "2026-12-01T00:01:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74567.54,
+   "bid": 74543.61,
+   "ask": 74591.47,
+   "volume_24h": 22.12
+  },
+  {
+   "timestamp": "2026-12-01T00:02:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74886.57,
+   "bid": 74869.6,
+   "ask": 74903.54,
+   "volume_24h": 14.36
+  },
+  {
+   "timestamp": "2026-12-01T00:03:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75090.44,
+   "bid": 75078.01,
+   "ask": 75102.87,
+   "volume_24h": 20.06
+  },
+  {
+   "timestamp": "2026-12-01T00:04:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75309.58,
+   "bid": 75287.37,
+   "ask": 75331.79,
+   "volume_24h": 20.54
+  },
+  {
+   "timestamp": "2026-12-01T00:05:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75405.97,
+   "bid": 75393.44,
+   "ask": 75418.5,
+   "volume_24h": 21.07
+  },
+  {
+   "timestamp": "2026-12-01T00:06:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75424.31,
+   "bid": 75398.53,
+   "ask": 75450.09,
+   "volume_24h": 22.38
+  },
+  {
+   "timestamp": "2026-12-01T00:07:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75362.68,
+   "bid": 75347.45,
+   "ask": 75377.91,
+   "volume_24h": 15.87
+  },
+  {
+   "timestamp": "2026-12-01T00:08:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75332.38,
+   "bid": 75322.75,
+   "ask": 75342.01,
+   "volume_24h": 15.16
+  },
+  {
+   "timestamp": "2026-12-01T00:09:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75154.7,
+   "bid": 75128.08,
+   "ask": 75181.32,
+   "volume_24h": 21.24
+  },
+  {
+   "timestamp": "2026-12-01T00:10:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75019.98,
+   "bid": 75000.41,
+   "ask": 75039.55,
+   "volume_24h": 25.68
+  },
+  {
+   "timestamp": "2026-12-01T00:11:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74682.6,
+   "bid": 74666.65,
+   "ask": 74698.55,
+   "volume_24h": 20.62
+  },
+  {
+   "timestamp": "2026-12-01T00:12:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74544.87,
+   "bid": 74518.14,
+   "ask": 74571.6,
+   "volume_24h": 20.93
+  },
+  {
+   "timestamp": "2026-12-01T00:13:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74253.68,
+   "bid": 74230.56,
+   "ask": 74276.8,
+   "volume_24h": 14.55
+  },
+  {
+   "timestamp": "2026-12-01T00:14:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74112.33,
+   "bid": 74103.14,
+   "ask": 74121.52,
+   "volume_24h": 16.79
+  },
+  {
+   "timestamp": "2026-12-01T00:15:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74071.39,
+   "bid": 74061.74,
+   "ask": 74081.04,
+   "volume_24h": 17.34
+  },
+  {
+   "timestamp": "2026-12-01T00:16:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73944.72,
+   "bid": 73929.11,
+   "ask": 73960.33,
+   "volume_24h": 16.51
+  },
+  {
+   "timestamp": "2026-12-01T00:17:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73857.69,
+   "bid": 73844.39,
+   "ask": 73870.99,
+   "volume_24h": 25.24
+  },
+  {
+   "timestamp": "2026-12-01T00:18:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73807.63,
+   "bid": 73796.46,
+   "ask": 73818.8,
+   "volume_24h": 22.75
+  },
+  {
+   "timestamp": "2026-12-01T00:19:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73773.43,
+   "bid": 73762.44,
+   "ask": 73784.42,
+   "volume_24h": 18.55
+  },
+  {
+   "timestamp": "2026-12-01T00:20:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73995.42,
+   "bid": 73975.66,
+   "ask": 74015.18,
+   "volume_24h": 22.22
+  },
+  {
+   "timestamp": "2026-12-01T00:21:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74099.32,
+   "bid": 74073.17,
+   "ask": 74125.47,
+   "volume_24h": 23.31
+  },
+  {
+   "timestamp": "2026-12-01T00:22:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74221.0,
+   "bid": 74206.55,
+   "ask": 74235.45,
+   "volume_24h": 17.21
+  },
+  {
+   "timestamp": "2026-12-01T00:23:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74354.88,
+   "bid": 74342.74,
+   "ask": 74367.02,
+   "volume_24h": 25.31
+  },
+  {
+   "timestamp": "2026-12-01T00:24:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74500.58,
+   "bid": 74478.48,
+   "ask": 74522.68,
+   "volume_24h": 18.75
+  },
+  {
+   "timestamp": "2026-12-01T00:25:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74503.05,
+   "bid": 74475.16,
+   "ask": 74530.94,
+   "volume_24h": 19.51
+  },
+  {
+   "timestamp": "2026-12-01T00:26:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74513.4,
+   "bid": 74493.4,
+   "ask": 74533.4,
+   "volume_24h": 17.15
+  },
+  {
+   "timestamp": "2026-12-01T00:27:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74549.9,
+   "bid": 74529.37,
+   "ask": 74570.43,
+   "volume_24h": 24.77
+  },
+  {
+   "timestamp": "2026-12-01T00:28:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74418.06,
+   "bid": 74388.35,
+   "ask": 74447.77,
+   "volume_24h": 20.11
+  },
+  {
+   "timestamp": "2026-12-01T00:29:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74328.04,
+   "bid": 74318.58,
+   "ask": 74337.5,
+   "volume_24h": 14.57
+  },
+  {
+   "timestamp": "2026-12-01T00:30:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74255.83,
+   "bid": 74230.76,
+   "ask": 74280.9,
+   "volume_24h": 19.07
+  },
+  {
+   "timestamp": "2026-12-01T00:31:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74133.11,
+   "bid": 74124.28,
+   "ask": 74141.94,
+   "volume_24h": 18.58
+  },
+  {
+   "timestamp": "2026-12-01T00:32:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74019.48,
+   "bid": 73990.51,
+   "ask": 74048.45,
+   "volume_24h": 24.33
+  },
+  {
+   "timestamp": "2026-12-01T00:33:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73787.79,
+   "bid": 73780.16,
+   "ask": 73795.42,
+   "volume_24h": 22.65
+  },
+  {
+   "timestamp": "2026-12-01T00:34:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73524.71,
+   "bid": 73511.47,
+   "ask": 73537.95,
+   "volume_24h": 21.69
+  },
+  {
+   "timestamp": "2026-12-01T00:35:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73235.6,
+   "bid": 73225.83,
+   "ask": 73245.37,
+   "volume_24h": 19.22
+  },
+  {
+   "timestamp": "2026-12-01T00:36:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72880.26,
+   "bid": 72853.82,
+   "ask": 72906.7,
+   "volume_24h": 17.16
+  },
+  {
+   "timestamp": "2026-12-01T00:37:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72851.48,
+   "bid": 72833.25,
+   "ask": 72869.71,
+   "volume_24h": 16.14
+  },
+  {
+   "timestamp": "2026-12-01T00:38:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72970.48,
+   "bid": 72956.65,
+   "ask": 72984.31,
+   "volume_24h": 21.67
+  },
+  {
+   "timestamp": "2026-12-01T00:39:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72908.71,
+   "bid": 72888.1,
+   "ask": 72929.32,
+   "volume_24h": 15.83
+  },
+  {
+   "timestamp": "2026-12-01T00:40:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73016.45,
+   "bid": 72992.09,
+   "ask": 73040.81,
+   "volume_24h": 20.36
+  },
+  {
+   "timestamp": "2026-12-01T00:41:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73070.51,
+   "bid": 73063.19,
+   "ask": 73077.83,
+   "volume_24h": 17.89
+  },
+  {
+   "timestamp": "2026-12-01T00:42:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73493.88,
+   "bid": 73467.16,
+   "ask": 73520.6,
+   "volume_24h": 23.98
+  },
+  {
+   "timestamp": "2026-12-01T00:43:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73785.1,
+   "bid": 73770.91,
+   "ask": 73799.29,
+   "volume_24h": 14.7
+  },
+  {
+   "timestamp": "2026-12-01T00:44:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74241.29,
+   "bid": 74231.96,
+   "ask": 74250.62,
+   "volume_24h": 19.83
+  },
+  {
+   "timestamp": "2026-12-01T00:45:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74409.66,
+   "bid": 74400.67,
+   "ask": 74418.65,
+   "volume_24h": 23.13
+  },
+  {
+   "timestamp": "2026-12-01T00:46:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74739.97,
+   "bid": 74721.84,
+   "ask": 74758.1,
+   "volume_24h": 20.6
+  },
+  {
+   "timestamp": "2026-12-01T00:47:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75007.75,
+   "bid": 74994.28,
+   "ask": 75021.22,
+   "volume_24h": 24.47
+  },
+  {
+   "timestamp": "2026-12-01T00:48:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75243.06,
+   "bid": 75223.36,
+   "ask": 75262.76,
+   "volume_24h": 22.76
+  },
+  {
+   "timestamp": "2026-12-01T00:49:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75526.62,
+   "bid": 75514.51,
+   "ask": 75538.73,
+   "volume_24h": 17.74
+  },
+  {
+   "timestamp": "2026-12-01T00:50:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75866.79,
+   "bid": 75849.23,
+   "ask": 75884.35,
+   "volume_24h": 20.21
+  },
+  {
+   "timestamp": "2026-12-01T00:51:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76018.4,
+   "bid": 76008.04,
+   "ask": 76028.76,
+   "volume_24h": 16.7
+  },
+  {
+   "timestamp": "2026-12-01T00:52:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76058.95,
+   "bid": 76046.09,
+   "ask": 76071.81,
+   "volume_24h": 16.64
+  },
+  {
+   "timestamp": "2026-12-01T00:53:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76220.52,
+   "bid": 76211.27,
+   "ask": 76229.77,
+   "volume_24h": 21.57
+  },
+  {
+   "timestamp": "2026-12-01T00:54:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76262.17,
+   "bid": 76234.88,
+   "ask": 76289.46,
+   "volume_24h": 14.85
+  },
+  {
+   "timestamp": "2026-12-01T00:55:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76444.17,
+   "bid": 76431.07,
+   "ask": 76457.27,
+   "volume_24h": 22.03
+  },
+  {
+   "timestamp": "2026-12-01T00:56:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76418.3,
+   "bid": 76389.21,
+   "ask": 76447.39,
+   "volume_24h": 20.85
+  },
+  {
+   "timestamp": "2026-12-01T00:57:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76425.3,
+   "bid": 76406.82,
+   "ask": 76443.78,
+   "volume_24h": 23.42
+  },
+  {
+   "timestamp": "2026-12-01T00:58:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76414.95,
+   "bid": 76405.09,
+   "ask": 76424.81,
+   "volume_24h": 19.17
+  },
+  {
+   "timestamp": "2026-12-01T00:59:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76350.34,
+   "bid": 76333.0,
+   "ask": 76367.68,
+   "volume_24h": 19.6
+  },
+  {
+   "timestamp": "2026-12-01T01:00:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76358.17,
+   "bid": 76327.99,
+   "ask": 76388.35,
+   "volume_24h": 15.18
+  },
+  {
+   "timestamp": "2026-12-01T01:01:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76289.63,
+   "bid": 76272.79,
+   "ask": 76306.47,
+   "volume_24h": 18.07
+  },
+  {
+   "timestamp": "2026-12-01T01:02:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76449.51,
+   "bid": 76437.5,
+   "ask": 76461.52,
+   "volume_24h": 19.38
+  },
+  {
+   "timestamp": "2026-12-01T01:03:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76555.98,
+   "bid": 76538.64,
+   "ask": 76573.32,
+   "volume_24h": 17.34
+  },
+  {
+   "timestamp": "2026-12-01T01:04:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76758.0,
+   "bid": 76740.12,
+   "ask": 76775.88,
+   "volume_24h": 24.34
+  },
+  {
+   "timestamp": "2026-12-01T01:05:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77202.81,
+   "bid": 77182.34,
+   "ask": 77223.28,
+   "volume_24h": 14.61
+  },
+  {
+   "timestamp": "2026-12-01T01:06:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77633.5,
+   "bid": 77603.17,
+   "ask": 77663.83,
+   "volume_24h": 25.12
+  },
+  {
+   "timestamp": "2026-12-01T01:07:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77891.57,
+   "bid": 77863.95,
+   "ask": 77919.19,
+   "volume_24h": 16.0
+  },
+  {
+   "timestamp": "2026-12-01T01:08:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 78077.88,
+   "bid": 78060.68,
+   "ask": 78095.08,
+   "volume_24h": 14.7
+  },
+  {
+   "timestamp": "2026-12-01T01:09:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 78311.39,
+   "bid": 78294.66,
+   "ask": 78328.12,
+   "volume_24h": 25.82
+  },
+  {
+   "timestamp": "2026-12-01T01:10:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 78482.48,
+   "bid": 78463.92,
+   "ask": 78501.04,
+   "volume_24h": 19.08
+  },
+  {
+   "timestamp": "2026-12-01T01:11:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 78778.96,
+   "bid": 78748.46,
+   "ask": 78809.46,
+   "volume_24h": 25.95
+  },
+  {
+   "timestamp": "2026-12-01T01:12:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 78699.48,
+   "bid": 78687.96,
+   "ask": 78711.0,
+   "volume_24h": 17.56
+  },
+  {
+   "timestamp": "2026-12-01T01:13:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 78637.76,
+   "bid": 78607.04,
+   "ask": 78668.48,
+   "volume_24h": 20.95
+  },
+  {
+   "timestamp": "2026-12-01T01:14:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 78399.55,
+   "bid": 78390.37,
+   "ask": 78408.73,
+   "volume_24h": 21.01
+  },
+  {
+   "timestamp": "2026-12-01T01:15:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 78197.64,
+   "bid": 78178.02,
+   "ask": 78217.26,
+   "volume_24h": 24.23
+  },
+  {
+   "timestamp": "2026-12-01T01:16:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 78097.17,
+   "bid": 78087.48,
+   "ask": 78106.86,
+   "volume_24h": 16.23
+  },
+  {
+   "timestamp": "2026-12-01T01:17:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 78000.03,
+   "bid": 77978.31,
+   "ask": 78021.75,
+   "volume_24h": 22.1
+  },
+  {
+   "timestamp": "2026-12-01T01:18:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77655.32,
+   "bid": 77626.81,
+   "ask": 77683.83,
+   "volume_24h": 16.95
+  },
+  {
+   "timestamp": "2026-12-01T01:19:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77319.9,
+   "bid": 77298.38,
+   "ask": 77341.42,
+   "volume_24h": 21.43
+  },
+  {
+   "timestamp": "2026-12-01T01:20:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76813.52,
+   "bid": 76793.79,
+   "ask": 76833.25,
+   "volume_24h": 25.22
+  },
+  {
+   "timestamp": "2026-12-01T01:21:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76475.56,
+   "bid": 76463.23,
+   "ask": 76487.89,
+   "volume_24h": 22.59
+  },
+  {
+   "timestamp": "2026-12-01T01:22:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76098.59,
+   "bid": 76075.65,
+   "ask": 76121.53,
+   "volume_24h": 17.6
+  },
+  {
+   "timestamp": "2026-12-01T01:23:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75833.77,
+   "bid": 75818.99,
+   "ask": 75848.55,
+   "volume_24h": 23.02
+  },
+  {
+   "timestamp": "2026-12-01T01:24:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75603.19,
+   "bid": 75572.98,
+   "ask": 75633.4,
+   "volume_24h": 25.95
+  },
+  {
+   "timestamp": "2026-12-01T01:25:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75367.81,
+   "bid": 75358.62,
+   "ask": 75377.0,
+   "volume_24h": 16.56
+  },
+  {
+   "timestamp": "2026-12-01T01:26:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75112.8,
+   "bid": 75085.44,
+   "ask": 75140.16,
+   "volume_24h": 24.55
+  },
+  {
+   "timestamp": "2026-12-01T01:27:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75130.25,
+   "bid": 75114.41,
+   "ask": 75146.09,
+   "volume_24h": 15.89
+  },
+  {
+   "timestamp": "2026-12-01T01:28:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75042.75,
+   "bid": 75021.48,
+   "ask": 75064.02,
+   "volume_24h": 25.85
+  },
+  {
+   "timestamp": "2026-12-01T01:29:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74791.0,
+   "bid": 74768.85,
+   "ask": 74813.15,
+   "volume_24h": 14.09
+  },
+  {
+   "timestamp": "2026-12-01T01:30:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74711.35,
+   "bid": 74689.01,
+   "ask": 74733.69,
+   "volume_24h": 25.27
+  },
+  {
+   "timestamp": "2026-12-01T01:31:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74535.55,
+   "bid": 74525.09,
+   "ask": 74546.01,
+   "volume_24h": 15.39
+  },
+  {
+   "timestamp": "2026-12-01T01:32:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74509.65,
+   "bid": 74496.11,
+   "ask": 74523.19,
+   "volume_24h": 21.26
+  },
+  {
+   "timestamp": "2026-12-01T01:33:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74441.55,
+   "bid": 74418.08,
+   "ask": 74465.02,
+   "volume_24h": 16.44
+  },
+  {
+   "timestamp": "2026-12-01T01:34:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74221.56,
+   "bid": 74203.26,
+   "ask": 74239.86,
+   "volume_24h": 24.86
+  },
+  {
+   "timestamp": "2026-12-01T01:35:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73955.19,
+   "bid": 73929.02,
+   "ask": 73981.36,
+   "volume_24h": 15.11
+  },
+  {
+   "timestamp": "2026-12-01T01:36:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73631.82,
+   "bid": 73624.38,
+   "ask": 73639.26,
+   "volume_24h": 23.25
+  },
+  {
+   "timestamp": "2026-12-01T01:37:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73357.57,
+   "bid": 73336.21,
+   "ask": 73378.93,
+   "volume_24h": 17.14
+  },
+  {
+   "timestamp": "2026-12-01T01:38:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72998.32,
+   "bid": 72981.65,
+   "ask": 73014.99,
+   "volume_24h": 14.12
+  },
+  {
+   "timestamp": "2026-12-01T01:39:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72496.63,
+   "bid": 72487.74,
+   "ask": 72505.52,
+   "volume_24h": 24.6
+  },
+  {
+   "timestamp": "2026-12-01T01:40:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72168.99,
+   "bid": 72143.7,
+   "ask": 72194.28,
+   "volume_24h": 20.99
+  },
+  {
+   "timestamp": "2026-12-01T01:41:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71672.59,
+   "bid": 71662.24,
+   "ask": 71682.94,
+   "volume_24h": 15.53
+  },
+  {
+   "timestamp": "2026-12-01T01:42:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71172.66,
+   "bid": 71148.54,
+   "ask": 71196.78,
+   "volume_24h": 24.33
+  },
+  {
+   "timestamp": "2026-12-01T01:43:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70924.02,
+   "bid": 70897.8,
+   "ask": 70950.24,
+   "volume_24h": 16.52
+  },
+  {
+   "timestamp": "2026-12-01T01:44:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70530.09,
+   "bid": 70506.53,
+   "ask": 70553.65,
+   "volume_24h": 24.61
+  },
+  {
+   "timestamp": "2026-12-01T01:45:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70217.74,
+   "bid": 70202.16,
+   "ask": 70233.32,
+   "volume_24h": 21.45
+  },
+  {
+   "timestamp": "2026-12-01T01:46:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70028.02,
+   "bid": 70002.85,
+   "ask": 70053.19,
+   "volume_24h": 25.71
+  },
+  {
+   "timestamp": "2026-12-01T01:47:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69947.79,
+   "bid": 69923.78,
+   "ask": 69971.8,
+   "volume_24h": 24.58
+  },
+  {
+   "timestamp": "2026-12-01T01:48:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69906.21,
+   "bid": 69892.25,
+   "ask": 69920.17,
+   "volume_24h": 25.17
+  },
+  {
+   "timestamp": "2026-12-01T01:49:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69815.44,
+   "bid": 69791.66,
+   "ask": 69839.22,
+   "volume_24h": 24.37
+  },
+  {
+   "timestamp": "2026-12-01T01:50:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69792.69,
+   "bid": 69769.22,
+   "ask": 69816.16,
+   "volume_24h": 15.3
+  },
+  {
+   "timestamp": "2026-12-01T01:51:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69742.4,
+   "bid": 69717.18,
+   "ask": 69767.62,
+   "volume_24h": 24.3
+  },
+  {
+   "timestamp": "2026-12-01T01:52:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69830.33,
+   "bid": 69813.7,
+   "ask": 69846.96,
+   "volume_24h": 17.66
+  },
+  {
+   "timestamp": "2026-12-01T01:53:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70080.76,
+   "bid": 70057.03,
+   "ask": 70104.49,
+   "volume_24h": 16.73
+  },
+  {
+   "timestamp": "2026-12-01T01:54:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70254.11,
+   "bid": 70240.17,
+   "ask": 70268.05,
+   "volume_24h": 24.37
+  },
+  {
+   "timestamp": "2026-12-01T01:55:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70389.22,
+   "bid": 70361.76,
+   "ask": 70416.68,
+   "volume_24h": 17.35
+  },
+  {
+   "timestamp": "2026-12-01T01:56:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70457.13,
+   "bid": 70429.35,
+   "ask": 70484.91,
+   "volume_24h": 20.43
+  },
+  {
+   "timestamp": "2026-12-01T01:57:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70495.63,
+   "bid": 70468.72,
+   "ask": 70522.54,
+   "volume_24h": 15.38
+  },
+  {
+   "timestamp": "2026-12-01T01:58:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70625.48,
+   "bid": 70598.02,
+   "ask": 70652.94,
+   "volume_24h": 17.19
+  },
+  {
+   "timestamp": "2026-12-01T01:59:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70656.18,
+   "bid": 70646.82,
+   "ask": 70665.54,
+   "volume_24h": 19.21
+  },
+  {
+   "timestamp": "2026-12-01T02:00:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70646.96,
+   "bid": 70627.05,
+   "ask": 70666.87,
+   "volume_24h": 20.14
+  },
+  {
+   "timestamp": "2026-12-01T02:01:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70534.8,
+   "bid": 70519.6,
+   "ask": 70550.0,
+   "volume_24h": 20.92
+  },
+  {
+   "timestamp": "2026-12-01T02:02:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70456.51,
+   "bid": 70449.43,
+   "ask": 70463.59,
+   "volume_24h": 25.11
+  },
+  {
+   "timestamp": "2026-12-01T02:03:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70485.48,
+   "bid": 70467.05,
+   "ask": 70503.91,
+   "volume_24h": 22.63
+  },
+  {
+   "timestamp": "2026-12-01T02:04:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70352.97,
+   "bid": 70338.25,
+   "ask": 70367.69,
+   "volume_24h": 14.84
+  },
+  {
+   "timestamp": "2026-12-01T02:05:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70093.99,
+   "bid": 70073.01,
+   "ask": 70114.97,
+   "volume_24h": 17.96
+  },
+  {
+   "timestamp": "2026-12-01T02:06:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69904.5,
+   "bid": 69882.42,
+   "ask": 69926.58,
+   "volume_24h": 17.6
+  },
+  {
+   "timestamp": "2026-12-01T02:07:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69947.65,
+   "bid": 69934.17,
+   "ask": 69961.13,
+   "volume_24h": 18.9
+  },
+  {
+   "timestamp": "2026-12-01T02:08:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69809.79,
+   "bid": 69800.14,
+   "ask": 69819.44,
+   "volume_24h": 19.05
+  },
+  {
+   "timestamp": "2026-12-01T02:09:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69809.98,
+   "bid": 69783.3,
+   "ask": 69836.66,
+   "volume_24h": 22.13
+  },
+  {
+   "timestamp": "2026-12-01T02:10:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69909.94,
+   "bid": 69896.64,
+   "ask": 69923.24,
+   "volume_24h": 20.58
+  },
+  {
+   "timestamp": "2026-12-01T02:11:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69896.2,
+   "bid": 69889.2,
+   "ask": 69903.2,
+   "volume_24h": 17.44
+  },
+  {
+   "timestamp": "2026-12-01T02:12:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69899.93,
+   "bid": 69879.21,
+   "ask": 69920.65,
+   "volume_24h": 19.58
+  },
+  {
+   "timestamp": "2026-12-01T02:13:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70098.59,
+   "bid": 70082.28,
+   "ask": 70114.9,
+   "volume_24h": 16.56
+  },
+  {
+   "timestamp": "2026-12-01T02:14:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70109.07,
+   "bid": 70085.32,
+   "ask": 70132.82,
+   "volume_24h": 16.04
+  },
+  {
+   "timestamp": "2026-12-01T02:15:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70359.88,
+   "bid": 70351.05,
+   "ask": 70368.71,
+   "volume_24h": 20.19
+  },
+  {
+   "timestamp": "2026-12-01T02:16:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70543.55,
+   "bid": 70519.18,
+   "ask": 70567.92,
+   "volume_24h": 23.01
+  },
+  {
+   "timestamp": "2026-12-01T02:17:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70723.16,
+   "bid": 70701.81,
+   "ask": 70744.51,
+   "volume_24h": 16.7
+  },
+  {
+   "timestamp": "2026-12-01T02:18:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70951.95,
+   "bid": 70939.64,
+   "ask": 70964.26,
+   "volume_24h": 19.7
+  },
+  {
+   "timestamp": "2026-12-01T02:19:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71163.27,
+   "bid": 71138.01,
+   "ask": 71188.53,
+   "volume_24h": 14.87
+  },
+  {
+   "timestamp": "2026-12-01T02:20:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71209.93,
+   "bid": 71198.66,
+   "ask": 71221.2,
+   "volume_24h": 22.36
+  },
+  {
+   "timestamp": "2026-12-01T02:21:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71370.27,
+   "bid": 71352.55,
+   "ask": 71387.99,
+   "volume_24h": 16.93
+  },
+  {
+   "timestamp": "2026-12-01T02:22:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71401.56,
+   "bid": 71378.33,
+   "ask": 71424.79,
+   "volume_24h": 23.24
+  },
+  {
+   "timestamp": "2026-12-01T02:23:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71365.88,
+   "bid": 71356.46,
+   "ask": 71375.3,
+   "volume_24h": 19.1
+  },
+  {
+   "timestamp": "2026-12-01T02:24:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71370.66,
+   "bid": 71352.43,
+   "ask": 71388.89,
+   "volume_24h": 14.6
+  },
+  {
+   "timestamp": "2026-12-01T02:25:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71409.9,
+   "bid": 71397.42,
+   "ask": 71422.38,
+   "volume_24h": 24.18
+  },
+  {
+   "timestamp": "2026-12-01T02:26:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71053.77,
+   "bid": 71032.43,
+   "ask": 71075.11,
+   "volume_24h": 25.85
+  },
+  {
+   "timestamp": "2026-12-01T02:27:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70850.97,
+   "bid": 70831.23,
+   "ask": 70870.71,
+   "volume_24h": 25.4
+  },
+  {
+   "timestamp": "2026-12-01T02:28:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70670.96,
+   "bid": 70648.64,
+   "ask": 70693.28,
+   "volume_24h": 20.06
+  },
+  {
+   "timestamp": "2026-12-01T02:29:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70314.0,
+   "bid": 70289.45,
+   "ask": 70338.55,
+   "volume_24h": 20.57
+  },
+  {
+   "timestamp": "2026-12-01T02:30:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70146.69,
+   "bid": 70129.69,
+   "ask": 70163.69,
+   "volume_24h": 17.11
+  },
+  {
+   "timestamp": "2026-12-01T02:31:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69799.92,
+   "bid": 69787.76,
+   "ask": 69812.08,
+   "volume_24h": 21.65
+  },
+  {
+   "timestamp": "2026-12-01T02:32:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69577.12,
+   "bid": 69557.08,
+   "ask": 69597.16,
+   "volume_24h": 17.3
+  },
+  {
+   "timestamp": "2026-12-01T02:33:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69280.88,
+   "bid": 69272.34,
+   "ask": 69289.42,
+   "volume_24h": 17.43
+  },
+  {
+   "timestamp": "2026-12-01T02:34:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69120.12,
+   "bid": 69102.01,
+   "ask": 69138.23,
+   "volume_24h": 15.66
+  },
+  {
+   "timestamp": "2026-12-01T02:35:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69085.81,
+   "bid": 69074.11,
+   "ask": 69097.51,
+   "volume_24h": 22.33
+  },
+  {
+   "timestamp": "2026-12-01T02:36:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69012.16,
+   "bid": 68996.82,
+   "ask": 69027.5,
+   "volume_24h": 20.51
+  },
+  {
+   "timestamp": "2026-12-01T02:37:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68954.9,
+   "bid": 68939.4,
+   "ask": 68970.4,
+   "volume_24h": 16.48
+  },
+  {
+   "timestamp": "2026-12-01T02:38:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68798.86,
+   "bid": 68779.92,
+   "ask": 68817.8,
+   "volume_24h": 22.35
+  },
+  {
+   "timestamp": "2026-12-01T02:39:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68907.4,
+   "bid": 68882.8,
+   "ask": 68932.0,
+   "volume_24h": 23.19
+  },
+  {
+   "timestamp": "2026-12-01T02:40:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68927.39,
+   "bid": 68913.22,
+   "ask": 68941.56,
+   "volume_24h": 23.04
+  },
+  {
+   "timestamp": "2026-12-01T02:41:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68953.51,
+   "bid": 68928.96,
+   "ask": 68978.06,
+   "volume_24h": 25.44
+  },
+  {
+   "timestamp": "2026-12-01T02:42:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68834.72,
+   "bid": 68816.56,
+   "ask": 68852.88,
+   "volume_24h": 21.24
+  },
+  {
+   "timestamp": "2026-12-01T02:43:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68875.42,
+   "bid": 68863.98,
+   "ask": 68886.86,
+   "volume_24h": 16.63
+  },
+  {
+   "timestamp": "2026-12-01T02:44:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68791.79,
+   "bid": 68777.97,
+   "ask": 68805.61,
+   "volume_24h": 22.15
+  },
+  {
+   "timestamp": "2026-12-01T02:45:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68692.0,
+   "bid": 68676.8,
+   "ask": 68707.2,
+   "volume_24h": 15.98
+  },
+  {
+   "timestamp": "2026-12-01T02:46:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68497.84,
+   "bid": 68478.2,
+   "ask": 68517.48,
+   "volume_24h": 14.32
+  },
+  {
+   "timestamp": "2026-12-01T02:47:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68313.5,
+   "bid": 68298.59,
+   "ask": 68328.41,
+   "volume_24h": 20.77
+  },
+  {
+   "timestamp": "2026-12-01T02:48:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68200.01,
+   "bid": 68190.41,
+   "ask": 68209.61,
+   "volume_24h": 19.54
+  },
+  {
+   "timestamp": "2026-12-01T02:49:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67961.45,
+   "bid": 67953.63,
+   "ask": 67969.27,
+   "volume_24h": 18.55
+  },
+  {
+   "timestamp": "2026-12-01T02:50:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67705.25,
+   "bid": 67683.02,
+   "ask": 67727.48,
+   "volume_24h": 18.55
+  },
+  {
+   "timestamp": "2026-12-01T02:51:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67500.45,
+   "bid": 67478.47,
+   "ask": 67522.43,
+   "volume_24h": 23.98
+  },
+  {
+   "timestamp": "2026-12-01T02:52:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67237.08,
+   "bid": 67229.97,
+   "ask": 67244.19,
+   "volume_24h": 20.47
+  },
+  {
+   "timestamp": "2026-12-01T02:53:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67035.18,
+   "bid": 67008.37,
+   "ask": 67061.99,
+   "volume_24h": 18.2
+  },
+  {
+   "timestamp": "2026-12-01T02:54:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66757.92,
+   "bid": 66738.19,
+   "ask": 66777.65,
+   "volume_24h": 23.05
+  },
+  {
+   "timestamp": "2026-12-01T02:55:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66503.39,
+   "bid": 66477.79,
+   "ask": 66528.99,
+   "volume_24h": 16.39
+  },
+  {
+   "timestamp": "2026-12-01T02:56:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66469.1,
+   "bid": 66459.94,
+   "ask": 66478.26,
+   "volume_24h": 22.03
+  },
+  {
+   "timestamp": "2026-12-01T02:57:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66458.67,
+   "bid": 66440.78,
+   "ask": 66476.56,
+   "volume_24h": 16.62
+  },
+  {
+   "timestamp": "2026-12-01T02:58:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66465.62,
+   "bid": 66455.63,
+   "ask": 66475.61,
+   "volume_24h": 21.29
+  },
+  {
+   "timestamp": "2026-12-01T02:59:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66450.14,
+   "bid": 66428.59,
+   "ask": 66471.69,
+   "volume_24h": 15.37
+  },
+  {
+   "timestamp": "2026-12-01T03:00:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66711.67,
+   "bid": 66702.84,
+   "ask": 66720.5,
+   "volume_24h": 14.31
+  },
+  {
+   "timestamp": "2026-12-01T03:01:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66745.67,
+   "bid": 66732.75,
+   "ask": 66758.59,
+   "volume_24h": 22.13
+  },
+  {
+   "timestamp": "2026-12-01T03:02:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67087.2,
+   "bid": 67066.1,
+   "ask": 67108.3,
+   "volume_24h": 14.91
+  },
+  {
+   "timestamp": "2026-12-01T03:03:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67353.63,
+   "bid": 67332.94,
+   "ask": 67374.32,
+   "volume_24h": 21.53
+  },
+  {
+   "timestamp": "2026-12-01T03:04:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67765.39,
+   "bid": 67741.33,
+   "ask": 67789.45,
+   "volume_24h": 21.2
+  },
+  {
+   "timestamp": "2026-12-01T03:05:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68145.52,
+   "bid": 68136.23,
+   "ask": 68154.81,
+   "volume_24h": 25.81
+  },
+  {
+   "timestamp": "2026-12-01T03:06:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68441.58,
+   "bid": 68425.94,
+   "ask": 68457.22,
+   "volume_24h": 18.45
+  },
+  {
+   "timestamp": "2026-12-01T03:07:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68622.88,
+   "bid": 68605.6,
+   "ask": 68640.16,
+   "volume_24h": 18.09
+  },
+  {
+   "timestamp": "2026-12-01T03:08:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68937.82,
+   "bid": 68928.74,
+   "ask": 68946.9,
+   "volume_24h": 25.53
+  },
+  {
+   "timestamp": "2026-12-01T03:09:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69000.08,
+   "bid": 68980.02,
+   "ask": 69020.14,
+   "volume_24h": 23.94
+  },
+  {
+   "timestamp": "2026-12-01T03:10:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69129.24,
+   "bid": 69107.11,
+   "ask": 69151.37,
+   "volume_24h": 25.59
+  },
+  {
+   "timestamp": "2026-12-01T03:11:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69163.32,
+   "bid": 69150.8,
+   "ask": 69175.84,
+   "volume_24h": 23.7
+  },
+  {
+   "timestamp": "2026-12-01T03:12:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69165.16,
+   "bid": 69149.21,
+   "ask": 69181.11,
+   "volume_24h": 22.77
+  },
+  {
+   "timestamp": "2026-12-01T03:13:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69221.56,
+   "bid": 69209.06,
+   "ask": 69234.06,
+   "volume_24h": 24.22
+  },
+  {
+   "timestamp": "2026-12-01T03:14:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69312.49,
+   "bid": 69287.23,
+   "ask": 69337.75,
+   "volume_24h": 16.93
+  },
+  {
+   "timestamp": "2026-12-01T03:15:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69361.64,
+   "bid": 69345.03,
+   "ask": 69378.25,
+   "volume_24h": 21.32
+  },
+  {
+   "timestamp": "2026-12-01T03:16:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69447.1,
+   "bid": 69422.43,
+   "ask": 69471.77,
+   "volume_24h": 16.18
+  },
+  {
+   "timestamp": "2026-12-01T03:17:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69592.22,
+   "bid": 69580.83,
+   "ask": 69603.61,
+   "volume_24h": 23.57
+  },
+  {
+   "timestamp": "2026-12-01T03:18:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69671.22,
+   "bid": 69649.6,
+   "ask": 69692.84,
+   "volume_24h": 17.32
+  },
+  {
+   "timestamp": "2026-12-01T03:19:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70038.15,
+   "bid": 70030.93,
+   "ask": 70045.37,
+   "volume_24h": 25.38
+  },
+  {
+   "timestamp": "2026-12-01T03:20:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70424.15,
+   "bid": 70406.79,
+   "ask": 70441.51,
+   "volume_24h": 23.1
+  },
+  {
+   "timestamp": "2026-12-01T03:21:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70814.07,
+   "bid": 70792.32,
+   "ask": 70835.82,
+   "volume_24h": 21.75
+  },
+  {
+   "timestamp": "2026-12-01T03:22:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71030.9,
+   "bid": 71021.81,
+   "ask": 71039.99,
+   "volume_24h": 16.66
+  },
+  {
+   "timestamp": "2026-12-01T03:23:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71451.25,
+   "bid": 71429.28,
+   "ask": 71473.22,
+   "volume_24h": 17.67
+  },
+  {
+   "timestamp": "2026-12-01T03:24:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71808.39,
+   "bid": 71789.77,
+   "ask": 71827.01,
+   "volume_24h": 19.11
+  },
+  {
+   "timestamp": "2026-12-01T03:25:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72221.21,
+   "bid": 72197.83,
+   "ask": 72244.59,
+   "volume_24h": 17.97
+  },
+  {
+   "timestamp": "2026-12-01T03:26:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72664.97,
+   "bid": 72652.22,
+   "ask": 72677.72,
+   "volume_24h": 15.45
+  },
+  {
+   "timestamp": "2026-12-01T03:27:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73048.96,
+   "bid": 73037.43,
+   "ask": 73060.49,
+   "volume_24h": 15.43
+  },
+  {
+   "timestamp": "2026-12-01T03:28:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73325.65,
+   "bid": 73314.24,
+   "ask": 73337.06,
+   "volume_24h": 16.6
+  },
+  {
+   "timestamp": "2026-12-01T03:29:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73672.68,
+   "bid": 73654.61,
+   "ask": 73690.75,
+   "volume_24h": 22.7
+  },
+  {
+   "timestamp": "2026-12-01T03:30:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74105.1,
+   "bid": 74091.4,
+   "ask": 74118.8,
+   "volume_24h": 15.21
+  },
+  {
+   "timestamp": "2026-12-01T03:31:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74348.13,
+   "bid": 74336.37,
+   "ask": 74359.89,
+   "volume_24h": 16.73
+  },
+  {
+   "timestamp": "2026-12-01T03:32:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74544.62,
+   "bid": 74525.22,
+   "ask": 74564.02,
+   "volume_24h": 17.29
+  },
+  {
+   "timestamp": "2026-12-01T03:33:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74678.64,
+   "bid": 74649.34,
+   "ask": 74707.94,
+   "volume_24h": 20.64
+  },
+  {
+   "timestamp": "2026-12-01T03:34:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74718.09,
+   "bid": 74691.15,
+   "ask": 74745.03,
+   "volume_24h": 19.89
+  },
+  {
+   "timestamp": "2026-12-01T03:35:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74671.37,
+   "bid": 74644.35,
+   "ask": 74698.39,
+   "volume_24h": 20.89
+  },
+  {
+   "timestamp": "2026-12-01T03:36:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74528.73,
+   "bid": 74517.16,
+   "ask": 74540.3,
+   "volume_24h": 14.62
+  },
+  {
+   "timestamp": "2026-12-01T03:37:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74468.6,
+   "bid": 74440.13,
+   "ask": 74497.07,
+   "volume_24h": 19.73
+  },
+  {
+   "timestamp": "2026-12-01T03:38:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74411.58,
+   "bid": 74402.49,
+   "ask": 74420.67,
+   "volume_24h": 21.55
+  },
+  {
+   "timestamp": "2026-12-01T03:39:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74230.49,
+   "bid": 74221.87,
+   "ask": 74239.11,
+   "volume_24h": 15.79
+  },
+  {
+   "timestamp": "2026-12-01T03:40:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74073.76,
+   "bid": 74044.27,
+   "ask": 74103.25,
+   "volume_24h": 15.42
+  },
+  {
+   "timestamp": "2026-12-01T03:41:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73982.66,
+   "bid": 73958.3,
+   "ask": 74007.02,
+   "volume_24h": 21.28
+  },
+  {
+   "timestamp": "2026-12-01T03:42:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73969.74,
+   "bid": 73950.75,
+   "ask": 73988.73,
+   "volume_24h": 19.41
+  },
+  {
+   "timestamp": "2026-12-01T03:43:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73917.11,
+   "bid": 73899.9,
+   "ask": 73934.32,
+   "volume_24h": 24.32
+  },
+  {
+   "timestamp": "2026-12-01T03:44:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74042.69,
+   "bid": 74021.49,
+   "ask": 74063.89,
+   "volume_24h": 21.32
+  },
+  {
+   "timestamp": "2026-12-01T03:45:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74124.29,
+   "bid": 74100.42,
+   "ask": 74148.16,
+   "volume_24h": 25.37
+  },
+  {
+   "timestamp": "2026-12-01T03:46:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74259.0,
+   "bid": 74236.86,
+   "ask": 74281.14,
+   "volume_24h": 15.88
+  },
+  {
+   "timestamp": "2026-12-01T03:47:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74459.82,
+   "bid": 74448.49,
+   "ask": 74471.15,
+   "volume_24h": 14.9
+  },
+  {
+   "timestamp": "2026-12-01T03:48:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74709.84,
+   "bid": 74689.06,
+   "ask": 74730.62,
+   "volume_24h": 17.5
+  },
+  {
+   "timestamp": "2026-12-01T03:49:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74860.01,
+   "bid": 74847.33,
+   "ask": 74872.69,
+   "volume_24h": 22.48
+  },
+  {
+   "timestamp": "2026-12-01T03:50:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74964.06,
+   "bid": 74941.1,
+   "ask": 74987.02,
+   "volume_24h": 25.09
+  },
+  {
+   "timestamp": "2026-12-01T03:51:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74973.62,
+   "bid": 74948.4,
+   "ask": 74998.84,
+   "volume_24h": 21.5
+  },
+  {
+   "timestamp": "2026-12-01T03:52:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74927.81,
+   "bid": 74910.76,
+   "ask": 74944.86,
+   "volume_24h": 20.53
+  },
+  {
+   "timestamp": "2026-12-01T03:53:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74767.54,
+   "bid": 74745.54,
+   "ask": 74789.54,
+   "volume_24h": 24.9
+  },
+  {
+   "timestamp": "2026-12-01T03:54:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74748.5,
+   "bid": 74737.3,
+   "ask": 74759.7,
+   "volume_24h": 17.69
+  },
+  {
+   "timestamp": "2026-12-01T03:55:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74624.98,
+   "bid": 74600.75,
+   "ask": 74649.21,
+   "volume_24h": 20.83
+  },
+  {
+   "timestamp": "2026-12-01T03:56:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74466.49,
+   "bid": 74443.66,
+   "ask": 74489.32,
+   "volume_24h": 22.4
+  },
+  {
+   "timestamp": "2026-12-01T03:57:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74315.34,
+   "bid": 74286.89,
+   "ask": 74343.79,
+   "volume_24h": 20.01
+  },
+  {
+   "timestamp": "2026-12-01T03:58:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74043.83,
+   "bid": 74035.54,
+   "ask": 74052.12,
+   "volume_24h": 19.18
+  },
+  {
+   "timestamp": "2026-12-01T03:59:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73785.74,
+   "bid": 73771.23,
+   "ask": 73800.25,
+   "volume_24h": 17.0
+  },
+  {
+   "timestamp": "2026-12-01T04:00:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73705.68,
+   "bid": 73679.82,
+   "ask": 73731.54,
+   "volume_24h": 20.9
+  },
+  {
+   "timestamp": "2026-12-01T04:01:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73559.67,
+   "bid": 73531.33,
+   "ask": 73588.01,
+   "volume_24h": 25.99
+  },
+  {
+   "timestamp": "2026-12-01T04:02:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73277.32,
+   "bid": 73269.11,
+   "ask": 73285.53,
+   "volume_24h": 23.08
+  },
+  {
+   "timestamp": "2026-12-01T04:03:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73003.2,
+   "bid": 72985.6,
+   "ask": 73020.8,
+   "volume_24h": 21.82
+  },
+  {
+   "timestamp": "2026-12-01T04:04:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72887.86,
+   "bid": 72867.77,
+   "ask": 72907.95,
+   "volume_24h": 21.62
+  },
+  {
+   "timestamp": "2026-12-01T04:05:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72753.18,
+   "bid": 72735.17,
+   "ask": 72771.19,
+   "volume_24h": 15.09
+  },
+  {
+   "timestamp": "2026-12-01T04:06:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72664.5,
+   "bid": 72642.63,
+   "ask": 72686.37,
+   "volume_24h": 24.29
+  },
+  {
+   "timestamp": "2026-12-01T04:07:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72750.84,
+   "bid": 72736.37,
+   "ask": 72765.31,
+   "volume_24h": 22.32
+  },
+  {
+   "timestamp": "2026-12-01T04:08:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72784.06,
+   "bid": 72759.02,
+   "ask": 72809.1,
+   "volume_24h": 20.6
+  },
+  {
+   "timestamp": "2026-12-01T04:09:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73129.84,
+   "bid": 73112.55,
+   "ask": 73147.13,
+   "volume_24h": 17.77
+  },
+  {
+   "timestamp": "2026-12-01T04:10:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73210.43,
+   "bid": 73194.23,
+   "ask": 73226.63,
+   "volume_24h": 20.18
+  },
+  {
+   "timestamp": "2026-12-01T04:11:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73641.08,
+   "bid": 73611.89,
+   "ask": 73670.27,
+   "volume_24h": 21.89
+  },
+  {
+   "timestamp": "2026-12-01T04:12:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73791.69,
+   "bid": 73780.16,
+   "ask": 73803.22,
+   "volume_24h": 18.34
+  },
+  {
+   "timestamp": "2026-12-01T04:13:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74014.35,
+   "bid": 73990.15,
+   "ask": 74038.55,
+   "volume_24h": 21.5
+  },
+  {
+   "timestamp": "2026-12-01T04:14:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74257.42,
+   "bid": 74237.76,
+   "ask": 74277.08,
+   "volume_24h": 25.13
+  },
+  {
+   "timestamp": "2026-12-01T04:15:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74415.19,
+   "bid": 74397.97,
+   "ask": 74432.41,
+   "volume_24h": 22.38
+  },
+  {
+   "timestamp": "2026-12-01T04:16:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74776.12,
+   "bid": 74754.98,
+   "ask": 74797.26,
+   "volume_24h": 16.87
+  },
+  {
+   "timestamp": "2026-12-01T04:17:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75086.8,
+   "bid": 75075.72,
+   "ask": 75097.88,
+   "volume_24h": 20.61
+  },
+  {
+   "timestamp": "2026-12-01T04:18:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75145.02,
+   "bid": 75115.14,
+   "ask": 75174.9,
+   "volume_24h": 24.96
+  },
+  {
+   "timestamp": "2026-12-01T04:19:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75184.53,
+   "bid": 75166.6,
+   "ask": 75202.46,
+   "volume_24h": 15.41
+  },
+  {
+   "timestamp": "2026-12-01T04:20:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75249.15,
+   "bid": 75225.45,
+   "ask": 75272.85,
+   "volume_24h": 20.11
+  },
+  {
+   "timestamp": "2026-12-01T04:21:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75135.55,
+   "bid": 75121.87,
+   "ask": 75149.23,
+   "volume_24h": 24.02
+  },
+  {
+   "timestamp": "2026-12-01T04:22:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75160.87,
+   "bid": 75140.92,
+   "ask": 75180.82,
+   "volume_24h": 18.6
+  },
+  {
+   "timestamp": "2026-12-01T04:23:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75100.34,
+   "bid": 75072.06,
+   "ask": 75128.62,
+   "volume_24h": 20.1
+  },
+  {
+   "timestamp": "2026-12-01T04:24:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75183.64,
+   "bid": 75169.89,
+   "ask": 75197.39,
+   "volume_24h": 23.48
+  },
+  {
+   "timestamp": "2026-12-01T04:25:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75028.08,
+   "bid": 75011.24,
+   "ask": 75044.92,
+   "volume_24h": 25.21
+  },
+  {
+   "timestamp": "2026-12-01T04:26:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74863.31,
+   "bid": 74849.47,
+   "ask": 74877.15,
+   "volume_24h": 17.58
+  },
+  {
+   "timestamp": "2026-12-01T04:27:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74901.63,
+   "bid": 74880.95,
+   "ask": 74922.31,
+   "volume_24h": 25.99
+  },
+  {
+   "timestamp": "2026-12-01T04:28:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74946.08,
+   "bid": 74926.48,
+   "ask": 74965.68,
+   "volume_24h": 18.14
+  },
+  {
+   "timestamp": "2026-12-01T04:29:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75098.5,
+   "bid": 75078.56,
+   "ask": 75118.44,
+   "volume_24h": 20.52
+  },
+  {
+   "timestamp": "2026-12-01T04:30:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75223.87,
+   "bid": 75212.09,
+   "ask": 75235.65,
+   "volume_24h": 22.37
+  },
+  {
+   "timestamp": "2026-12-01T04:31:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75497.94,
+   "bid": 75477.44,
+   "ask": 75518.44,
+   "volume_24h": 16.8
+  },
+  {
+   "timestamp": "2026-12-01T04:32:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75794.8,
+   "bid": 75770.29,
+   "ask": 75819.31,
+   "volume_24h": 22.46
+  },
+  {
+   "timestamp": "2026-12-01T04:33:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76089.9,
+   "bid": 76063.77,
+   "ask": 76116.03,
+   "volume_24h": 18.63
+  },
+  {
+   "timestamp": "2026-12-01T04:34:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76340.11,
+   "bid": 76310.01,
+   "ask": 76370.21,
+   "volume_24h": 19.94
+  },
+  {
+   "timestamp": "2026-12-01T04:35:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76532.81,
+   "bid": 76524.31,
+   "ask": 76541.31,
+   "volume_24h": 20.03
+  },
+  {
+   "timestamp": "2026-12-01T04:36:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76699.4,
+   "bid": 76671.62,
+   "ask": 76727.18,
+   "volume_24h": 19.28
+  },
+  {
+   "timestamp": "2026-12-01T04:37:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76891.43,
+   "bid": 76871.61,
+   "ask": 76911.25,
+   "volume_24h": 19.48
+  },
+  {
+   "timestamp": "2026-12-01T04:38:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77119.9,
+   "bid": 77097.04,
+   "ask": 77142.76,
+   "volume_24h": 15.85
+  },
+  {
+   "timestamp": "2026-12-01T04:39:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77210.02,
+   "bid": 77191.42,
+   "ask": 77228.62,
+   "volume_24h": 25.63
+  },
+  {
+   "timestamp": "2026-12-01T04:40:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77250.49,
+   "bid": 77227.7,
+   "ask": 77273.28,
+   "volume_24h": 24.22
+  },
+  {
+   "timestamp": "2026-12-01T04:41:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77414.37,
+   "bid": 77386.83,
+   "ask": 77441.91,
+   "volume_24h": 24.31
+  },
+  {
+   "timestamp": "2026-12-01T04:42:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77321.32,
+   "bid": 77296.92,
+   "ask": 77345.72,
+   "volume_24h": 23.11
+  },
+  {
+   "timestamp": "2026-12-01T04:43:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77274.1,
+   "bid": 77246.15,
+   "ask": 77302.05,
+   "volume_24h": 14.43
+  },
+  {
+   "timestamp": "2026-12-01T04:44:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77227.95,
+   "bid": 77198.89,
+   "ask": 77257.01,
+   "volume_24h": 25.97
+  },
+  {
+   "timestamp": "2026-12-01T04:45:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77065.36,
+   "bid": 77040.39,
+   "ask": 77090.33,
+   "volume_24h": 19.21
+  },
+  {
+   "timestamp": "2026-12-01T04:46:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76918.62,
+   "bid": 76890.79,
+   "ask": 76946.45,
+   "volume_24h": 19.32
+  },
+  {
+   "timestamp": "2026-12-01T04:47:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76719.03,
+   "bid": 76695.39,
+   "ask": 76742.67,
+   "volume_24h": 24.84
+  },
+  {
+   "timestamp": "2026-12-01T04:48:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76595.08,
+   "bid": 76580.68,
+   "ask": 76609.48,
+   "volume_24h": 18.5
+  },
+  {
+   "timestamp": "2026-12-01T04:49:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76367.51,
+   "bid": 76356.54,
+   "ask": 76378.48,
+   "volume_24h": 20.37
+  },
+  {
+   "timestamp": "2026-12-01T04:50:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75966.92,
+   "bid": 75955.45,
+   "ask": 75978.39,
+   "volume_24h": 14.95
+  },
+  {
+   "timestamp": "2026-12-01T04:51:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75684.93,
+   "bid": 75657.59,
+   "ask": 75712.27,
+   "volume_24h": 21.44
+  },
+  {
+   "timestamp": "2026-12-01T04:52:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75518.07,
+   "bid": 75507.28,
+   "ask": 75528.86,
+   "volume_24h": 19.53
+  },
+  {
+   "timestamp": "2026-12-01T04:53:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75577.99,
+   "bid": 75564.67,
+   "ask": 75591.31,
+   "volume_24h": 17.06
+  },
+  {
+   "timestamp": "2026-12-01T04:54:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75633.86,
+   "bid": 75605.85,
+   "ask": 75661.87,
+   "volume_24h": 22.13
+  },
+  {
+   "timestamp": "2026-12-01T04:55:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75562.88,
+   "bid": 75551.74,
+   "ask": 75574.02,
+   "volume_24h": 19.3
+  },
+  {
+   "timestamp": "2026-12-01T04:56:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75435.11,
+   "bid": 75413.11,
+   "ask": 75457.11,
+   "volume_24h": 19.09
+  },
+  {
+   "timestamp": "2026-12-01T04:57:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75485.54,
+   "bid": 75472.33,
+   "ask": 75498.75,
+   "volume_24h": 24.14
+  },
+  {
+   "timestamp": "2026-12-01T04:58:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75458.29,
+   "bid": 75439.81,
+   "ask": 75476.77,
+   "volume_24h": 16.85
+  },
+  {
+   "timestamp": "2026-12-01T04:59:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75469.06,
+   "bid": 75448.56,
+   "ask": 75489.56,
+   "volume_24h": 20.9
+  },
+  {
+   "timestamp": "2026-12-01T05:00:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75437.51,
+   "bid": 75407.83,
+   "ask": 75467.19,
+   "volume_24h": 21.9
+  },
+  {
+   "timestamp": "2026-12-01T05:01:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75282.3,
+   "bid": 75268.57,
+   "ask": 75296.03,
+   "volume_24h": 20.79
+  },
+  {
+   "timestamp": "2026-12-01T05:02:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75020.53,
+   "bid": 75011.92,
+   "ask": 75029.14,
+   "volume_24h": 21.28
+  },
+  {
+   "timestamp": "2026-12-01T05:03:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74625.47,
+   "bid": 74606.89,
+   "ask": 74644.05,
+   "volume_24h": 24.85
+  },
+  {
+   "timestamp": "2026-12-01T05:04:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74275.96,
+   "bid": 74255.01,
+   "ask": 74296.91,
+   "volume_24h": 18.23
+  },
+  {
+   "timestamp": "2026-12-01T05:05:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74063.48,
+   "bid": 74041.93,
+   "ask": 74085.03,
+   "volume_24h": 21.45
+  },
+  {
+   "timestamp": "2026-12-01T05:06:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73582.67,
+   "bid": 73560.76,
+   "ask": 73604.58,
+   "volume_24h": 24.06
+  },
+  {
+   "timestamp": "2026-12-01T05:07:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73002.61,
+   "bid": 72981.55,
+   "ask": 73023.67,
+   "volume_24h": 24.84
+  },
+  {
+   "timestamp": "2026-12-01T05:08:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72483.07,
+   "bid": 72466.24,
+   "ask": 72499.9,
+   "volume_24h": 20.95
+  },
+  {
+   "timestamp": "2026-12-01T05:09:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71942.89,
+   "bid": 71919.89,
+   "ask": 71965.89,
+   "volume_24h": 15.08
+  },
+  {
+   "timestamp": "2026-12-01T05:10:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71431.26,
+   "bid": 71420.35,
+   "ask": 71442.17,
+   "volume_24h": 15.59
+  },
+  {
+   "timestamp": "2026-12-01T05:11:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71119.44,
+   "bid": 71100.82,
+   "ask": 71138.06,
+   "volume_24h": 25.66
+  },
+  {
+   "timestamp": "2026-12-01T05:12:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70521.51,
+   "bid": 70496.89,
+   "ask": 70546.13,
+   "volume_24h": 17.08
+  },
+  {
+   "timestamp": "2026-12-01T05:13:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70125.32,
+   "bid": 70100.96,
+   "ask": 70149.68,
+   "volume_24h": 19.78
+  },
+  {
+   "timestamp": "2026-12-01T05:14:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69871.62,
+   "bid": 69857.53,
+   "ask": 69885.71,
+   "volume_24h": 15.38
+  },
+  {
+   "timestamp": "2026-12-01T05:15:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69501.44,
+   "bid": 69474.41,
+   "ask": 69528.47,
+   "volume_24h": 15.69
+  },
+  {
+   "timestamp": "2026-12-01T05:16:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69489.54,
+   "bid": 69467.49,
+   "ask": 69511.59,
+   "volume_24h": 25.76
+  },
+  {
+   "timestamp": "2026-12-01T05:17:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69339.74,
+   "bid": 69312.68,
+   "ask": 69366.8,
+   "volume_24h": 23.66
+  },
+  {
+   "timestamp": "2026-12-01T05:18:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69183.47,
+   "bid": 69176.26,
+   "ask": 69190.68,
+   "volume_24h": 20.44
+  },
+  {
+   "timestamp": "2026-12-01T05:19:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69283.67,
+   "bid": 69267.29,
+   "ask": 69300.05,
+   "volume_24h": 22.07
+  },
+  {
+   "timestamp": "2026-12-01T05:20:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69255.96,
+   "bid": 69231.95,
+   "ask": 69279.97,
+   "volume_24h": 25.28
+  },
+  {
+   "timestamp": "2026-12-01T05:21:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69206.41,
+   "bid": 69197.24,
+   "ask": 69215.58,
+   "volume_24h": 16.81
+  },
+  {
+   "timestamp": "2026-12-01T05:22:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69435.84,
+   "bid": 69417.2,
+   "ask": 69454.48,
+   "volume_24h": 24.98
+  },
+  {
+   "timestamp": "2026-12-01T05:23:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69514.24,
+   "bid": 69502.67,
+   "ask": 69525.81,
+   "volume_24h": 14.76
+  },
+  {
+   "timestamp": "2026-12-01T05:24:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69630.81,
+   "bid": 69617.53,
+   "ask": 69644.09,
+   "volume_24h": 18.9
+  },
+  {
+   "timestamp": "2026-12-01T05:25:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69474.44,
+   "bid": 69464.58,
+   "ask": 69484.3,
+   "volume_24h": 25.36
+  },
+  {
+   "timestamp": "2026-12-01T05:26:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69419.91,
+   "bid": 69410.94,
+   "ask": 69428.88,
+   "volume_24h": 24.65
+  },
+  {
+   "timestamp": "2026-12-01T05:27:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69454.25,
+   "bid": 69444.48,
+   "ask": 69464.02,
+   "volume_24h": 19.44
+  },
+  {
+   "timestamp": "2026-12-01T05:28:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69294.31,
+   "bid": 69267.72,
+   "ask": 69320.9,
+   "volume_24h": 19.03
+  },
+  {
+   "timestamp": "2026-12-01T05:29:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69050.51,
+   "bid": 69028.23,
+   "ask": 69072.79,
+   "volume_24h": 15.85
+  },
+  {
+   "timestamp": "2026-12-01T05:30:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68873.45,
+   "bid": 68856.45,
+   "ask": 68890.45,
+   "volume_24h": 18.9
+  },
+  {
+   "timestamp": "2026-12-01T05:31:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68735.46,
+   "bid": 68708.97,
+   "ask": 68761.95,
+   "volume_24h": 14.39
+  },
+  {
+   "timestamp": "2026-12-01T05:32:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68515.32,
+   "bid": 68488.93,
+   "ask": 68541.71,
+   "volume_24h": 24.27
+  },
+  {
+   "timestamp": "2026-12-01T05:33:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68433.75,
+   "bid": 68424.87,
+   "ask": 68442.63,
+   "volume_24h": 22.23
+  },
+  {
+   "timestamp": "2026-12-01T05:34:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68093.18,
+   "bid": 68079.04,
+   "ask": 68107.32,
+   "volume_24h": 18.78
+  },
+  {
+   "timestamp": "2026-12-01T05:35:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67947.98,
+   "bid": 67937.32,
+   "ask": 67958.64,
+   "volume_24h": 15.47
+  },
+  {
+   "timestamp": "2026-12-01T05:36:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67963.09,
+   "bid": 67942.78,
+   "ask": 67983.4,
+   "volume_24h": 21.7
+  },
+  {
+   "timestamp": "2026-12-01T05:37:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67903.82,
+   "bid": 67884.87,
+   "ask": 67922.77,
+   "volume_24h": 14.26
+  },
+  {
+   "timestamp": "2026-12-01T05:38:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67988.67,
+   "bid": 67979.3,
+   "ask": 67998.04,
+   "volume_24h": 20.77
+  },
+  {
+   "timestamp": "2026-12-01T05:39:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68055.33,
+   "bid": 68047.12,
+   "ask": 68063.54,
+   "volume_24h": 23.18
+  },
+  {
+   "timestamp": "2026-12-01T05:40:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68249.49,
+   "bid": 68224.86,
+   "ask": 68274.12,
+   "volume_24h": 17.94
+  },
+  {
+   "timestamp": "2026-12-01T05:41:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68528.2,
+   "bid": 68518.31,
+   "ask": 68538.09,
+   "volume_24h": 24.81
+  },
+  {
+   "timestamp": "2026-12-01T05:42:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68948.65,
+   "bid": 68938.76,
+   "ask": 68958.54,
+   "volume_24h": 15.56
+  },
+  {
+   "timestamp": "2026-12-01T05:43:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69227.89,
+   "bid": 69215.76,
+   "ask": 69240.02,
+   "volume_24h": 16.09
+  },
+  {
+   "timestamp": "2026-12-01T05:44:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69501.52,
+   "bid": 69494.26,
+   "ask": 69508.78,
+   "volume_24h": 23.48
+  },
+  {
+   "timestamp": "2026-12-01T05:45:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69761.43,
+   "bid": 69749.47,
+   "ask": 69773.39,
+   "volume_24h": 17.89
+  },
+  {
+   "timestamp": "2026-12-01T05:46:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70027.73,
+   "bid": 70005.14,
+   "ask": 70050.32,
+   "volume_24h": 20.31
+  },
+  {
+   "timestamp": "2026-12-01T05:47:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70269.45,
+   "bid": 70246.7,
+   "ask": 70292.2,
+   "volume_24h": 19.71
+  },
+  {
+   "timestamp": "2026-12-01T05:48:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70456.32,
+   "bid": 70446.97,
+   "ask": 70465.67,
+   "volume_24h": 20.05
+  },
+  {
+   "timestamp": "2026-12-01T05:49:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70469.47,
+   "bid": 70442.44,
+   "ask": 70496.5,
+   "volume_24h": 14.52
+  },
+  {
+   "timestamp": "2026-12-01T05:50:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70559.81,
+   "bid": 70541.72,
+   "ask": 70577.9,
+   "volume_24h": 19.5
+  },
+  {
+   "timestamp": "2026-12-01T05:51:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70387.94,
+   "bid": 70360.54,
+   "ask": 70415.34,
+   "volume_24h": 14.73
+  },
+  {
+   "timestamp": "2026-12-01T05:52:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70244.73,
+   "bid": 70223.25,
+   "ask": 70266.21,
+   "volume_24h": 19.88
+  },
+  {
+   "timestamp": "2026-12-01T05:53:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70150.62,
+   "bid": 70124.46,
+   "ask": 70176.78,
+   "volume_24h": 14.88
+  },
+  {
+   "timestamp": "2026-12-01T05:54:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70107.47,
+   "bid": 70099.08,
+   "ask": 70115.86,
+   "volume_24h": 17.3
+  },
+  {
+   "timestamp": "2026-12-01T05:55:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69991.84,
+   "bid": 69971.55,
+   "ask": 70012.13,
+   "volume_24h": 20.58
+  },
+  {
+   "timestamp": "2026-12-01T05:56:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69684.18,
+   "bid": 69666.12,
+   "ask": 69702.24,
+   "volume_24h": 19.44
+  },
+  {
+   "timestamp": "2026-12-01T05:57:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69745.01,
+   "bid": 69725.37,
+   "ask": 69764.65,
+   "volume_24h": 15.19
+  },
+  {
+   "timestamp": "2026-12-01T05:58:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69525.87,
+   "bid": 69505.34,
+   "ask": 69546.4,
+   "volume_24h": 23.23
+  },
+  {
+   "timestamp": "2026-12-01T05:59:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69226.88,
+   "bid": 69204.99,
+   "ask": 69248.77,
+   "volume_24h": 16.58
+  },
+  {
+   "timestamp": "2026-12-01T06:00:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69063.4,
+   "bid": 69049.47,
+   "ask": 69077.33,
+   "volume_24h": 19.44
+  },
+  {
+   "timestamp": "2026-12-01T06:01:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69014.42,
+   "bid": 68998.91,
+   "ask": 69029.93,
+   "volume_24h": 15.14
+  },
+  {
+   "timestamp": "2026-12-01T06:02:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68877.26,
+   "bid": 68862.64,
+   "ask": 68891.88,
+   "volume_24h": 15.83
+  },
+  {
+   "timestamp": "2026-12-01T06:03:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68943.6,
+   "bid": 68917.62,
+   "ask": 68969.58,
+   "volume_24h": 14.81
+  },
+  {
+   "timestamp": "2026-12-01T06:04:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69004.09,
+   "bid": 68995.19,
+   "ask": 69012.99,
+   "volume_24h": 22.87
+  },
+  {
+   "timestamp": "2026-12-01T06:05:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69037.17,
+   "bid": 69013.45,
+   "ask": 69060.89,
+   "volume_24h": 20.68
+  },
+  {
+   "timestamp": "2026-12-01T06:06:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69023.47,
+   "bid": 69009.74,
+   "ask": 69037.2,
+   "volume_24h": 15.47
+  },
+  {
+   "timestamp": "2026-12-01T06:07:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69046.82,
+   "bid": 69032.59,
+   "ask": 69061.05,
+   "volume_24h": 21.98
+  },
+  {
+   "timestamp": "2026-12-01T06:08:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69112.69,
+   "bid": 69090.83,
+   "ask": 69134.55,
+   "volume_24h": 25.62
+  },
+  {
+   "timestamp": "2026-12-01T06:09:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68985.05,
+   "bid": 68965.73,
+   "ask": 69004.37,
+   "volume_24h": 18.22
+  },
+  {
+   "timestamp": "2026-12-01T06:10:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68939.67,
+   "bid": 68919.19,
+   "ask": 68960.15,
+   "volume_24h": 16.69
+  },
+  {
+   "timestamp": "2026-12-01T06:11:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68873.15,
+   "bid": 68864.03,
+   "ask": 68882.27,
+   "volume_24h": 24.14
+  },
+  {
+   "timestamp": "2026-12-01T06:12:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68688.84,
+   "bid": 68670.14,
+   "ask": 68707.54,
+   "volume_24h": 23.69
+  },
+  {
+   "timestamp": "2026-12-01T06:13:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68651.43,
+   "bid": 68627.16,
+   "ask": 68675.7,
+   "volume_24h": 25.69
+  },
+  {
+   "timestamp": "2026-12-01T06:14:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68505.54,
+   "bid": 68485.48,
+   "ask": 68525.6,
+   "volume_24h": 14.32
+  },
+  {
+   "timestamp": "2026-12-01T06:15:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68164.71,
+   "bid": 68138.89,
+   "ask": 68190.53,
+   "volume_24h": 23.95
+  },
+  {
+   "timestamp": "2026-12-01T06:16:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67888.89,
+   "bid": 67867.79,
+   "ask": 67909.99,
+   "volume_24h": 17.71
+  },
+  {
+   "timestamp": "2026-12-01T06:17:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67647.51,
+   "bid": 67633.85,
+   "ask": 67661.17,
+   "volume_24h": 14.07
+  },
+  {
+   "timestamp": "2026-12-01T06:18:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67417.25,
+   "bid": 67402.4,
+   "ask": 67432.1,
+   "volume_24h": 15.7
+  },
+  {
+   "timestamp": "2026-12-01T06:19:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67044.44,
+   "bid": 67025.0,
+   "ask": 67063.88,
+   "volume_24h": 14.37
+  },
+  {
+   "timestamp": "2026-12-01T06:20:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66769.18,
+   "bid": 66754.09,
+   "ask": 66784.27,
+   "volume_24h": 18.09
+  },
+  {
+   "timestamp": "2026-12-01T06:21:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66474.21,
+   "bid": 66460.18,
+   "ask": 66488.24,
+   "volume_24h": 22.66
+  },
+  {
+   "timestamp": "2026-12-01T06:22:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66299.0,
+   "bid": 66290.68,
+   "ask": 66307.32,
+   "volume_24h": 14.63
+  },
+  {
+   "timestamp": "2026-12-01T06:23:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66058.97,
+   "bid": 66049.24,
+   "ask": 66068.7,
+   "volume_24h": 21.41
+  },
+  {
+   "timestamp": "2026-12-01T06:24:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 65952.77,
+   "bid": 65933.08,
+   "ask": 65972.46,
+   "volume_24h": 19.83
+  },
+  {
+   "timestamp": "2026-12-01T06:25:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 65881.25,
+   "bid": 65865.93,
+   "ask": 65896.57,
+   "volume_24h": 17.28
+  },
+  {
+   "timestamp": "2026-12-01T06:26:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 65927.28,
+   "bid": 65912.18,
+   "ask": 65942.38,
+   "volume_24h": 17.4
+  },
+  {
+   "timestamp": "2026-12-01T06:27:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 65987.26,
+   "bid": 65967.23,
+   "ask": 66007.29,
+   "volume_24h": 19.84
+  },
+  {
+   "timestamp": "2026-12-01T06:28:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66120.84,
+   "bid": 66106.39,
+   "ask": 66135.29,
+   "volume_24h": 21.19
+  },
+  {
+   "timestamp": "2026-12-01T06:29:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66281.14,
+   "bid": 66274.36,
+   "ask": 66287.92,
+   "volume_24h": 17.62
+  },
+  {
+   "timestamp": "2026-12-01T06:30:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66496.71,
+   "bid": 66484.96,
+   "ask": 66508.46,
+   "volume_24h": 17.94
+  },
+  {
+   "timestamp": "2026-12-01T06:31:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 66754.4,
+   "bid": 66747.57,
+   "ask": 66761.23,
+   "volume_24h": 22.96
+  },
+  {
+   "timestamp": "2026-12-01T06:32:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67002.42,
+   "bid": 66981.58,
+   "ask": 67023.26,
+   "volume_24h": 20.0
+  },
+  {
+   "timestamp": "2026-12-01T06:33:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67271.29,
+   "bid": 67247.74,
+   "ask": 67294.84,
+   "volume_24h": 23.67
+  },
+  {
+   "timestamp": "2026-12-01T06:34:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67590.32,
+   "bid": 67582.7,
+   "ask": 67597.94,
+   "volume_24h": 14.22
+  },
+  {
+   "timestamp": "2026-12-01T06:35:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67802.9,
+   "bid": 67777.38,
+   "ask": 67828.42,
+   "volume_24h": 24.35
+  },
+  {
+   "timestamp": "2026-12-01T06:36:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67815.88,
+   "bid": 67794.66,
+   "ask": 67837.1,
+   "volume_24h": 19.01
+  },
+  {
+   "timestamp": "2026-12-01T06:37:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67843.74,
+   "bid": 67834.61,
+   "ask": 67852.87,
+   "volume_24h": 14.25
+  },
+  {
+   "timestamp": "2026-12-01T06:38:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67826.26,
+   "bid": 67806.9,
+   "ask": 67845.62,
+   "volume_24h": 23.98
+  },
+  {
+   "timestamp": "2026-12-01T06:39:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67985.5,
+   "bid": 67959.94,
+   "ask": 68011.06,
+   "volume_24h": 15.06
+  },
+  {
+   "timestamp": "2026-12-01T06:40:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68033.98,
+   "bid": 68015.16,
+   "ask": 68052.8,
+   "volume_24h": 20.29
+  },
+  {
+   "timestamp": "2026-12-01T06:41:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67997.36,
+   "bid": 67982.49,
+   "ask": 68012.23,
+   "volume_24h": 17.72
+  },
+  {
+   "timestamp": "2026-12-01T06:42:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67986.07,
+   "bid": 67975.84,
+   "ask": 67996.3,
+   "volume_24h": 20.13
+  },
+  {
+   "timestamp": "2026-12-01T06:43:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68102.57,
+   "bid": 68093.43,
+   "ask": 68111.71,
+   "volume_24h": 20.12
+  },
+  {
+   "timestamp": "2026-12-01T06:44:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68256.09,
+   "bid": 68234.37,
+   "ask": 68277.81,
+   "volume_24h": 23.83
+  },
+  {
+   "timestamp": "2026-12-01T06:45:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68350.29,
+   "bid": 68326.74,
+   "ask": 68373.84,
+   "volume_24h": 16.84
+  },
+  {
+   "timestamp": "2026-12-01T06:46:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68575.16,
+   "bid": 68555.91,
+   "ask": 68594.41,
+   "volume_24h": 23.12
+  },
+  {
+   "timestamp": "2026-12-01T06:47:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68868.46,
+   "bid": 68848.03,
+   "ask": 68888.89,
+   "volume_24h": 16.13
+  },
+  {
+   "timestamp": "2026-12-01T06:48:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69190.27,
+   "bid": 69167.69,
+   "ask": 69212.85,
+   "volume_24h": 23.12
+  },
+  {
+   "timestamp": "2026-12-01T06:49:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69457.27,
+   "bid": 69440.97,
+   "ask": 69473.57,
+   "volume_24h": 25.09
+  },
+  {
+   "timestamp": "2026-12-01T06:50:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69761.37,
+   "bid": 69741.32,
+   "ask": 69781.42,
+   "volume_24h": 24.37
+  },
+  {
+   "timestamp": "2026-12-01T06:51:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70167.59,
+   "bid": 70147.37,
+   "ask": 70187.81,
+   "volume_24h": 15.81
+  },
+  {
+   "timestamp": "2026-12-01T06:52:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70730.45,
+   "bid": 70716.95,
+   "ask": 70743.95,
+   "volume_24h": 17.3
+  },
+  {
+   "timestamp": "2026-12-01T06:53:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71257.95,
+   "bid": 71249.62,
+   "ask": 71266.28,
+   "volume_24h": 20.09
+  },
+  {
+   "timestamp": "2026-12-01T06:54:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71706.45,
+   "bid": 71698.06,
+   "ask": 71714.84,
+   "volume_24h": 23.98
+  },
+  {
+   "timestamp": "2026-12-01T06:55:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72257.86,
+   "bid": 72248.97,
+   "ask": 72266.75,
+   "volume_24h": 24.37
+  },
+  {
+   "timestamp": "2026-12-01T06:56:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72758.53,
+   "bid": 72740.19,
+   "ask": 72776.87,
+   "volume_24h": 19.55
+  },
+  {
+   "timestamp": "2026-12-01T06:57:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73040.82,
+   "bid": 73021.37,
+   "ask": 73060.27,
+   "volume_24h": 23.5
+  },
+  {
+   "timestamp": "2026-12-01T06:58:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73439.89,
+   "bid": 73414.7,
+   "ask": 73465.08,
+   "volume_24h": 21.82
+  },
+  {
+   "timestamp": "2026-12-01T06:59:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73640.57,
+   "bid": 73626.1,
+   "ask": 73655.04,
+   "volume_24h": 19.71
+  },
+  {
+   "timestamp": "2026-12-01T07:00:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73856.52,
+   "bid": 73846.84,
+   "ask": 73866.2,
+   "volume_24h": 24.79
+  },
+  {
+   "timestamp": "2026-12-01T07:01:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74019.62,
+   "bid": 74004.59,
+   "ask": 74034.65,
+   "volume_24h": 22.57
+  },
+  {
+   "timestamp": "2026-12-01T07:02:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74049.0,
+   "bid": 74036.09,
+   "ask": 74061.91,
+   "volume_24h": 19.25
+  },
+  {
+   "timestamp": "2026-12-01T07:03:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74090.16,
+   "bid": 74072.98,
+   "ask": 74107.34,
+   "volume_24h": 20.27
+  },
+  {
+   "timestamp": "2026-12-01T07:04:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74149.81,
+   "bid": 74136.1,
+   "ask": 74163.52,
+   "volume_24h": 18.91
+  },
+  {
+   "timestamp": "2026-12-01T07:05:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74218.45,
+   "bid": 74203.49,
+   "ask": 74233.41,
+   "volume_24h": 21.17
+  },
+  {
+   "timestamp": "2026-12-01T07:06:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74243.27,
+   "bid": 74234.38,
+   "ask": 74252.16,
+   "volume_24h": 15.13
+  },
+  {
+   "timestamp": "2026-12-01T07:07:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74123.23,
+   "bid": 74100.73,
+   "ask": 74145.73,
+   "volume_24h": 17.41
+  },
+  {
+   "timestamp": "2026-12-01T07:08:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74131.98,
+   "bid": 74104.41,
+   "ask": 74159.55,
+   "volume_24h": 24.48
+  },
+  {
+   "timestamp": "2026-12-01T07:09:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74065.72,
+   "bid": 74050.91,
+   "ask": 74080.53,
+   "volume_24h": 20.99
+  },
+  {
+   "timestamp": "2026-12-01T07:10:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74218.76,
+   "bid": 74189.79,
+   "ask": 74247.73,
+   "volume_24h": 22.38
+  },
+  {
+   "timestamp": "2026-12-01T07:11:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74420.77,
+   "bid": 74404.58,
+   "ask": 74436.96,
+   "volume_24h": 21.14
+  },
+  {
+   "timestamp": "2026-12-01T07:12:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74663.77,
+   "bid": 74647.87,
+   "ask": 74679.67,
+   "volume_24h": 23.5
+  },
+  {
+   "timestamp": "2026-12-01T07:13:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74833.67,
+   "bid": 74807.93,
+   "ask": 74859.41,
+   "volume_24h": 22.04
+  },
+  {
+   "timestamp": "2026-12-01T07:14:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75122.88,
+   "bid": 75099.92,
+   "ask": 75145.84,
+   "volume_24h": 20.32
+  },
+  {
+   "timestamp": "2026-12-01T07:15:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75217.3,
+   "bid": 75195.2,
+   "ask": 75239.4,
+   "volume_24h": 19.08
+  },
+  {
+   "timestamp": "2026-12-01T07:16:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75381.5,
+   "bid": 75369.89,
+   "ask": 75393.11,
+   "volume_24h": 16.57
+  },
+  {
+   "timestamp": "2026-12-01T07:17:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75646.08,
+   "bid": 75617.01,
+   "ask": 75675.15,
+   "volume_24h": 19.84
+  },
+  {
+   "timestamp": "2026-12-01T07:18:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75815.08,
+   "bid": 75805.74,
+   "ask": 75824.42,
+   "volume_24h": 24.13
+  },
+  {
+   "timestamp": "2026-12-01T07:19:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75977.26,
+   "bid": 75967.36,
+   "ask": 75987.16,
+   "volume_24h": 23.25
+  },
+  {
+   "timestamp": "2026-12-01T07:20:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76127.69,
+   "bid": 76119.22,
+   "ask": 76136.16,
+   "volume_24h": 18.04
+  },
+  {
+   "timestamp": "2026-12-01T07:21:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75952.28,
+   "bid": 75927.22,
+   "ask": 75977.34,
+   "volume_24h": 15.57
+  },
+  {
+   "timestamp": "2026-12-01T07:22:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75837.76,
+   "bid": 75811.26,
+   "ask": 75864.26,
+   "volume_24h": 23.25
+  },
+  {
+   "timestamp": "2026-12-01T07:23:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75736.34,
+   "bid": 75710.38,
+   "ask": 75762.3,
+   "volume_24h": 15.99
+  },
+  {
+   "timestamp": "2026-12-01T07:24:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75452.45,
+   "bid": 75429.59,
+   "ask": 75475.31,
+   "volume_24h": 16.85
+  },
+  {
+   "timestamp": "2026-12-01T07:25:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75244.88,
+   "bid": 75227.33,
+   "ask": 75262.43,
+   "volume_24h": 17.42
+  },
+  {
+   "timestamp": "2026-12-01T07:26:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74966.33,
+   "bid": 74946.82,
+   "ask": 74985.84,
+   "volume_24h": 17.71
+  },
+  {
+   "timestamp": "2026-12-01T07:27:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74572.67,
+   "bid": 74547.12,
+   "ask": 74598.22,
+   "volume_24h": 19.63
+  },
+  {
+   "timestamp": "2026-12-01T07:28:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74320.78,
+   "bid": 74292.23,
+   "ask": 74349.33,
+   "volume_24h": 25.81
+  },
+  {
+   "timestamp": "2026-12-01T07:29:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73965.49,
+   "bid": 73947.85,
+   "ask": 73983.13,
+   "volume_24h": 17.38
+  },
+  {
+   "timestamp": "2026-12-01T07:30:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73634.59,
+   "bid": 73605.88,
+   "ask": 73663.3,
+   "volume_24h": 23.8
+  },
+  {
+   "timestamp": "2026-12-01T07:31:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73500.08,
+   "bid": 73475.06,
+   "ask": 73525.1,
+   "volume_24h": 15.66
+  },
+  {
+   "timestamp": "2026-12-01T07:32:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73342.34,
+   "bid": 73315.77,
+   "ask": 73368.91,
+   "volume_24h": 20.65
+  },
+  {
+   "timestamp": "2026-12-01T07:33:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73367.97,
+   "bid": 73358.38,
+   "ask": 73377.56,
+   "volume_24h": 24.15
+  },
+  {
+   "timestamp": "2026-12-01T07:34:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73367.41,
+   "bid": 73343.28,
+   "ask": 73391.54,
+   "volume_24h": 17.27
+  },
+  {
+   "timestamp": "2026-12-01T07:35:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73323.0,
+   "bid": 73295.75,
+   "ask": 73350.25,
+   "volume_24h": 15.77
+  },
+  {
+   "timestamp": "2026-12-01T07:36:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73193.43,
+   "bid": 73181.24,
+   "ask": 73205.62,
+   "volume_24h": 19.41
+  },
+  {
+   "timestamp": "2026-12-01T07:37:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73388.89,
+   "bid": 73373.85,
+   "ask": 73403.93,
+   "volume_24h": 14.32
+  },
+  {
+   "timestamp": "2026-12-01T07:38:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73631.43,
+   "bid": 73618.86,
+   "ask": 73644.0,
+   "volume_24h": 25.93
+  },
+  {
+   "timestamp": "2026-12-01T07:39:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73826.43,
+   "bid": 73810.74,
+   "ask": 73842.12,
+   "volume_24h": 14.34
+  },
+  {
+   "timestamp": "2026-12-01T07:40:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74144.86,
+   "bid": 74122.99,
+   "ask": 74166.73,
+   "volume_24h": 23.5
+  },
+  {
+   "timestamp": "2026-12-01T07:41:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74225.09,
+   "bid": 74214.6,
+   "ask": 74235.58,
+   "volume_24h": 17.44
+  },
+  {
+   "timestamp": "2026-12-01T07:42:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74422.52,
+   "bid": 74411.98,
+   "ask": 74433.06,
+   "volume_24h": 22.47
+  },
+  {
+   "timestamp": "2026-12-01T07:43:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74399.38,
+   "bid": 74381.93,
+   "ask": 74416.83,
+   "volume_24h": 14.06
+  },
+  {
+   "timestamp": "2026-12-01T07:44:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74520.74,
+   "bid": 74494.62,
+   "ask": 74546.86,
+   "volume_24h": 20.59
+  },
+  {
+   "timestamp": "2026-12-01T07:45:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74571.04,
+   "bid": 74547.31,
+   "ask": 74594.77,
+   "volume_24h": 20.33
+  },
+  {
+   "timestamp": "2026-12-01T07:46:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74602.81,
+   "bid": 74588.61,
+   "ask": 74617.01,
+   "volume_24h": 14.57
+  },
+  {
+   "timestamp": "2026-12-01T07:47:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74587.64,
+   "bid": 74570.79,
+   "ask": 74604.49,
+   "volume_24h": 23.53
+  },
+  {
+   "timestamp": "2026-12-01T07:48:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74453.92,
+   "bid": 74426.26,
+   "ask": 74481.58,
+   "volume_24h": 21.16
+  },
+  {
+   "timestamp": "2026-12-01T07:49:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74357.31,
+   "bid": 74349.51,
+   "ask": 74365.11,
+   "volume_24h": 20.18
+  },
+  {
+   "timestamp": "2026-12-01T07:50:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74247.64,
+   "bid": 74230.65,
+   "ask": 74264.63,
+   "volume_24h": 21.38
+  },
+  {
+   "timestamp": "2026-12-01T07:51:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74195.31,
+   "bid": 74182.54,
+   "ask": 74208.08,
+   "volume_24h": 19.0
+  },
+  {
+   "timestamp": "2026-12-01T07:52:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74097.64,
+   "bid": 74068.56,
+   "ask": 74126.72,
+   "volume_24h": 14.81
+  },
+  {
+   "timestamp": "2026-12-01T07:53:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74024.76,
+   "bid": 74005.68,
+   "ask": 74043.84,
+   "volume_24h": 20.09
+  },
+  {
+   "timestamp": "2026-12-01T07:54:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74145.58,
+   "bid": 74129.48,
+   "ask": 74161.68,
+   "volume_24h": 19.64
+  },
+  {
+   "timestamp": "2026-12-01T07:55:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74199.03,
+   "bid": 74177.46,
+   "ask": 74220.6,
+   "volume_24h": 25.77
+  },
+  {
+   "timestamp": "2026-12-01T07:56:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74320.68,
+   "bid": 74295.67,
+   "ask": 74345.69,
+   "volume_24h": 18.14
+  },
+  {
+   "timestamp": "2026-12-01T07:57:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74519.28,
+   "bid": 74495.44,
+   "ask": 74543.12,
+   "volume_24h": 21.54
+  },
+  {
+   "timestamp": "2026-12-01T07:58:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74777.78,
+   "bid": 74762.84,
+   "ask": 74792.72,
+   "volume_24h": 14.53
+  },
+  {
+   "timestamp": "2026-12-01T07:59:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74919.98,
+   "bid": 74900.22,
+   "ask": 74939.74,
+   "volume_24h": 23.76
+  },
+  {
+   "timestamp": "2026-12-01T08:00:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75319.03,
+   "bid": 75301.0,
+   "ask": 75337.06,
+   "volume_24h": 22.34
+  },
+  {
+   "timestamp": "2026-12-01T08:01:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75810.57,
+   "bid": 75788.62,
+   "ask": 75832.52,
+   "volume_24h": 23.74
+  },
+  {
+   "timestamp": "2026-12-01T08:02:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76313.39,
+   "bid": 76295.28,
+   "ask": 76331.5,
+   "volume_24h": 17.52
+  },
+  {
+   "timestamp": "2026-12-01T08:03:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76720.85,
+   "bid": 76712.17,
+   "ask": 76729.53,
+   "volume_24h": 16.39
+  },
+  {
+   "timestamp": "2026-12-01T08:04:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77248.72,
+   "bid": 77229.05,
+   "ask": 77268.39,
+   "volume_24h": 25.87
+  },
+  {
+   "timestamp": "2026-12-01T08:05:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77581.14,
+   "bid": 77560.74,
+   "ask": 77601.54,
+   "volume_24h": 17.04
+  },
+  {
+   "timestamp": "2026-12-01T08:06:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77804.33,
+   "bid": 77788.22,
+   "ask": 77820.44,
+   "volume_24h": 23.37
+  },
+  {
+   "timestamp": "2026-12-01T08:07:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77902.93,
+   "bid": 77874.91,
+   "ask": 77930.95,
+   "volume_24h": 17.98
+  },
+  {
+   "timestamp": "2026-12-01T08:08:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 78059.67,
+   "bid": 78031.03,
+   "ask": 78088.31,
+   "volume_24h": 22.92
+  },
+  {
+   "timestamp": "2026-12-01T08:09:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 78146.68,
+   "bid": 78117.89,
+   "ask": 78175.47,
+   "volume_24h": 18.64
+  },
+  {
+   "timestamp": "2026-12-01T08:10:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 78213.1,
+   "bid": 78193.6,
+   "ask": 78232.6,
+   "volume_24h": 25.09
+  },
+  {
+   "timestamp": "2026-12-01T08:11:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 78094.38,
+   "bid": 78074.4,
+   "ask": 78114.36,
+   "volume_24h": 23.61
+  },
+  {
+   "timestamp": "2026-12-01T08:12:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77943.41,
+   "bid": 77921.53,
+   "ask": 77965.29,
+   "volume_24h": 23.87
+  },
+  {
+   "timestamp": "2026-12-01T08:13:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77728.94,
+   "bid": 77708.45,
+   "ask": 77749.43,
+   "volume_24h": 17.85
+  },
+  {
+   "timestamp": "2026-12-01T08:14:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77655.95,
+   "bid": 77641.04,
+   "ask": 77670.86,
+   "volume_24h": 21.23
+  },
+  {
+   "timestamp": "2026-12-01T08:15:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77524.29,
+   "bid": 77506.63,
+   "ask": 77541.95,
+   "volume_24h": 22.28
+  },
+  {
+   "timestamp": "2026-12-01T08:16:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77320.84,
+   "bid": 77292.93,
+   "ask": 77348.75,
+   "volume_24h": 18.23
+  },
+  {
+   "timestamp": "2026-12-01T08:17:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77179.39,
+   "bid": 77148.56,
+   "ask": 77210.22,
+   "volume_24h": 17.29
+  },
+  {
+   "timestamp": "2026-12-01T08:18:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77270.92,
+   "bid": 77261.45,
+   "ask": 77280.39,
+   "volume_24h": 21.65
+  },
+  {
+   "timestamp": "2026-12-01T08:19:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 77143.21,
+   "bid": 77127.09,
+   "ask": 77159.33,
+   "volume_24h": 23.61
+  },
+  {
+   "timestamp": "2026-12-01T08:20:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76984.37,
+   "bid": 76973.37,
+   "ask": 76995.37,
+   "volume_24h": 21.29
+  },
+  {
+   "timestamp": "2026-12-01T08:21:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76754.67,
+   "bid": 76729.0,
+   "ask": 76780.34,
+   "volume_24h": 14.42
+  },
+  {
+   "timestamp": "2026-12-01T08:22:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76908.94,
+   "bid": 76892.8,
+   "ask": 76925.08,
+   "volume_24h": 18.59
+  },
+  {
+   "timestamp": "2026-12-01T08:23:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76997.71,
+   "bid": 76976.91,
+   "ask": 77018.51,
+   "volume_24h": 21.26
+  },
+  {
+   "timestamp": "2026-12-01T08:24:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76927.28,
+   "bid": 76911.0,
+   "ask": 76943.56,
+   "volume_24h": 23.16
+  },
+  {
+   "timestamp": "2026-12-01T08:25:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76743.57,
+   "bid": 76722.68,
+   "ask": 76764.46,
+   "volume_24h": 20.35
+  },
+  {
+   "timestamp": "2026-12-01T08:26:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76635.6,
+   "bid": 76622.2,
+   "ask": 76649.0,
+   "volume_24h": 15.36
+  },
+  {
+   "timestamp": "2026-12-01T08:27:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76677.72,
+   "bid": 76653.13,
+   "ask": 76702.31,
+   "volume_24h": 19.99
+  },
+  {
+   "timestamp": "2026-12-01T08:28:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76498.23,
+   "bid": 76484.57,
+   "ask": 76511.89,
+   "volume_24h": 17.12
+  },
+  {
+   "timestamp": "2026-12-01T08:29:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76426.55,
+   "bid": 76408.68,
+   "ask": 76444.42,
+   "volume_24h": 25.96
+  },
+  {
+   "timestamp": "2026-12-01T08:30:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76165.14,
+   "bid": 76146.3,
+   "ask": 76183.98,
+   "volume_24h": 15.47
+  },
+  {
+   "timestamp": "2026-12-01T08:31:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 76080.44,
+   "bid": 76053.37,
+   "ask": 76107.51,
+   "volume_24h": 19.42
+  },
+  {
+   "timestamp": "2026-12-01T08:32:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75807.42,
+   "bid": 75797.84,
+   "ask": 75817.0,
+   "volume_24h": 22.18
+  },
+  {
+   "timestamp": "2026-12-01T08:33:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 75337.15,
+   "bid": 75310.51,
+   "ask": 75363.79,
+   "volume_24h": 17.84
+  },
+  {
+   "timestamp": "2026-12-01T08:34:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74861.22,
+   "bid": 74841.56,
+   "ask": 74880.88,
+   "volume_24h": 24.7
+  },
+  {
+   "timestamp": "2026-12-01T08:35:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74398.75,
+   "bid": 74372.31,
+   "ask": 74425.19,
+   "volume_24h": 22.54
+  },
+  {
+   "timestamp": "2026-12-01T08:36:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 74005.33,
+   "bid": 73980.31,
+   "ask": 74030.35,
+   "volume_24h": 20.11
+  },
+  {
+   "timestamp": "2026-12-01T08:37:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73439.59,
+   "bid": 73429.57,
+   "ask": 73449.61,
+   "volume_24h": 16.41
+  },
+  {
+   "timestamp": "2026-12-01T08:38:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 73046.11,
+   "bid": 73038.23,
+   "ask": 73053.99,
+   "volume_24h": 20.65
+  },
+  {
+   "timestamp": "2026-12-01T08:39:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72699.04,
+   "bid": 72683.72,
+   "ask": 72714.36,
+   "volume_24h": 23.64
+  },
+  {
+   "timestamp": "2026-12-01T08:40:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 72160.86,
+   "bid": 72151.78,
+   "ask": 72169.94,
+   "volume_24h": 17.71
+  },
+  {
+   "timestamp": "2026-12-01T08:41:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71753.11,
+   "bid": 71724.42,
+   "ask": 71781.8,
+   "volume_24h": 22.63
+  },
+  {
+   "timestamp": "2026-12-01T08:42:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71297.18,
+   "bid": 71272.44,
+   "ask": 71321.92,
+   "volume_24h": 14.89
+  },
+  {
+   "timestamp": "2026-12-01T08:43:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 71025.5,
+   "bid": 70997.68,
+   "ask": 71053.32,
+   "volume_24h": 21.71
+  },
+  {
+   "timestamp": "2026-12-01T08:44:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70713.23,
+   "bid": 70698.85,
+   "ask": 70727.61,
+   "volume_24h": 24.54
+  },
+  {
+   "timestamp": "2026-12-01T08:45:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70616.84,
+   "bid": 70593.25,
+   "ask": 70640.43,
+   "volume_24h": 21.68
+  },
+  {
+   "timestamp": "2026-12-01T08:46:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70614.37,
+   "bid": 70598.14,
+   "ask": 70630.6,
+   "volume_24h": 24.93
+  },
+  {
+   "timestamp": "2026-12-01T08:47:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70751.3,
+   "bid": 70743.05,
+   "ask": 70759.55,
+   "volume_24h": 15.49
+  },
+  {
+   "timestamp": "2026-12-01T08:48:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70731.61,
+   "bid": 70717.69,
+   "ask": 70745.53,
+   "volume_24h": 22.51
+  },
+  {
+   "timestamp": "2026-12-01T08:49:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70729.99,
+   "bid": 70715.57,
+   "ask": 70744.41,
+   "volume_24h": 25.29
+  },
+  {
+   "timestamp": "2026-12-01T08:50:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70808.67,
+   "bid": 70796.27,
+   "ask": 70821.07,
+   "volume_24h": 21.62
+  },
+  {
+   "timestamp": "2026-12-01T08:51:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70636.1,
+   "bid": 70617.36,
+   "ask": 70654.84,
+   "volume_24h": 15.5
+  },
+  {
+   "timestamp": "2026-12-01T08:52:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70504.94,
+   "bid": 70487.26,
+   "ask": 70522.62,
+   "volume_24h": 16.02
+  },
+  {
+   "timestamp": "2026-12-01T08:53:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70473.96,
+   "bid": 70447.0,
+   "ask": 70500.92,
+   "volume_24h": 15.85
+  },
+  {
+   "timestamp": "2026-12-01T08:54:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70233.4,
+   "bid": 70213.63,
+   "ask": 70253.17,
+   "volume_24h": 24.11
+  },
+  {
+   "timestamp": "2026-12-01T08:55:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69920.68,
+   "bid": 69901.87,
+   "ask": 69939.49,
+   "volume_24h": 23.9
+  },
+  {
+   "timestamp": "2026-12-01T08:56:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69719.21,
+   "bid": 69698.82,
+   "ask": 69739.6,
+   "volume_24h": 20.92
+  },
+  {
+   "timestamp": "2026-12-01T08:57:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69475.77,
+   "bid": 69455.25,
+   "ask": 69496.29,
+   "volume_24h": 23.2
+  },
+  {
+   "timestamp": "2026-12-01T08:58:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69115.34,
+   "bid": 69098.1,
+   "ask": 69132.58,
+   "volume_24h": 21.53
+  },
+  {
+   "timestamp": "2026-12-01T08:59:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68921.85,
+   "bid": 68908.97,
+   "ask": 68934.73,
+   "volume_24h": 25.48
+  },
+  {
+   "timestamp": "2026-12-01T09:00:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68536.25,
+   "bid": 68515.31,
+   "ask": 68557.19,
+   "volume_24h": 17.57
+  },
+  {
+   "timestamp": "2026-12-01T09:01:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68347.36,
+   "bid": 68339.03,
+   "ask": 68355.69,
+   "volume_24h": 14.72
+  },
+  {
+   "timestamp": "2026-12-01T09:02:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68096.16,
+   "bid": 68085.18,
+   "ask": 68107.14,
+   "volume_24h": 21.28
+  },
+  {
+   "timestamp": "2026-12-01T09:03:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68020.25,
+   "bid": 68007.07,
+   "ask": 68033.43,
+   "volume_24h": 22.62
+  },
+  {
+   "timestamp": "2026-12-01T09:04:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67950.99,
+   "bid": 67924.31,
+   "ask": 67977.67,
+   "volume_24h": 15.57
+  },
+  {
+   "timestamp": "2026-12-01T09:05:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67799.2,
+   "bid": 67784.88,
+   "ask": 67813.52,
+   "volume_24h": 20.74
+  },
+  {
+   "timestamp": "2026-12-01T09:06:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67835.31,
+   "bid": 67823.08,
+   "ask": 67847.54,
+   "volume_24h": 16.98
+  },
+  {
+   "timestamp": "2026-12-01T09:07:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68052.18,
+   "bid": 68043.4,
+   "ask": 68060.96,
+   "volume_24h": 17.48
+  },
+  {
+   "timestamp": "2026-12-01T09:08:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68151.94,
+   "bid": 68140.05,
+   "ask": 68163.83,
+   "volume_24h": 24.38
+  },
+  {
+   "timestamp": "2026-12-01T09:09:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68454.93,
+   "bid": 68444.8,
+   "ask": 68465.06,
+   "volume_24h": 17.93
+  },
+  {
+   "timestamp": "2026-12-01T09:10:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68647.42,
+   "bid": 68624.84,
+   "ask": 68670.0,
+   "volume_24h": 19.98
+  },
+  {
+   "timestamp": "2026-12-01T09:11:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68885.49,
+   "bid": 68867.96,
+   "ask": 68903.02,
+   "volume_24h": 19.99
+  },
+  {
+   "timestamp": "2026-12-01T09:12:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69151.24,
+   "bid": 69124.72,
+   "ask": 69177.76,
+   "volume_24h": 20.07
+  },
+  {
+   "timestamp": "2026-12-01T09:13:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69425.62,
+   "bid": 69398.54,
+   "ask": 69452.7,
+   "volume_24h": 16.58
+  },
+  {
+   "timestamp": "2026-12-01T09:14:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69638.36,
+   "bid": 69621.06,
+   "ask": 69655.66,
+   "volume_24h": 24.59
+  },
+  {
+   "timestamp": "2026-12-01T09:15:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69849.51,
+   "bid": 69828.82,
+   "ask": 69870.2,
+   "volume_24h": 19.65
+  },
+  {
+   "timestamp": "2026-12-01T09:16:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69832.57,
+   "bid": 69816.56,
+   "ask": 69848.58,
+   "volume_24h": 24.59
+  },
+  {
+   "timestamp": "2026-12-01T09:17:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69887.32,
+   "bid": 69865.08,
+   "ask": 69909.56,
+   "volume_24h": 23.17
+  },
+  {
+   "timestamp": "2026-12-01T09:18:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69870.45,
+   "bid": 69851.51,
+   "ask": 69889.39,
+   "volume_24h": 16.34
+  },
+  {
+   "timestamp": "2026-12-01T09:19:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69924.86,
+   "bid": 69906.26,
+   "ask": 69943.46,
+   "volume_24h": 14.88
+  },
+  {
+   "timestamp": "2026-12-01T09:20:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69729.5,
+   "bid": 69716.68,
+   "ask": 69742.32,
+   "volume_24h": 25.87
+  },
+  {
+   "timestamp": "2026-12-01T09:21:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69642.78,
+   "bid": 69621.6,
+   "ask": 69663.96,
+   "volume_24h": 15.43
+  },
+  {
+   "timestamp": "2026-12-01T09:22:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69621.45,
+   "bid": 69597.89,
+   "ask": 69645.01,
+   "volume_24h": 18.07
+  },
+  {
+   "timestamp": "2026-12-01T09:23:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69494.77,
+   "bid": 69468.24,
+   "ask": 69521.3,
+   "volume_24h": 23.06
+  },
+  {
+   "timestamp": "2026-12-01T09:24:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69417.73,
+   "bid": 69400.37,
+   "ask": 69435.09,
+   "volume_24h": 14.54
+  },
+  {
+   "timestamp": "2026-12-01T09:25:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69420.17,
+   "bid": 69410.37,
+   "ask": 69429.97,
+   "volume_24h": 18.0
+  },
+  {
+   "timestamp": "2026-12-01T09:26:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69263.05,
+   "bid": 69243.53,
+   "ask": 69282.57,
+   "volume_24h": 20.19
+  },
+  {
+   "timestamp": "2026-12-01T09:27:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69248.45,
+   "bid": 69234.71,
+   "ask": 69262.19,
+   "volume_24h": 21.36
+  },
+  {
+   "timestamp": "2026-12-01T09:28:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69390.42,
+   "bid": 69368.09,
+   "ask": 69412.75,
+   "volume_24h": 17.59
+  },
+  {
+   "timestamp": "2026-12-01T09:29:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69654.29,
+   "bid": 69640.3,
+   "ask": 69668.28,
+   "volume_24h": 23.94
+  },
+  {
+   "timestamp": "2026-12-01T09:30:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69605.09,
+   "bid": 69591.87,
+   "ask": 69618.31,
+   "volume_24h": 23.79
+  },
+  {
+   "timestamp": "2026-12-01T09:31:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69691.22,
+   "bid": 69676.55,
+   "ask": 69705.89,
+   "volume_24h": 22.09
+  },
+  {
+   "timestamp": "2026-12-01T09:32:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69935.82,
+   "bid": 69912.11,
+   "ask": 69959.53,
+   "volume_24h": 22.7
+  },
+  {
+   "timestamp": "2026-12-01T09:33:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70063.78,
+   "bid": 70042.31,
+   "ask": 70085.25,
+   "volume_24h": 14.32
+  },
+  {
+   "timestamp": "2026-12-01T09:34:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69985.23,
+   "bid": 69961.79,
+   "ask": 70008.67,
+   "volume_24h": 23.31
+  },
+  {
+   "timestamp": "2026-12-01T09:35:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70144.84,
+   "bid": 70125.67,
+   "ask": 70164.01,
+   "volume_24h": 22.66
+  },
+  {
+   "timestamp": "2026-12-01T09:36:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70193.12,
+   "bid": 70172.85,
+   "ask": 70213.39,
+   "volume_24h": 21.44
+  },
+  {
+   "timestamp": "2026-12-01T09:37:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70218.1,
+   "bid": 70193.36,
+   "ask": 70242.84,
+   "volume_24h": 15.77
+  },
+  {
+   "timestamp": "2026-12-01T09:38:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70208.25,
+   "bid": 70181.26,
+   "ask": 70235.24,
+   "volume_24h": 15.32
+  },
+  {
+   "timestamp": "2026-12-01T09:39:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70130.2,
+   "bid": 70122.79,
+   "ask": 70137.61,
+   "volume_24h": 17.76
+  },
+  {
+   "timestamp": "2026-12-01T09:40:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70086.54,
+   "bid": 70070.9,
+   "ask": 70102.18,
+   "volume_24h": 23.3
+  },
+  {
+   "timestamp": "2026-12-01T09:41:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 70013.12,
+   "bid": 69986.78,
+   "ask": 70039.46,
+   "volume_24h": 24.47
+  },
+  {
+   "timestamp": "2026-12-01T09:42:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69777.86,
+   "bid": 69767.99,
+   "ask": 69787.73,
+   "volume_24h": 16.49
+  },
+  {
+   "timestamp": "2026-12-01T09:43:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69473.04,
+   "bid": 69459.32,
+   "ask": 69486.76,
+   "volume_24h": 21.95
+  },
+  {
+   "timestamp": "2026-12-01T09:44:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 69097.55,
+   "bid": 69087.05,
+   "ask": 69108.05,
+   "volume_24h": 24.95
+  },
+  {
+   "timestamp": "2026-12-01T09:45:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68767.61,
+   "bid": 68753.67,
+   "ask": 68781.55,
+   "volume_24h": 18.25
+  },
+  {
+   "timestamp": "2026-12-01T09:46:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68466.7,
+   "bid": 68446.64,
+   "ask": 68486.76,
+   "volume_24h": 22.32
+  },
+  {
+   "timestamp": "2026-12-01T09:47:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 68032.13,
+   "bid": 68012.88,
+   "ask": 68051.38,
+   "volume_24h": 16.31
+  },
+  {
+   "timestamp": "2026-12-01T09:48:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67760.12,
+   "bid": 67748.77,
+   "ask": 67771.47,
+   "volume_24h": 25.67
+  },
+  {
+   "timestamp": "2026-12-01T09:49:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67628.78,
+   "bid": 67615.98,
+   "ask": 67641.58,
+   "volume_24h": 17.47
+  },
+  {
+   "timestamp": "2026-12-01T09:50:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67473.21,
+   "bid": 67460.05,
+   "ask": 67486.37,
+   "volume_24h": 18.19
+  },
+  {
+   "timestamp": "2026-12-01T09:51:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67459.08,
+   "bid": 67433.44,
+   "ask": 67484.72,
+   "volume_24h": 23.54
+  },
+  {
+   "timestamp": "2026-12-01T09:52:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67370.38,
+   "bid": 67349.97,
+   "ask": 67390.79,
+   "volume_24h": 18.56
+  },
+  {
+   "timestamp": "2026-12-01T09:53:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67383.06,
+   "bid": 67356.51,
+   "ask": 67409.61,
+   "volume_24h": 23.82
+  },
+  {
+   "timestamp": "2026-12-01T09:54:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67544.0,
+   "bid": 67531.36,
+   "ask": 67556.64,
+   "volume_24h": 17.45
+  },
+  {
+   "timestamp": "2026-12-01T09:55:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67562.08,
+   "bid": 67540.85,
+   "ask": 67583.31,
+   "volume_24h": 18.16
+  },
+  {
+   "timestamp": "2026-12-01T09:56:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67594.95,
+   "bid": 67578.48,
+   "ask": 67611.42,
+   "volume_24h": 16.42
+  },
+  {
+   "timestamp": "2026-12-01T09:57:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67728.64,
+   "bid": 67710.92,
+   "ask": 67746.36,
+   "volume_24h": 25.2
+  },
+  {
+   "timestamp": "2026-12-01T09:58:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67831.61,
+   "bid": 67812.3,
+   "ask": 67850.92,
+   "volume_24h": 21.04
+  },
+  {
+   "timestamp": "2026-12-01T09:59:00+00:00",
+   "primary": "Xbt",
+   "secondary": "Aud",
+   "last_price": 67901.93,
+   "bid": 67890.2,
+   "ask": 67913.66,
+   "volume_24h": 22.04
+  }
+ ]
+}
