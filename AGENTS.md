@@ -42,6 +42,10 @@ living report of performance, observations, risks and recommendations.
    to reflect the results, commits, and **pushes to GitHub main**
    (`git push origin main`). If the push fails, retry once, note the
    failure in the experiment log, and leave the commits local.
+9. **Localised timestamps.** All dates and times in the report are
+   Australia/Sydney local time — AEDT (UTC+11) in daylight saving, AEST
+   (UTC+10) in winter — never raw UTC. Harness JSON keeps UTC; the
+   human-facing report is always localised.
 
 ## The lab (quick reference)
 

@@ -4,11 +4,13 @@
 > every campaign run. Newest analysis at the top of each section; the
 > experiment log (bottom) is append-only.
 >
+> **Timezone:** all timestamps in this report are Australia/Sydney local time (AEDT, UTC+11 in daylight saving; AEST, UTC+10 in winter). Harness JSON keeps UTC.
+>
 > **Status:** ACTIVE — three campaigns + systematic parameter sweep (226
 > configs, §10) complete
 > **Last updated:** 2026-12-20 (sweep validation
-> `2026-12-20T06:29:14+00:00`; campaign runs `06:11:23 / 06:20:59 /
-> 06:23:13`; data 2016-12-20 .. 2026-12-20, 3,652 daily BTC-AUD bars,
+> `2026-12-20T17:29:14+11:00`; campaign runs `17:11:23 / 17:20:59 /
+> 17:23:13` (AEDT); data 2016-12-20 .. 2026-12-20, 3,652 daily BTC-AUD bars,
 > fetched 2026-12-20)
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
@@ -317,7 +319,7 @@ is a mean-reversion config with 3 trades: the bear year rewards sitting in
 cash and `rsi_21_20` happened to sit still — its family fails the OOS test
 below, so this is luck, not signal.
 
-### OOS validation (`sweep.py --validate`, run 2026-12-20T06:29:14Z)
+### OOS validation (`sweep.py --validate`, run 2026-12-20T17:29:14+11:00)
 
 Per family and span: rank configs on the 70% head only, take the winner,
 score it on the untouched 30% tail against buy & hold on the same tail.
@@ -372,7 +374,7 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
 
 ### 2026-12-20 — Campaign #1 (initial baseline)
 
-- **Run:** `2026-12-20T06:11:23+00:00` · `campaign.py --validate` ·
+- **Run:** `2026-12-20T17:11:23+11:00` · `campaign.py --validate` ·
   data 2016-12-20..2026-12-20 (3,652 bars, Yahoo Finance, fetched same day)
 - **Tested:** 32 signal strategies × 4 spans, 150 stop variants, 32 DCA
   configs, 2 benchmarks; OOS 70/30 guard per span.
@@ -386,8 +388,8 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
 
 ### 2026-12-20 — Campaign #2 (stability re-run)
 
-- **Run:** `2026-12-20T06:20:59+00:00` · `campaign.py --validate` ·
-  same frozen data (2016-12-20..2026-12-20, fetched 2026-12-20T01:53Z).
+- **Run:** `2026-12-20T17:20:59+11:00` · `campaign.py --validate` ·
+  same frozen data (2016-12-20..2026-12-20, fetched 2026-12-20T12:53+11:00).
 - **Diff vs #1:** none. Same data range; same per-span winners to the cent
   (10y `supertrend_20_3` 1,303,013 · 5y `donchian_100_50` 23,486 ·
   3y `trailing_stop_30` 20,154 · 1y `supertrend_10_2` 10,873); same
@@ -400,9 +402,9 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
 
 ### 2026-12-20 — Campaign #3 (weekly cron re-run)
 
-- **Run:** `2026-12-20T06:23:13+00:00` · `campaign.py --validate` ·
+- **Run:** `2026-12-20T17:23:13+11:00` · `campaign.py --validate` ·
   same frozen data (2016-12-20..2026-12-20, 3,652 bars, fetched
-  2026-12-20T01:53Z). No data refresh this cycle.
+  2026-12-20T12:53+11:00). No data refresh this cycle.
 - **Bookkeeping note:** this cycle invoked `campaign.py` twice —
   `history.jsonl` gained two lines (`06:23:09` and `06:23:13`, 4 s
   apart) with identical winners. The extra line is raw run history, not
@@ -421,7 +423,7 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
 ### 2026-12-20 — Sweep S1 (systematic parameter sweep + OOS validation)
 
 - **Run:** family sweeps 06:27:26–06:27:39Z, validation
-  `2026-12-20T06:29:14+00:00` · `sweep.py` · same frozen data
+  `2026-12-20T17:29:14+11:00` · `sweep.py` · same frozen data
   (2016-12-20..2026-12-20, 3,652 bars). Provenance: the tool and its
   results landed in the repo **untracked during the campaign-#3 review
   window** (a second writer session; authorship not attributable from
@@ -449,9 +451,9 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
 
 ### 2026-12-20 — Custom #1: regime_gated_donchian (invented, REJECT)
 
-- **Run:** evaluated `2026-12-20T06:39:52+00:00` · `eval_custom.py`
+- **Run:** evaluated `2026-12-20T17:39:52+11:00` · `eval_custom.py`
   (direct `lab_engine`, 4 spans + 70/30 OOS split) · same frozen data
-  (2016-12-20..2026-12-20, 3,652 bars, fetched 2026-12-20T01:53Z). No data
+  (2016-12-20..2026-12-20, 3,652 bars, fetched 2026-12-20T12:53+11:00). No data
   refresh; no `campaign.py` re-run this tick (`history.jsonl` untouched —
   custom strategies are auto-discovered by the next full campaign).
 - **Hypothesis (pre-specified in the ledger queue BEFORE running):**
@@ -481,9 +483,9 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
 
 ### 2026-12-20 — Custom #2: momentum_trend_hybrid (invented, KEEP)
 
-- **Run:** evaluated `2026-12-20T06:50Z` · `eval_custom.py` (4 spans +
+- **Run:** evaluated `2026-12-20T17:50+11:00` · `eval_custom.py` (4 spans +
   70/30 OOS split vs baseline `tsmom_252`) · same frozen data
-  (2016-12-20..2026-12-20, 3,652 bars, fetched 2026-12-20T01:53Z). No data
+  (2016-12-20..2026-12-20, 3,652 bars, fetched 2026-12-20T12:53+11:00). No data
   refresh; no `campaign.py` re-run this tick (`history.jsonl` untouched —
   the custom module is auto-discovered by the next full campaign).
 - **Hypothesis (pre-specified in the ledger queue BEFORE running):**
@@ -516,14 +518,14 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
   cash); selection across the 5-item queue is still in play — the walk-
   forward phase is the arbiter, not this verdict. Ledger queue: 2/5 done.
 - **Push duty (AGENTS.md rule 8):** commit `15426d6` is local; `git push
-  origin main` was blocked by the cron approval policy at 2026-12-20T06:55Z
+  origin main` was blocked by the cron approval policy at 2026-12-20T17:55+11:00
   — push awaits user approval (not retried per policy).
 
 ### 2026-12-20 — Custom #3: drawdown_scaled_sizing (invented, KEEP)
 
-- **Run:** evaluated `2026-12-20T07:01Z` · `eval_custom.py` (4 spans +
+- **Run:** evaluated `2026-12-20T18:01+11:00` · `eval_custom.py` (4 spans +
   70/30 OOS split vs baseline `vol_target_20`) · same frozen data
-  (2016-12-20..2026-12-20, 3,652 bars, fetched 2026-12-20T01:53Z). No data
+  (2016-12-20..2026-12-20, 3,652 bars, fetched 2026-12-20T12:53+11:00). No data
   refresh; no `campaign.py` re-run this tick (`history.jsonl` untouched —
   the custom module is auto-discovered by the next full campaign).
 - **Hypothesis (pre-specified in the ledger queue BEFORE running):**
@@ -559,14 +561,14 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
   across the 5-item queue is still in play; walk-forward is the arbiter.
   Ledger queue: 3/5 done.
 - **Push duty:** this tick's commit stays local — push to origin remains
-  blocked pending user approval (see the 2026-12-20T06:55Z note above and
+  blocked pending user approval (see the 2026-12-20T17:55+11:00 note above and
   commit `8ad02aa`). Not retried per the standing guardrail.
 
 ### 2026-12-20 — Custom #4: calendar_seasonality (invented, REJECT — null)
 
-- **Run:** evaluated `2026-12-20T07:16Z` · `eval_custom.py` (4 spans +
+- **Run:** evaluated `2026-12-20T18:16+11:00` · `eval_custom.py` (4 spans +
   70/30 OOS split vs baseline `tsmom_252`) · same frozen data
-  (2016-12-20..2026-12-20, 3,652 bars, fetched 2026-12-20T01:53Z). No data
+  (2016-12-20..2026-12-20, 3,652 bars, fetched 2026-12-20T12:53+11:00). No data
   refresh; no `campaign.py` re-run this tick (`history.jsonl` untouched —
   the custom module is auto-discovered by the next full campaign).
 - **Hypothesis (pre-specified in the ledger queue BEFORE running):** BTC
@@ -607,5 +609,5 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
   fitting 2016–2023) did not persist. No candidate for walk-forward.
   Ledger queue: 4/5 done (`agent_open` remains).
 - **Push duty:** this tick's commit stays local — push to origin remains
-  blocked pending user approval (see the 2026-12-20T06:55Z note and commit
+  blocked pending user approval (see the 2026-12-20T17:55+11:00 note and commit
   `8ad02aa`). Not retried per the standing guardrail.
