@@ -6,8 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from bot.config import load_config
+from bot.config import StrategyConfig, load_config
 from bot.errors import ConfigError
+from bot.strategy import build_strategy
 
 ROOT_EXAMPLE = str(Path(__file__).resolve().parent.parent / "config.example.toml")
 
@@ -105,3 +106,44 @@ def test_empty_config_gets_defaults(tmp_path):
     assert config.feed.source == "auto"
     assert config.strategy.type == "sma_cross"
     assert config.paper.initial_cash_aud == 10_000.0
+
+
+# -- donchian strategy -------------------------------------------------------------
+
+
+def test_donchian_strategy_config_accepted(tmp_path):
+    cfg = tmp_path / "cfg.toml"
+    cfg.write_text(
+        "[strategy]\ntype = \"donchian\"\n"
+        "[strategy.params]\n"
+        "entry_window = 55\nexit_window = 20\norder_size_aud = 250.0\n",
+        encoding="utf-8",
+    )
+    config = load_config(cfg)
+    assert config.strategy.type == "donchian"
+    assert config.strategy.params == {
+        "entry_window": 55,
+        "exit_window": 20,
+        "order_size_aud": 250.0,
+    }
+
+
+def test_donchian_unknown_param_rejected(tmp_path):
+    cfg = tmp_path / "cfg.toml"
+    cfg.write_text(
+        "[strategy]\ntype = \"donchian\"\n[strategy.params]\nlookback = 10\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ConfigError, match="unknown params"):
+        load_config(cfg)
+
+
+def test_donchian_bad_params_rejected():
+    # Window/size validation lives in the strategy constructor; the factory
+    # must surface it (config parsing itself only checks param names).
+    with pytest.raises(ValueError):
+        build_strategy(StrategyConfig(type="donchian", params={"entry_window": 1}))
+    with pytest.raises(ValueError):
+        build_strategy(StrategyConfig(type="donchian", params={"exit_window": 0}))
+    with pytest.raises(ValueError):
+        build_strategy(StrategyConfig(type="donchian", params={"order_size_aud": -1}))

@@ -24,7 +24,7 @@ from bot.journal import (
 from bot.order import Order
 from bot.paper import Lot, PaperBroker
 from bot.risk import RiskLimits, RiskManager
-from bot.strategy import DcaStrategy
+from bot.strategy import DonchianChannelStrategy, DcaStrategy, build_strategy
 
 
 class FailingFeed:
@@ -331,3 +331,43 @@ def test_full_balance_sell_above_order_cap_fills(tmp_path):
     assert fills[0]["fill"]["side"] == "sell"
     # The exit's notional really was above the cap (fixture tick ~74k AUD).
     assert fills[0]["fill"]["gross_aud"] > RiskLimits().max_order_size_aud
+
+
+def test_donchian_engine_replays_breakout_and_breakdown(tmp_path, make_daily_feed):
+    """Engine-level: a donchian config over a synthetic daily feed journals its trades.
+
+    entry_window=10 / exit_window=5 over a 16-day series: ten flat days
+    build the channel, day 11 closes above the 10-day high (breakout buy),
+    four flat days follow, then a close below the 5-day low (breakdown —
+    full-balance sell).  Built through ``build_strategy`` so the factory
+    wiring is covered too.
+    """
+    prices = [100.0] * 10 + [110.0] + [100.0] * 4 + [90.0]
+    feed_path = make_daily_feed(prices)
+    config = make_config(tmp_path)
+    strategy = build_strategy(
+        StrategyConfig(type="donchian", params={"entry_window": 10, "exit_window": 5})
+    )
+    assert isinstance(strategy, DonchianChannelStrategy)
+
+    engine = BotEngine(
+        config,
+        journal=Journal(config.journal_file),
+        feed=SampleFeed(feed_path),
+        broker=PaperBroker(state_path=config.state_file),
+        strategy=strategy,
+        risk=RiskManager(RiskLimits()),
+    )
+    for _ in range(len(prices)):
+        engine.run_once()
+
+    events = list(engine.journal.events(EVENT_ORDER_FILLED))
+    assert len(events) == 2  # exactly the breakout buy and the breakdown sell
+    buy, sell = events
+    assert buy["fill"]["side"] == "buy"
+    assert buy["order"]["strategy"] == "donchian"
+    assert "breakout" in buy["order"]["reason"]
+    assert sell["fill"]["side"] == "sell"
+    assert sell["order"]["strategy"] == "donchian"
+    assert "breakdown" in sell["order"]["reason"]
+    assert engine.broker.btc_balance == pytest.approx(0.0)  # full balance exited
