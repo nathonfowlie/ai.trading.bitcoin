@@ -319,6 +319,10 @@ For the bot's paper configuration, ranked by strength of evidence:
 - **Run:** `2026-12-20T06:23:13+00:00` · `campaign.py --validate` ·
   same frozen data (2016-12-20..2026-12-20, 3,652 bars, fetched
   2026-12-20T01:53Z). No data refresh this cycle.
+- **Bookkeeping note:** this cycle invoked `campaign.py` twice —
+  `history.jsonl` gained two lines (`06:23:09` and `06:23:13`, 4 s
+  apart) with identical winners. The extra line is raw run history, not
+  a fourth campaign; campaign count remains three.
 - **Diff vs #1/#2:** none. Per-span winners identical to the cent
   (10y `supertrend_20_3` 1,303,013 · 5y `donchian_100_50` 23,486 ·
   3y `trailing_stop_30` 20,154 · 1y `supertrend_10_2` 10,873);
