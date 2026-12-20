@@ -1,0 +1,81 @@
+{
+ "data_source": "Yahoo Finance chart API (BTC-AUD, range=2y, interval=1d)",
+ "fetched_at": "2026-12-20T01:45:42.213520+00:00",
+ "evaluation_window": [
+  "2025-12-20",
+  "2026-12-20"
+ ],
+ "model": {
+  "fee_per_side": 0.005,
+  "fill": "same-day close",
+  "sizing": "all-in/all-cash for signals; DCA fixed 13 AUD/day",
+  "start_aud": 10000.0,
+  "long_only": true
+ },
+ "results": {
+  "Buy & hold": {
+   "final_aud": 5413.0,
+   "return_pct": -45.87,
+   "max_drawdown_pct": -54.95,
+   "trades": 1,
+   "fees_aud": 49.75,
+   "time_in_market_pct": 100.0
+  },
+  "SMA200 filter": {
+   "final_aud": 9727.48,
+   "return_pct": -2.73,
+   "max_drawdown_pct": -19.37,
+   "trades": 2,
+   "fees_aud": 98.63,
+   "time_in_market_pct": 23.3
+  },
+  "TSMOM 252d": {
+   "final_aud": 7673.2,
+   "return_pct": -23.27,
+   "max_drawdown_pct": -23.27,
+   "trades": 6,
+   "fees_aud": 264.06,
+   "time_in_market_pct": 10.1
+  },
+  "Donchian 55/20": {
+   "final_aud": 9857.48,
+   "return_pct": -1.43,
+   "max_drawdown_pct": -13.78,
+   "trades": 8,
+   "fees_aud": 375.65,
+   "time_in_market_pct": 24.7
+  },
+  "SMA cross 10/30": {
+   "final_aud": 8632.92,
+   "return_pct": -13.67,
+   "max_drawdown_pct": -18.0,
+   "trades": 12,
+   "fees_aud": 538.77,
+   "time_in_market_pct": 43.0
+  },
+  "RSI(14) mean-revert": {
+   "final_aud": 5474.29,
+   "return_pct": -45.26,
+   "max_drawdown_pct": -50.68,
+   "trades": 7,
+   "fees_aud": 310.25,
+   "time_in_market_pct": 32.1
+  },
+  "Trailing stop 20%": {
+   "final_aud": 8377.91,
+   "return_pct": -16.22,
+   "max_drawdown_pct": -22.52,
+   "trades": 2,
+   "fees_aud": 91.85,
+   "time_in_market_pct": 11.5
+  },
+  "DCA 13 AUD/day": {
+   "final_aud": 8624.13,
+   "return_pct": -13.76,
+   "max_drawdown_pct": -22.63,
+   "trades": 365,
+   "fees_aud": 23.61,
+   "time_in_market_pct": 100.0
+  }
+ }
+}

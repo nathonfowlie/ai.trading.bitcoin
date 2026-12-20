@@ -1,0 +1,472 @@
+{
+  "data_source": "Yahoo Finance chart API (BTC-AUD, range=10y, interval=1d)",
+  "fetched_at": "2026-12-20T01:53:48.153673+00:00",
+  "model": {
+    "fee_per_side": 0.005,
+    "fill": "same-day close",
+    "sizing": "all-in/all-cash for signals; DCA per dca_variants",
+    "start_aud": 10000.0,
+    "long_only": true
+  },
+  "spans": {
+    "5y": [
+      "2021-12-20",
+      "2026-12-20",
+      1826
+    ],
+    "3y": [
+      "2023-12-20",
+      "2026-12-20",
+      1096
+    ],
+    "1y": [
+      "2025-12-20",
+      "2026-12-20",
+      365
+    ]
+  },
+  "5y": {
+    "buy_hold": {
+      "final_aud": 10963.45,
+      "return_pct": 9.63,
+      "max_dd_pct": -66.04,
+      "exposure_pct": 100.0,
+      "trades": 1,
+      "fees_aud": 49.75
+    },
+    "sma200_filter": {
+      "final_aud": 21186.07,
+      "return_pct": 111.86,
+      "max_dd_pct": -41.51,
+      "exposure_pct": 52.9,
+      "trades": 40,
+      "fees_aud": 3879.48
+    },
+    "tsmom_252": {
+      "final_aud": 23323.89,
+      "return_pct": 133.24,
+      "max_dd_pct": -52.78,
+      "exposure_pct": 62.4,
+      "trades": 28,
+      "fees_aud": 3406.66
+    },
+    "donchian_55_20": {
+      "final_aud": 14743.65,
+      "return_pct": 47.44,
+      "max_dd_pct": -42.2,
+      "exposure_pct": 31.9,
+      "trades": 38,
+      "fees_aud": 2356.69
+    },
+    "sma_cross_10_30": {
+      "final_aud": 9668.64,
+      "return_pct": -3.31,
+      "max_dd_pct": -46.65,
+      "exposure_pct": 50.7,
+      "trades": 72,
+      "fees_aud": 3365.68
+    },
+    "golden_cross_50_200": {
+      "final_aud": 12044.47,
+      "return_pct": 20.44,
+      "max_dd_pct": -60.17,
+      "exposure_pct": 52.8,
+      "trades": 12,
+      "fees_aud": 881.1
+    },
+    "rsi_meanrev_14": {
+      "final_aud": 6029.64,
+      "return_pct": -39.7,
+      "max_dd_pct": -54.79,
+      "exposure_pct": 19.9,
+      "trades": 25,
+      "fees_aud": 1198.83
+    },
+    "bollinger_rev_20_2": {
+      "final_aud": 5407.95,
+      "return_pct": -45.92,
+      "max_dd_pct": -60.87,
+      "exposure_pct": 26.9,
+      "trades": 63,
+      "fees_aud": 2919.79
+    },
+    "macd_cross_12_26_9": {
+      "final_aud": 10118.9,
+      "return_pct": 1.19,
+      "max_dd_pct": -51.62,
+      "exposure_pct": 51.2,
+      "trades": 133,
+      "fees_aud": 6192.03
+    },
+    "trailing_stop_20": {
+      "final_aud": 7624.47,
+      "return_pct": -23.76,
+      "max_dd_pct": -28.18,
+      "exposure_pct": 1.8,
+      "trades": 2,
+      "fees_aud": 88.07
+    },
+    "const_mix_50": {
+      "final_aud": 11695.27,
+      "return_pct": 16.95,
+      "max_dd_pct": -39.9,
+      "exposure_pct": 50.0,
+      "trades": 1826,
+      "fees_aud": 489.55
+    },
+    "vol_target_20": {
+      "final_aud": 11174.02,
+      "return_pct": 11.74,
+      "max_dd_pct": -65.4,
+      "exposure_pct": 99.4,
+      "trades": 115,
+      "fees_aud": 138.15
+    },
+    "supertrend_10_3": {
+      "final_aud": 7882.21,
+      "return_pct": -21.18,
+      "max_dd_pct": -61.61,
+      "exposure_pct": 52.4,
+      "trades": 86,
+      "fees_aud": 4034.89
+    },
+    "kama_filter_10": {
+      "final_aud": 2894.04,
+      "return_pct": -71.06,
+      "max_dd_pct": -71.06,
+      "exposure_pct": 48.2,
+      "trades": 250,
+      "fees_aud": 6166.44
+    }
+  },
+  "5y_dca": {
+    "bot_dca_13_day": {
+      "final_aud": 18251.29,
+      "return_pct": 82.51,
+      "max_dd_pct": -65.34,
+      "deployed": 10000.0,
+      "trades": 770,
+      "fees_aud": 49.75
+    },
+    "value_avg": {
+      "final_aud": 15576.74,
+      "return_pct": 55.77,
+      "max_dd_pct": -64.3,
+      "deployed": 10000.0,
+      "trades": 1826,
+      "fees_aud": 49.75
+    },
+    "buy_hold": {
+      "final_aud": 10963.45,
+      "return_pct": 9.63,
+      "max_dd_pct": -66.04,
+      "deployed": 10000.0,
+      "trades": 1,
+      "fees_aud": 49.75
+    },
+    "cash": {
+      "final_aud": 10000.0,
+      "return_pct": 0.0,
+      "max_dd_pct": 0.0,
+      "deployed": 0.0,
+      "trades": 0,
+      "fees_aud": 0.0
+    }
+  },
+  "3y": {
+    "buy_hold": {
+      "final_aud": 11162.13,
+      "return_pct": 11.62,
+      "max_dd_pct": -65.34,
+      "exposure_pct": 100.0,
+      "trades": 1,
+      "fees_aud": 49.75
+    },
+    "sma200_filter": {
+      "final_aud": 12832.34,
+      "return_pct": 28.32,
+      "max_dd_pct": -41.51,
+      "exposure_pct": 59.8,
+      "trades": 28,
+      "fees_aud": 1971.2
+    },
+    "tsmom_252": {
+      "final_aud": 13657.17,
+      "return_pct": 36.57,
+      "max_dd_pct": -52.78,
+      "exposure_pct": 69.3,
+      "trades": 20,
+      "fees_aud": 1786.93
+    },
+    "donchian_55_20": {
+      "final_aud": 14158.98,
+      "return_pct": 41.59,
+      "max_dd_pct": -42.2,
+      "exposure_pct": 34.5,
+      "trades": 24,
+      "fees_aud": 1773.86
+    },
+    "sma_cross_10_30": {
+      "final_aud": 11251.02,
+      "return_pct": 12.51,
+      "max_dd_pct": -39.42,
+      "exposure_pct": 50.0,
+      "trades": 42,
+      "fees_aud": 2643.2
+    },
+    "golden_cross_50_200": {
+      "final_aud": 8639.73,
+      "return_pct": -13.6,
+      "max_dd_pct": -60.17,
+      "exposure_pct": 59.9,
+      "trades": 8,
+      "fees_aud": 500.29
+    },
+    "rsi_meanrev_14": {
+      "final_aud": 6419.66,
+      "return_pct": -35.8,
+      "max_dd_pct": -54.79,
+      "exposure_pct": 18.0,
+      "trades": 13,
+      "fees_aud": 705.05
+    },
+    "bollinger_rev_20_2": {
+      "final_aud": 6154.48,
+      "return_pct": -38.46,
+      "max_dd_pct": -60.87,
+      "exposure_pct": 27.1,
+      "trades": 37,
+      "fees_aud": 2062.17
+    },
+    "macd_cross_12_26_9": {
+      "final_aud": 13648.06,
+      "return_pct": 36.48,
+      "max_dd_pct": -36.69,
+      "exposure_pct": 48.4,
+      "trades": 79,
+      "fees_aud": 5870.33
+    },
+    "trailing_stop_20": {
+      "final_aud": 12951.81,
+      "return_pct": 29.52,
+      "max_dd_pct": -23.55,
+      "exposure_pct": 18.0,
+      "trades": 2,
+      "fees_aud": 114.84
+    },
+    "const_mix_50": {
+      "final_aud": 11194.9,
+      "return_pct": 11.95,
+      "max_dd_pct": -39.9,
+      "exposure_pct": 50.0,
+      "trades": 1096,
+      "fees_aud": 340.24
+    },
+    "vol_target_20": {
+      "final_aud": 11187.6,
+      "return_pct": 11.88,
+      "max_dd_pct": -65.16,
+      "exposure_pct": 99.6,
+      "trades": 45,
+      "fees_aud": 99.74
+    },
+    "supertrend_10_3": {
+      "final_aud": 8527.47,
+      "return_pct": -14.73,
+      "max_dd_pct": -61.61,
+      "exposure_pct": 52.0,
+      "trades": 54,
+      "fees_aud": 3063.86
+    },
+    "kama_filter_10": {
+      "final_aud": 5811.2,
+      "return_pct": -41.89,
+      "max_dd_pct": -60.09,
+      "exposure_pct": 48.2,
+      "trades": 154,
+      "fees_aud": 7126.44
+    }
+  },
+  "3y_dca": {
+    "bot_dca_13_day": {
+      "final_aud": 6175.08,
+      "return_pct": -38.25,
+      "max_dd_pct": -64.38,
+      "deployed": 10000.0,
+      "trades": 770,
+      "fees_aud": 49.75
+    },
+    "value_avg": {
+      "final_aud": 7025.18,
+      "return_pct": -29.75,
+      "max_dd_pct": -57.42,
+      "deployed": 10000.0,
+      "trades": 1096,
+      "fees_aud": 49.75
+    },
+    "buy_hold": {
+      "final_aud": 11162.13,
+      "return_pct": 11.62,
+      "max_dd_pct": -65.34,
+      "deployed": 10000.0,
+      "trades": 1,
+      "fees_aud": 49.75
+    },
+    "cash": {
+      "final_aud": 10000.0,
+      "return_pct": 0.0,
+      "max_dd_pct": 0.0,
+      "deployed": 0.0,
+      "trades": 0,
+      "fees_aud": 0.0
+    }
+  },
+  "1y": {
+    "buy_hold": {
+      "final_aud": 5415.49,
+      "return_pct": -45.85,
+      "max_dd_pct": -54.95,
+      "exposure_pct": 100.0,
+      "trades": 1,
+      "fees_aud": 49.75
+    },
+    "sma200_filter": {
+      "final_aud": 9727.48,
+      "return_pct": -2.73,
+      "max_dd_pct": -19.37,
+      "exposure_pct": 23.3,
+      "trades": 2,
+      "fees_aud": 98.63
+    },
+    "tsmom_252": {
+      "final_aud": 7673.2,
+      "return_pct": -23.27,
+      "max_dd_pct": -23.27,
+      "exposure_pct": 10.1,
+      "trades": 6,
+      "fees_aud": 264.06
+    },
+    "donchian_55_20": {
+      "final_aud": 9857.48,
+      "return_pct": -1.43,
+      "max_dd_pct": -13.78,
+      "exposure_pct": 24.7,
+      "trades": 8,
+      "fees_aud": 375.65
+    },
+    "sma_cross_10_30": {
+      "final_aud": 8632.92,
+      "return_pct": -13.67,
+      "max_dd_pct": -18.0,
+      "exposure_pct": 43.0,
+      "trades": 12,
+      "fees_aud": 538.77
+    },
+    "golden_cross_50_200": {
+      "final_aud": 6668.69,
+      "return_pct": -33.31,
+      "max_dd_pct": -47.46,
+      "exposure_pct": 24.1,
+      "trades": 2,
+      "fees_aud": 83.26
+    },
+    "rsi_meanrev_14": {
+      "final_aud": 5476.81,
+      "return_pct": -45.23,
+      "max_dd_pct": -50.68,
+      "exposure_pct": 32.1,
+      "trades": 7,
+      "fees_aud": 310.25
+    },
+    "bollinger_rev_20_2": {
+      "final_aud": 4881.21,
+      "return_pct": -51.19,
+      "max_dd_pct": -56.08,
+      "exposure_pct": 36.2,
+      "trades": 13,
+      "fees_aud": 501.44
+    },
+    "macd_cross_12_26_9": {
+      "final_aud": 9181.07,
+      "return_pct": -8.19,
+      "max_dd_pct": -20.52,
+      "exposure_pct": 52.3,
+      "trades": 25,
+      "fees_aud": 1186.43
+    },
+    "trailing_stop_20": {
+      "final_aud": 8377.91,
+      "return_pct": -16.22,
+      "max_dd_pct": -22.52,
+      "exposure_pct": 11.5,
+      "trades": 2,
+      "fees_aud": 91.85
+    },
+    "const_mix_50": {
+      "final_aud": 7503.71,
+      "return_pct": -24.96,
+      "max_dd_pct": -31.69,
+      "exposure_pct": 50.0,
+      "trades": 365,
+      "fees_aud": 87.87
+    },
+    "vol_target_20": {
+      "final_aud": 5440.44,
+      "return_pct": -45.6,
+      "max_dd_pct": -54.71,
+      "exposure_pct": 99.0,
+      "trades": 35,
+      "fees_aud": 66.84
+    },
+    "supertrend_10_3": {
+      "final_aud": 9470.08,
+      "return_pct": -5.3,
+      "max_dd_pct": -20.76,
+      "exposure_pct": 43.6,
+      "trades": 14,
+      "fees_aud": 645.18
+    },
+    "kama_filter_10": {
+      "final_aud": 7420.7,
+      "return_pct": -25.79,
+      "max_dd_pct": -28.72,
+      "exposure_pct": 43.0,
+      "trades": 48,
+      "fees_aud": 2184.15
+    }
+  },
+  "1y_dca": {
+    "bot_dca_13_day": {
+      "final_aud": 8625.68,
+      "return_pct": -13.74,
+      "max_dd_pct": -22.63,
+      "deployed": 4745.0,
+      "trades": 365,
+      "fees_aud": 23.61
+    },
+    "value_avg": {
+      "final_aud": 7268.01,
+      "return_pct": -27.32,
+      "max_dd_pct": -43.54,
+      "deployed": 10000.0,
+      "trades": 365,
+      "fees_aud": 49.75
+    },
+    "buy_hold": {
+      "final_aud": 5415.49,
+      "return_pct": -45.85,
+      "max_dd_pct": -54.95,
+      "deployed": 10000.0,
+      "trades": 1,
+      "fees_aud": 49.75
+    },
+    "cash": {
+      "final_aud": 10000.0,
+      "return_pct": 0.0,
+      "max_dd_pct": 0.0,
+      "deployed": 0.0,
+      "trades": 0,
+      "fees_aud": 0.0
+    }
+  }
+}

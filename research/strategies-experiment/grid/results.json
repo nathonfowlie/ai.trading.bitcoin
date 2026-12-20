@@ -1,0 +1,238 @@
+{
+  "params": {
+    "spacing": 0.05,
+    "reanchor_days": 90,
+    "half_levels": 12,
+    "step_aud": 416.67
+  },
+  "spans": {
+    "FULL 10Y": {
+      "grid": {
+        "span_days": 3652,
+        "final_aud": 899.63,
+        "return_pct": -91.0,
+        "max_dd_pct": -93.97,
+        "buys": 669,
+        "sells": 507,
+        "paired_sells": 255,
+        "carry_sells": 252,
+        "fees_aud": 2863.74,
+        "final_btc": 0.012383,
+        "final_cash": 0.0,
+        "trace": [
+          {
+            "day": 0,
+            "date": "2016-12-20",
+            "equity": 10000.0,
+            "cash": 10000.0,
+            "btc": 0.0
+          },
+          {
+            "day": 365,
+            "date": "2017-12-20",
+            "equity": 13051.17,
+            "cash": 10278.11,
+            "btc": 0.127939
+          },
+          {
+            "day": 730,
+            "date": "2018-12-20",
+            "equity": 8156.76,
+            "cash": 4476.6,
+            "btc": 0.633787
+          },
+          {
+            "day": 1095,
+            "date": "2019-12-20",
+            "equity": 6258.33,
+            "cash": 770.88,
+            "btc": 0.524608
+          },
+          {
+            "day": 1460,
+            "date": "2020-12-19",
+            "equity": 6732.62,
+            "cash": 6732.62,
+            "btc": 0.0
+          },
+          {
+            "day": 1825,
+            "date": "2021-12-19",
+            "equity": 6292.69,
+            "cash": 2362.85,
+            "btc": 0.059876
+          },
+          {
+            "day": 2190,
+            "date": "2022-12-19",
+            "equity": 2439.11,
+            "cash": 0.0,
+            "btc": 0.099489
+          },
+          {
+            "day": 2555,
+            "date": "2023-12-19",
+            "equity": 2740.6,
+            "cash": 0.0,
+            "btc": 0.043818
+          },
+          {
+            "day": 2920,
+            "date": "2024-12-18",
+            "equity": 2880.54,
+            "cash": 2302.98,
+            "btc": 0.003582
+          },
+          {
+            "day": 3285,
+            "date": "2025-12-18",
+            "equity": 2083.09,
+            "cash": 0.0,
+            "btc": 0.01612
+          },
+          {
+            "day": 3650,
+            "date": "2026-12-18",
+            "equity": 875.59,
+            "cash": 0.0,
+            "btc": 0.012383
+          }
+        ]
+      },
+      "buy_hold": {
+        "final_aud": 655779.77,
+        "return_pct": 6457.8,
+        "max_dd_pct": -82.32,
+        "trades": 1
+      },
+      "span": [
+        "2016-12-20",
+        "2026-12-20"
+      ]
+    },
+    "LAST 365D": {
+      "grid": {
+        "span_days": 365,
+        "final_aud": 7687.09,
+        "return_pct": -23.13,
+        "max_dd_pct": -28.65,
+        "buys": 67,
+        "sells": 38,
+        "paired_sells": 16,
+        "carry_sells": 22,
+        "fees_aud": 221.86,
+        "final_btc": 0.071506,
+        "final_cash": 2491.95,
+        "trace": [
+          {
+            "day": 0,
+            "date": "2025-12-20",
+            "equity": 10000.0,
+            "cash": 10000.0,
+            "btc": 0.0
+          }
+        ]
+      },
+      "buy_hold": {
+        "final_aud": 5415.49,
+        "return_pct": -45.85,
+        "max_dd_pct": -54.95,
+        "trades": 1
+      },
+      "span": [
+        "2025-12-20",
+        "2026-12-20"
+      ]
+    },
+    "WALK-FORWARD SPAN": {
+      "grid": {
+        "span_days": 3240,
+        "final_aud": 447.59,
+        "return_pct": -95.52,
+        "max_dd_pct": -95.71,
+        "buys": 427,
+        "sells": 328,
+        "paired_sells": 169,
+        "carry_sells": 159,
+        "fees_aud": 1684.89,
+        "final_btc": 0.004086,
+        "final_cash": 0.0,
+        "trace": [
+          {
+            "day": 0,
+            "date": "2017-12-20",
+            "equity": 10000.0,
+            "cash": 10000.0,
+            "btc": 0.0
+          },
+          {
+            "day": 365,
+            "date": "2018-12-20",
+            "equity": 5293.95,
+            "cash": 2410.69,
+            "btc": 0.496546
+          },
+          {
+            "day": 730,
+            "date": "2019-12-20",
+            "equity": 3787.61,
+            "cash": 394.84,
+            "btc": 0.324354
+          },
+          {
+            "day": 1095,
+            "date": "2020-12-19",
+            "equity": 3108.5,
+            "cash": 3108.5,
+            "btc": -0.0
+          },
+          {
+            "day": 1460,
+            "date": "2021-12-19",
+            "equity": 2462.56,
+            "cash": 0.0,
+            "btc": 0.03752
+          },
+          {
+            "day": 1825,
+            "date": "2022-12-19",
+            "equity": 794.28,
+            "cash": 0.0,
+            "btc": 0.032398
+          },
+          {
+            "day": 2190,
+            "date": "2023-12-19",
+            "equity": 790.86,
+            "cash": 0.0,
+            "btc": 0.012645
+          },
+          {
+            "day": 2555,
+            "date": "2024-12-18",
+            "equity": 966.84,
+            "cash": 485.25,
+            "btc": 0.002987
+          },
+          {
+            "day": 2920,
+            "date": "2025-12-18",
+            "equity": 693.25,
+            "cash": 0.0,
+            "btc": 0.005365
+          }
+        ]
+      },
+      "buy_hold": {
+        "final_aud": 50288.8,
+        "return_pct": 402.89,
+        "max_dd_pct": -79.78,
+        "trades": 1
+      },
+      "span": [
+        "2017-12-20",
+        "2026-11-02"
+      ]
+    }
+  }
+}

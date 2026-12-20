@@ -1,0 +1,247 @@
+{
+  "span": {
+    "start": "2016-12-20",
+    "end": "2026-12-20",
+    "days": 3652
+  },
+  "budget_aud": 10000.0,
+  "fee_rate": 0.005,
+  "variants": {
+    "fixed": {
+      "final_aud": 56795.44,
+      "return_pct": 467.95,
+      "max_dd_pct": -68.96,
+      "deployed": 10000.0,
+      "trades": 3652,
+      "fees_aud": 49.75
+    },
+    "lump_sum": {
+      "final_aud": 655779.77,
+      "return_pct": 6457.8,
+      "max_dd_pct": -82.32,
+      "deployed": 10000.0,
+      "trades": 1,
+      "fees_aud": 49.75
+    },
+    "value_avg": {
+      "final_aud": 243261.23,
+      "return_pct": 2332.61,
+      "max_dd_pct": -78.06,
+      "deployed": 10000.0,
+      "trades": 3652,
+      "fees_aud": 49.75
+    },
+    "dip_sma200": {
+      "final_aud": 52040.87,
+      "return_pct": 420.41,
+      "max_dd_pct": -68.42,
+      "deployed": 10000.0,
+      "trades": 3652,
+      "fees_aud": 49.75
+    },
+    "dip_drawdown": {
+      "final_aud": 54264.9,
+      "return_pct": 442.65,
+      "max_dd_pct": -68.78,
+      "deployed": 10000.0,
+      "trades": 3652,
+      "fees_aud": 49.75
+    },
+    "trend_filter": {
+      "final_aud": 31558.04,
+      "return_pct": 215.58,
+      "max_dd_pct": -65.21,
+      "deployed": 10000.0,
+      "trades": 1963,
+      "fees_aud": 49.75
+    },
+    "dip_reserve": {
+      "final_aud": 47436.35,
+      "return_pct": 374.36,
+      "max_dd_pct": -66.55,
+      "deployed": 8000.0,
+      "trades": 3652,
+      "fees_aud": 39.8,
+      "reserve_chunks_released": 0
+    }
+  },
+  "benchmarks": {
+    "buy_hold": {
+      "final_aud": 655779.77,
+      "return_pct": 6457.8,
+      "max_dd_pct": -82.32,
+      "deployed": 10000.0,
+      "trades": 1,
+      "fees_aud": 49.75
+    },
+    "bot_dca_13_day": {
+      "final_aud": 180642.59,
+      "return_pct": 1706.43,
+      "max_dd_pct": -78.97,
+      "deployed": 10000.0,
+      "trades": 770,
+      "fees_aud": 49.75
+    },
+    "cash": {
+      "final_aud": 10000.0,
+      "return_pct": 0.0,
+      "max_dd_pct": 0.0,
+      "deployed": 0.0,
+      "trades": 0,
+      "fees_aud": 0.0
+    }
+  },
+  "robustness": {
+    "rows": [
+      {
+        "start": "2017-01-01",
+        "returns_pct": {
+          "fixed": 450.91,
+          "lump_sum": 5115.94,
+          "value_avg": 2218.28,
+          "dip_sma200": 408.2,
+          "dip_drawdown": 432.57,
+          "trend_filter": 215.58
+        },
+        "buy_hold_return_pct": 5115.94
+      },
+      {
+        "start": "2017-12-01",
+        "returns_pct": {
+          "fixed": 208.44,
+          "lump_sum": 401.17,
+          "value_avg": 549.16,
+          "dip_sma200": 238.09,
+          "dip_drawdown": 261.4,
+          "trend_filter": 130.13
+        },
+        "buy_hold_return_pct": 401.17
+      },
+      {
+        "start": "2018-07-01",
+        "returns_pct": {
+          "fixed": 188.39,
+          "lump_sum": 737.05,
+          "value_avg": 550.31,
+          "dip_sma200": 215.93,
+          "dip_drawdown": 241.33,
+          "trend_filter": 116.85
+        },
+        "buy_hold_return_pct": 737.05
+      },
+      {
+        "start": "2019-07-01",
+        "returns_pct": {
+          "fixed": 94.87,
+          "lump_sum": 375.71,
+          "value_avg": 256.57,
+          "dip_sma200": 98.0,
+          "dip_drawdown": 115.85,
+          "trend_filter": 87.51
+        },
+        "buy_hold_return_pct": 375.71
+      },
+      {
+        "start": "2020-03-20",
+        "returns_pct": {
+          "fixed": 55.97,
+          "lump_sum": 575.6,
+          "value_avg": 173.02,
+          "dip_sma200": 55.6,
+          "dip_drawdown": 71.74,
+          "trend_filter": 56.83
+        },
+        "buy_hold_return_pct": 575.6
+      },
+      {
+        "start": "2021-04-15",
+        "returns_pct": {
+          "fixed": 14.17,
+          "lump_sum": -11.51,
+          "value_avg": 51.9,
+          "dip_sma200": 20.72,
+          "dip_drawdown": 27.76,
+          "trend_filter": -3.4
+        },
+        "buy_hold_return_pct": -11.51
+      },
+      {
+        "start": "2021-11-10",
+        "returns_pct": {
+          "fixed": 13.17,
+          "lump_sum": -18.43,
+          "value_avg": 54.7,
+          "dip_sma200": 19.58,
+          "dip_drawdown": 27.7,
+          "trend_filter": -4.21
+        },
+        "buy_hold_return_pct": -18.43
+      },
+      {
+        "start": "2022-06-20",
+        "returns_pct": {
+          "fixed": 10.66,
+          "lump_sum": 144.53,
+          "value_avg": 57.22,
+          "dip_sma200": 16.8,
+          "dip_drawdown": 26.53,
+          "trend_filter": -4.32
+        },
+        "buy_hold_return_pct": 144.53
+      },
+      {
+        "start": "2023-01-10",
+        "returns_pct": {
+          "fixed": -9.24,
+          "lump_sum": 185.64,
+          "value_avg": 19.18,
+          "dip_sma200": -11.69,
+          "dip_drawdown": 0.32,
+          "trend_filter": -4.32
+        },
+        "buy_hold_return_pct": 185.64
+      },
+      {
+        "start": "2024-01-10",
+        "returns_pct": {
+          "fixed": -35.8,
+          "lump_sum": 3.91,
+          "value_avg": -31.18,
+          "dip_sma200": -33.87,
+          "dip_drawdown": -33.57,
+          "trend_filter": -40.41
+        },
+        "buy_hold_return_pct": 3.91
+      },
+      {
+        "start": "2025-01-10",
+        "returns_pct": {
+          "fixed": -41.04,
+          "lump_sum": -53.09,
+          "value_avg": -37.18,
+          "dip_sma200": -37.84,
+          "dip_drawdown": -37.58,
+          "trend_filter": -50.84
+        },
+        "buy_hold_return_pct": -53.09
+      }
+    ],
+    "windows": 11,
+    "wins_vs_fixed_dca": {
+      "fixed": 0,
+      "lump_sum": 8,
+      "value_avg": 11,
+      "dip_sma200": 8,
+      "dip_drawdown": 10,
+      "trend_filter": 2
+    },
+    "wins_vs_buy_hold": {
+      "fixed": 3,
+      "lump_sum": 0,
+      "value_avg": 4,
+      "dip_sma200": 3,
+      "dip_drawdown": 3,
+      "trend_filter": 3
+    }
+  }
+}
