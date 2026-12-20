@@ -57,6 +57,13 @@ living report of performance, observations, risks and recommendations.
 11. **Span coverage.** Every evaluation run must cover all four spans —
     10y, 5y, 3y, 1y (at minimum 1y/5y/10y). No run may skip or omit a
     span; if one cannot be computed, the report must say so explicitly.
+12. **Table freshness.** Every run, review the §2 per-span top-10 tables
+    and the §1 "most consistent performers" table against the latest
+    results (`results/campaign.json`): recompute the true rankings (rank
+    by final AUD per span across the 31 signal strategies; consistency =
+    mean rank across spans) and update the tables whenever anything
+    changed. They must always truly reflect the actual top-10 /
+    most-consistent performers — never stale or hand-picked rows.
 
 ## The lab (quick reference)
 

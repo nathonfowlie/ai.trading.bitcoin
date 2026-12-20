@@ -39,7 +39,8 @@ Best strategy per span (final AUD from 10,000 start) vs buy & hold:
 window-state dependent — treat its 3y win as low-evidence (see §5, OOS guard).
 
 **The most consistent performers across all four spans** (rank by final AUD
-in each span; lower is better):
+in each span; lower is better; computed across all 31 signal strategies,
+buy & hold excluded — re-verified 2026-12-20):
 
 | Strategy | 10y | 5y | 3y | 1y | Avg rank | Character |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -47,6 +48,7 @@ in each span; lower is better):
 | `donchian_100_50` | 3 | 1 | 4 | 6 | **3.5** | wide breakout channel, few trades (26 over 10y) |
 | `supertrend_20_3` | 1 | 9 | 5 | 2 | 4.2 | ATR trend filter; huge 10y, weak 5y |
 | `donchian_55_20` | 5 | 6 | 7 | 4 | 5.5 | the bot's current default strategy |
+| `donchian_20_10` | 13 | 8 | 2 | 5 | 7.0 | fast channel; strong in the recent spans, fades over the full 10y |
 
 Bottom of every span, always: **mean-reversion** (`rsi_meanrev_7` ranked
 31st–32nd of 32 in all four spans; `bollinger_rev_*` similar). On this
@@ -67,62 +69,83 @@ preservation is what works in drawdown years.
 
 ## 2. Performance detail
 
-### 10y span — top 8
+### 10y span — top 10
 
-| Strategy | Final AUD | Return | Max DD | Exposure | Trades | Fees |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| supertrend_20_3 | 1,303,013 | +12,930% | −60.7% | 53.6% | 104 | 350,303 |
-| sma100_filter | 1,060,145 | +10,501% | −66.1% | 54.5% | 116 | 255,575 |
-| donchian_100_50 | 860,179 | +8,502% | −48.6% | 41.2% | 26 | 59,781 |
-| sma_cross_10_30 | 707,796 | +6,978% | −57.8% | 53.1% | 128 | 313,608 |
-| donchian_55_20 | 689,207 | +6,792% | −55.1% | 36.6% | 66 | 127,300 |
-| *[buy_hold]* | *655,780* | *+6,458%* | *−82.3%* | *100%* | *1* | *50* |
-| vol_target_20_6pct | 547,686 | +5,377% | −80.8% | 98.6% | 172 | 2,592 |
-| vol_target_20 | 403,089 | +3,931% | −75.0% | 95.1% | 781 | 13,532 |
+| # | Strategy | Final AUD | Return | Max DD | Exposure | Trades | Fees |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | supertrend_20_3 | 1,303,013 | +12,930% | −60.7% | 53.6% | 104 | 350,303 |
+| 2 | sma100_filter | 1,060,145 | +10,501% | −66.1% | 54.5% | 116 | 255,575 |
+| 3 | donchian_100_50 | 860,179 | +8,502% | −48.6% | 41.2% | 26 | 59,781 |
+| 4 | sma_cross_10_30 | 707,796 | +6,978% | −57.8% | 53.1% | 128 | 313,608 |
+| 5 | donchian_55_20 | 689,207 | +6,792% | −55.1% | 36.6% | 66 | 127,300 |
+| 6 | vol_target_20_6pct | 547,686 | +5,377% | −80.8% | 98.6% | 172 | 2,592 |
+| 7 | vol_target_20 | 403,089 | +3,931% | −75.0% | 95.1% | 781 | 13,532 |
+| 8 | sma_cross_20_60 | 362,357 | +3,524% | −67.2% | 52.8% | 70 | 67,651 |
+| 9 | tsmom_126 | 351,992 | +3,420% | −75.8% | 55.0% | 114 | 123,394 |
+| 10 | const_mix_75 | 322,643 | +3,126% | −71.1% | 75.0% | 3,652 | 15,114 |
+| — | *[buy & hold]* | *655,780* | *+6,458%* | *−82.3%* | *100%* | *1* | *50* |
 
 Worst: `rsi_meanrev_7` 2,100 AUD (−79.0%). Note the fee drag on fast
 strategies: `sma_cross_10_30` paid 313,608 AUD in fees over 10y — its
 +6,978% is net of that, but a 0.1% tier (not modelled here) would reshuffle
 the middle of the table.
 
-### 5y span — top 8 (a bear-then-recovery window; B&H +9.6%)
+### 5y span — top 10 (a bear-then-recovery window; B&H +9.6%)
 
-| Strategy | Final AUD | Return | Max DD | Trades |
-| --- | ---: | ---: | ---: | ---: |
-| donchian_100_50 | 23,486 | +134.9% | −31.2% | 14 |
-| tsmom_252 | 23,324 | +133.2% | −52.8% | 28 |
-| sma100_filter | 22,038 | +120.4% | −38.3% | 60 |
-| sma200_filter | 21,186 | +111.9% | −41.5% | 40 |
-| tsmom_126 | 19,475 | +94.8% | −49.4% | 52 |
-| donchian_55_20 | 14,744 | +47.4% | −42.2% | 38 |
-| sma_cross_20_60 | 14,502 | +45.0% | −41.5% | 34 |
-| donchian_20_10 | 14,354 | +43.5% | −38.7% | 76 |
+| # | Strategy | Final AUD | Return | Max DD | Trades |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | donchian_100_50 | 23,486 | +134.9% | −31.2% | 14 |
+| 2 | tsmom_252 | 23,324 | +133.2% | −52.8% | 28 |
+| 3 | sma100_filter | 22,038 | +120.4% | −38.2% | 60 |
+| 4 | sma200_filter | 21,186 | +111.9% | −41.5% | 40 |
+| 5 | tsmom_126 | 19,475 | +94.8% | −49.4% | 52 |
+| 6 | donchian_55_20 | 14,744 | +47.4% | −42.2% | 38 |
+| 7 | sma_cross_20_60 | 14,502 | +45.0% | −41.5% | 34 |
+| 8 | donchian_20_10 | 14,354 | +43.5% | −38.7% | 76 |
+| 9 | supertrend_20_3 | 13,187 | +31.9% | −50.4% | 60 |
+| 10 | golden_cross_50_200 | 12,044 | +20.4% | −60.2% | 12 |
 
-### 3y span — top 8
+### 3y span — top 10
 
-| Strategy | Final AUD | Return | Max DD | Trades |
-| --- | ---: | ---: | ---: | ---: |
-| trailing_stop_30* | 20,154 | +101.5% | −30.4% | 2 |
-| donchian_20_10 | 17,614 | +76.1% | −30.9% | 42 |
-| sma100_filter | 16,955 | +69.6% | −38.3% | 38 |
-| donchian_100_50 | 15,937 | +59.4% | −31.2% | 10 |
-| supertrend_20_3 | 15,074 | +50.7% | −42.0% | 34 |
-| supertrend_10_2 | 14,286 | +42.9% | −48.7% | 64 |
-| donchian_55_20 | 14,159 | +41.6% | −42.2% | 24 |
-| tsmom_252 | 13,657 | +36.6% | −52.8% | 20 |
+| # | Strategy | Final AUD | Return | Max DD | Trades |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | trailing_stop_30* | 20,154 | +101.5% | −30.4% | 2 |
+| 2 | donchian_20_10 | 17,614 | +76.1% | −30.9% | 42 |
+| 3 | sma100_filter | 16,955 | +69.5% | −38.2% | 38 |
+| 4 | donchian_100_50 | 15,937 | +59.4% | −31.2% | 10 |
+| 5 | supertrend_20_3 | 15,074 | +50.7% | −42.0% | 34 |
+| 6 | supertrend_10_2 | 14,286 | +42.9% | −48.7% | 64 |
+| 7 | donchian_55_20 | 14,159 | +41.6% | −42.2% | 24 |
+| 8 | tsmom_252 | 13,657 | +36.6% | −52.8% | 20 |
+| 9 | macd_cross_12_26_9 | 13,648 | +36.5% | −36.7% | 79 |
+| 10 | sma_cross_20_60 | 13,053 | +30.5% | −38.5% | 24 |
 
-### 1y span — top 8 (bear market; B&H −45.9%)
+\* 2 trades only in this window — low-evidence win (see §1 footnote, §5).
 
-| Strategy | Final AUD | Return | Max DD | Trades |
-| --- | ---: | ---: | ---: | ---: |
-| supertrend_10_2 | 10,873 | +8.7% | −12.8% | 18 |
-| supertrend_20_3 | 10,281 | +2.8% | −17.5% | 10 |
-| sma100_filter | 10,238 | +2.4% | −13.1% | 6 |
-| donchian_55_20 | 9,857 | −1.4% | −13.8% | 8 |
-| donchian_20_10 | 9,769 | −2.3% | −17.9% | 14 |
-| donchian_100_50 | 9,740 | −2.6% | −13.1% | 2 |
-| sma200_filter | 9,727 | −2.7% | −19.4% | 2 |
-| trailing_stop_10 | 9,626 | −3.7% | −11.0% | 2 |
+### 1y span — top 10 (bear market; B&H −45.9%)
+
+| # | Strategy | Final AUD | Return | Max DD | Trades |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | supertrend_10_2 | 10,873 | +8.7% | −12.8% | 18 |
+| 2 | supertrend_20_3 | 10,281 | +2.8% | −17.5% | 10 |
+| 3 | sma100_filter | 10,238 | +2.4% | −13.1% | 6 |
+| 4 | donchian_55_20 | 9,857 | −1.4% | −13.8% | 8 |
+| 5 | donchian_20_10 | 9,769 | −2.3% | −17.9% | 14 |
+| 6 | donchian_100_50 | 9,740 | −2.6% | −13.1% | 2 |
+| 7 | sma200_filter | 9,727 | −2.7% | −19.4% | 2 |
+| 8 | trailing_stop_10 | 9,626 | −3.7% | −11.0% | 2 |
+| 9 | sma_cross_5_20 | 9,490 | −5.1% | −22.2% | 16 |
+| 10 | supertrend_10_3 | 9,470 | −5.3% | −20.8% | 14 |
+
+**Ranking pool (all §2 tables):** the 31 signal strategies, recomputed
+from `results/campaign.json` (buy & hold shown for reference). The 150
+stop-overlay configs per span (`base__fixed/trail`) are a separate
+experiment, ranked in §4: most reproduce their base strategy exactly
+(non-binding stops), and binding stops usually cut returns
+(`supertrend_20_3__trail25` 10y: 1,213,922 vs 1,303,013 base). The best
+overlay anywhere is `tsmom_252__fixed10` (5y: 25,044 AUD, +6.6% over the
+signal-strategy 5y leader) — the only overlay that would top a combined
+table in any span.
 
 ## 3. DCA allocation rules ("how often / how much to buy")
 
