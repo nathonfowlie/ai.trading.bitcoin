@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T07:01:54+00:00",
+  "updated_at": "2026-12-20T07:18:54+00:00",
   "spans": [
     "10y",
     "5y",
@@ -479,7 +479,7 @@
       },
       "invented_strategies": {
         "status": "in_progress",
-        "note": "3/5 done - regime_gated_donchian REJECT, momentum_trend_hybrid KEEP, drawdown_scaled_sizing KEEP (2026-12-20). hypothesis-first, custom/ protocol, OOS-judged"
+        "note": "4/5 done - regime_gated_donchian REJECT, momentum_trend_hybrid KEEP, drawdown_scaled_sizing KEEP, calendar_seasonality REJECT (null, 0/4 OOS) (2026-12-20). agent_open queued last. hypothesis-first, custom/ protocol, OOS-judged"
       },
       "final_identification": {
         "status": "pending",
@@ -525,8 +525,15 @@
       },
       {
         "id": "calendar_seasonality",
-        "status": "queued",
-        "hypothesis": "BTC shows Q4/January strength in some years; a simple calendar-tilt overlay on a trend strategy may add return \u2014 test and report honestly even if null."
+        "status": "done",
+        "hypothesis": "BTC shows Q4/January strength in some years; a simple calendar-tilt overlay on a trend strategy may add return \u2014 test and report honestly even if null.",
+        "result": {
+          "verdict": "reject",
+          "evaluated_at": "2026-12-20T07:16:00+00:00",
+          "results_file": "results/custom/calendar_seasonality.json",
+          "oos_risk_adjusted_wins_vs_baseline": "0/4",
+          "summary": "Null result, as pre-anticipated in the docstring. Month-tilt (strong {10,11,12,1} x1.0, neutral x0.75, weak {8,9} x0.5) on tsmom_252 fails the pre-specified >=3/4 OOS rule: 10y tail +30.2% (RA 4.5) vs baseline RA 10.2 - tilt gave up 2024-rally upside without cutting crash DD (-51.4% vs -52.8%); 5y tail a wash-loss (RA -71.4 vs -71.0); 3y/1y tails identical to baseline (flat until 2026-10-10, then the same October trade - verified not a bug). In-sample/OOS divergence: 10y full +1,573.6% beats baseline +1,456.1% in-sample but loses all 4 OOS tails. Not a walk-forward candidate."
+        }
       },
       {
         "id": "agent_open",

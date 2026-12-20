@@ -283,9 +283,10 @@ For the bot's paper configuration, ranked by strength of evidence:
       Pre-hypothesised candidates now live in the sweep ledger
       (`results/search_space.json` → `program.custom_queue`):
       `regime_gated_donchian` (REJECT), `momentum_trend_hybrid` (KEEP),
-      `drawdown_scaled_sizing` (KEEP), `calendar_seasonality` (queued) —
-      plus the earlier AUD-weakness-hedge idea. Reconcile the lists before
-      building.
+      `drawdown_scaled_sizing` (KEEP), `calendar_seasonality` (REJECT —
+      null, 0/4 OOS) — plus the earlier AUD-weakness-hedge idea. Reconcile
+      the lists before building. One queued slot remains: `agent_open`
+      (ledger), which exhausts the ≥5-invented-strategies criterion.
 - [ ] Fee-tier sensitivity sweep (0.1% / 0.25% / 0.5%) for the top 5 —
       does the ranking survive at a realistic tier?
 - [ ] Test `trailing_stop_30`'s 3y win against a re-entrant variant (its 2
@@ -560,3 +561,51 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
 - **Push duty:** this tick's commit stays local — push to origin remains
   blocked pending user approval (see the 2026-12-20T06:55Z note above and
   commit `8ad02aa`). Not retried per the standing guardrail.
+
+### 2026-12-20 — Custom #4: calendar_seasonality (invented, REJECT — null)
+
+- **Run:** evaluated `2026-12-20T07:16Z` · `eval_custom.py` (4 spans +
+  70/30 OOS split vs baseline `tsmom_252`) · same frozen data
+  (2016-12-20..2026-12-20, 3,652 bars, fetched 2026-12-20T01:53Z). No data
+  refresh; no `campaign.py` re-run this tick (`history.jsonl` untouched —
+  the custom module is auto-discovered by the next full campaign).
+- **Hypothesis (pre-specified in the ledger queue BEFORE running):** BTC
+  shows Q4/January strength ("Uptober" lore) and Aug–Sep weakness; tilting
+  `tsmom_252` exposure by month-of-year — strong {10,11,12,1} ×1.00,
+  neutral {2..7} ×0.75, weak {8,9} ×0.50 — should improve OOS risk-adjusted
+  return vs the untitled signal. Falsifier (written before any result):
+  reject unless it beats `tsmom_252` on OOS RA in ≥3 of 4 spans;
+  flat-position OOS wins (<10% tail exposure) don't count. The docstring
+  also pre-stated the a-priori expectation: a null result is the likely
+  outcome; calendar lore has weak support and was itself formed from this
+  same history, so residual selection bias in the month choice cannot be
+  ruled out even with the OOS guard.
+- **Implementation:** `custom/calendar_seasonality.py` (causal, long-only,
+  weights in [0,1]: `pos_tsmom(252)` × month multiplier; month read from
+  the frozen dataset's date series — read-only, and a calendar date is
+  known on the day it occurs, so no lookahead). Month mapping spot-checked
+  on 6 random indices; weights verified in {0, 0.5, 0.75, 1.0}. Full
+  numbers: `results/custom/calendar_seasonality.json`.
+- **Results (OOS = untouched 30% tail, fresh 10k, same frozen model):**
+  - OOS risk-adjusted wins vs baseline: **0/4** → fails the ≥3/4 rule.
+  - 10y tail (strict test — B&H +11.6%): custom +30.2% (RA 4.5, maxDD
+    −51.4%) vs baseline RA 10.2 (+36.6%). The tilt gave up 2024-rally
+    upside (reduced exposure) without materially cutting the crash DD
+    (−51.4% vs baseline −52.8%).
+  - 5y tail: custom −45.8% (RA −71.4) vs baseline RA −71.0 — a wash-loss.
+  - 3y/1y tails: identical numbers for custom and baseline (RA −32.94
+    both). Verified NOT a bug: the strategy is flat from each tail's start
+    until 2026-10-10, then makes the same October entry the baseline also
+    makes (3y tail exposure 36/329 days ≈ 10.9%); flat-then-one-trade
+    windows reproduce identically under fresh-10k bounded sim.
+  - **In-sample/OOS divergence:** 10y FULL +1,573.6% beats the baseline's
+    +1,456.1% — an in-sample win that died in every OOS tail. Exactly the
+    pattern the 70/30 protocol exists to catch.
+- **Verdict:** **REJECT (null result)** — reported honestly as the
+  hypothesis anticipated. The calendar tilt neither added return nor
+  reduced drawdown out-of-sample; the one in-sample edge (Q4 concentration
+  fitting 2016–2023) did not persist. No candidate for walk-forward.
+  Ledger queue: 4/5 done (`agent_open` remains).
+- **Push duty:** this tick's commit stays local — push to origin remains
+  blocked pending user approval (see the 2026-12-20T06:55Z note and commit
+  `8ad02aa`). Not retried per the standing guardrail.
