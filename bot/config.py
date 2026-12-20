@@ -32,7 +32,7 @@ class FeedConfig:
 
 @dataclass
 class StrategyConfig:
-    type: str = "sma_cross"  # dca | sma_cross
+    type: str = "sma_cross"  # dca | sma_cross | donchian
     params: dict = field(default_factory=dict)
 
 
@@ -104,7 +104,7 @@ class Config:
 # -- validation helpers --------------------------------------------------------
 
 _FEED_SOURCES = {"auto", "sample", "independent_reserve"}
-_STRATEGY_TYPES = {"dca", "sma_cross"}
+_STRATEGY_TYPES = {"dca", "sma_cross", "donchian"}
 _FILL_PRICES = {"last", "bid", "ask"}
 
 _KNOWN_SECTIONS = {
@@ -153,7 +153,11 @@ def _parse_strategy(data: dict) -> StrategyConfig:
         raise ConfigError(f"[strategy] type must be one of {sorted(_STRATEGY_TYPES)}, got {cfg.type!r}")
     params = _require("strategy", data, "params", dict, "strategy")
     cfg.params = dict(params) if params else {}
-    allowed = {"dca": {"amount_aud", "interval_seconds"}, "sma_cross": {"fast", "slow", "order_size_aud"}}
+    allowed = {
+        "dca": {"amount_aud", "interval_seconds"},
+        "sma_cross": {"fast", "slow", "order_size_aud"},
+        "donchian": {"entry_window", "exit_window", "order_size_aud"},
+    }
     unknown = set(cfg.params) - allowed[cfg.type]
     if unknown:
         raise ConfigError(

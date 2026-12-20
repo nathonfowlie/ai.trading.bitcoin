@@ -1,11 +1,15 @@
 """Rule-based strategies that emit order intents.
 
-Two built-ins:
+Three built-ins:
 
 * :class:`DcaStrategy` — buy a fixed AUD amount on a time schedule.
 * :class:`SmaCrossStrategy` — short/long simple-moving-average crossover
   (the demo strategy): buy on a golden cross, sell everything on a death
   cross.
+* :class:`DonchianChannelStrategy` — Donchian channel breakout: buy a close
+  above the prior N-day high, sell on a close below the prior M-day low
+  (long-only, cash otherwise).  The best-performing family of the
+  cross-strategy experiment over the last year, mostly by staying flat.
 
 Strategies are pure functions of (market tick, portfolio view, current time):
 they never touch the network, the clock or the broker directly, which keeps
@@ -177,6 +181,100 @@ class SmaCrossStrategy:
 
 
 # ---------------------------------------------------------------------------
+# Donchian channel breakout
+# ---------------------------------------------------------------------------
+
+
+class DonchianChannelStrategy:
+    """Donchian channel breakout — buy N-day highs, sell M-day lows.
+
+    Ported from the reference ``pos_donchian`` of the cross-strategy
+    experiment (pre-specified 55/20 parameters, textbook Donchian):
+
+    * **Entry**: the close breaks strictly ABOVE the highest close of the
+      previous ``entry_window`` ticks while flat -> buy ``order_size_aud``.
+    * **Exit**: the close breaks strictly BELOW the lowest close of the
+      previous ``exit_window`` ticks while in position -> sell the full BTC
+      balance (like the death cross above).
+
+    Long-only: cash otherwise.  The channel excludes the current tick
+    (``closes[i-window:i]`` in the reference), signals fire only on the tick
+    where the breakout/breakdown happens — never every tick while the
+    condition holds — and the strategy warms up until ``entry_window``
+    observations have accrued.
+    """
+
+    name = "donchian"
+
+    def __init__(
+        self,
+        entry_window: int = 55,
+        exit_window: int = 20,
+        order_size_aud: float = 250.0,
+    ) -> None:
+        if entry_window < 2 or exit_window < 2:
+            raise ValueError("donchian requires entry_window >= 2 and exit_window >= 2")
+        if order_size_aud <= 0:
+            raise ValueError("donchian order_size_aud must be positive")
+        self.entry_window = int(entry_window)
+        self.exit_window = int(exit_window)
+        self.order_size_aud = float(order_size_aud)
+        #: Recent closes, the tick's last price IS the series (as sma_cross).
+        self._prices: deque[float] = deque(maxlen=max(self.entry_window, self.exit_window))
+        self._in_position: bool = False
+
+    def on_tick(self, market, portfolio: PortfolioView, now: datetime) -> list[Order]:
+        price = float(market.last_price)
+        # Channel = observations BEFORE the current tick, so evaluate against
+        # the deque before appending today's close (the reference's
+        # closes[i-window:i] slice is exclusive of the current bar).
+        history = list(self._prices)
+        orders: list[Order] = []
+
+        # Entry: strictly above the prior entry_window high, while flat.
+        if not self._in_position and len(history) >= self.entry_window:
+            channel_high = max(history[-self.entry_window :])
+            if price > channel_high:
+                self._in_position = True
+                orders.append(
+                    Order(
+                        side="buy",
+                        amount_aud=self.order_size_aud,
+                        reason=(
+                            f"Donchian breakout: {price:.2f} above "
+                            f"{self.entry_window}-day high {channel_high:.2f}"
+                        ),
+                        strategy=self.name,
+                    )
+                )
+
+        # Exit: strictly below the prior exit_window low, while in position.
+        # Checked after entry, matching the reference's same-tick order.
+        if self._in_position and len(history) >= self.exit_window:
+            channel_low = min(history[-self.exit_window :])
+            if price < channel_low:
+                self._in_position = False
+                balance = float(portfolio.btc_balance)
+                if balance > 0:
+                    orders.append(
+                        Order(
+                            side="sell",
+                            quantity_btc=balance,
+                            reason=(
+                                f"Donchian breakdown: {price:.2f} below "
+                                f"{self.exit_window}-day low {channel_low:.2f}; sell full balance"
+                            ),
+                            strategy=self.name,
+                        )
+                    )
+                else:
+                    log.debug("donchian breakdown with no BTC balance; nothing to sell")
+
+        self._prices.append(price)
+        return orders
+
+
+# ---------------------------------------------------------------------------
 # Factory
 # ---------------------------------------------------------------------------
 
@@ -201,6 +299,12 @@ def build_strategy(config) -> Strategy:
             slow=int(params.get("slow", 20)),
             order_size_aud=float(params.get("order_size_aud", 250.0)),
         )
+    if strategy_type == "donchian":
+        return DonchianChannelStrategy(
+            entry_window=int(params.get("entry_window", 55)),
+            exit_window=int(params.get("exit_window", 20)),
+            order_size_aud=float(params.get("order_size_aud", 250.0)),
+        )
     raise ValueError(
-        f"unknown strategy type {strategy_type!r} (expected 'dca' or 'sma_cross')"
+        f"unknown strategy type {strategy_type!r} (expected 'dca', 'sma_cross' or 'donchian')"
     )

@@ -35,6 +35,9 @@ min_request_interval_s = 0.25  # simple rate limit between requests
 [strategy]
 # sma_cross = short/long simple-moving-average crossover (the demo strategy)
 # dca       = buy a fixed AUD amount on a schedule
+# donchian  = Donchian channel breakout: buy a close above the prior
+#             entry_window-day high, sell the full balance on a close below
+#             the prior exit_window-day low (long-only, cash otherwise)
 type = "sma_cross"
 
 [strategy.params]
@@ -48,9 +51,16 @@ order_size_aud = 250.0      # AUD to buy on a golden cross (sell = full balance)
 # amount_aud = 100.0        # AUD per buy
 # interval_seconds = 3600   # seconds between buys
 
+# --- donchian alternative (comment the [strategy] block above and use this) --
+# type = "donchian"
+# [strategy.params]
+# entry_window = 55         # buy when the close breaks above the prior N-day high
+# exit_window = 20          # sell the full balance below the prior M-day low
+# order_size_aud = 250.0    # AUD to buy on a breakout
+
 [risk]
 # Conservative defaults.  Every rejection is journaled with its reason.
-max_order_size_aud = 500.0          # largest single order
+max_order_size_aud = 500.0          # largest single BUY (closing sells exempt)
 max_total_position_aud = 5000.0     # largest total BTC position value
 max_daily_realised_loss_aud = 500.0 # realised loss halts trading for the day
 max_open_orders = 10                # cap on open orders (v1 fills instantly)
