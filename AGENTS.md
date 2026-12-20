@@ -37,6 +37,11 @@ living report of performance, observations, risks and recommendations.
    experiment log. A run without a report update did not happen.
 7. **This is research, not financial advice.** No recommendation in any
    report may be phrased as investment advice.
+8. **Documentation + push after every run.** After each research run the
+   agent updates the documentation (REPORT.md and any other affected docs)
+   to reflect the results, commits, and **pushes to GitHub main**
+   (`git push origin main`). If the push fails, retry once, note the
+   failure in the experiment log, and leave the commits local.
 
 ## The lab (quick reference)
 
@@ -60,7 +65,8 @@ frozen data and note it in the report.
 3. Compare against `results/history.jsonl` — what changed, what held.
 4. Update `REPORT.md`: headline table, consistency matrix, new
    observations, risks, recommendations, experiment-log entry.
-5. If a default-strategy change for the bot is proposed, require
+5. Commit and **push to GitHub main** (`git push origin main`).
+6. If a default-strategy change for the bot is proposed, require
    cross-span consistency **and** a walk-forward pass
    (`research/strategies-experiment/walkforward.py` protocol) first.
 
