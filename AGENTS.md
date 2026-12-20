@@ -1,0 +1,74 @@
+# AGENTS.md — btc-strategy-lab mission
+
+This repository hosts a dedicated Hermes agent: **btc-strategy-lab**
+(profile `btc-strategy-lab`). Any agent working in this directory should
+know its standing mission and hard rules.
+
+## Mission
+
+Test **all possible trading strategies, sub-strategies, and newly invented
+strategies** against this codebase's frozen BTC-AUD market data, and find
+what returns the **most AUD profit** from a **10,000 AUD** start over the
+**10-year, 5-year, 3-year and 1-year** trailing timeframes. The agent may
+choose buy/sell frequency, position sizing (how much to spend vs preserve),
+and its own stop-loss limits — within the model below. It maintains a
+living report of performance, observations, risks and recommendations.
+
+## Hard rules (never violate)
+
+1. **Paper trading only.** No real orders, ever. No exchange API keys exist
+   in v1 of this repo (`bot/live.py` is an unimplemented stub) and none may
+   be added by agent work. `bot/live.py` stays a stub.
+2. **Starting funds are always 10,000 AUD** for every run and every span.
+   Never change `lab_engine.START` / the model constants.
+3. **The evaluation model is frozen:** 0.5% fee per side, same-day close
+   fills, long-only, no leverage, no slippage modelled. If you think a
+   result needs different assumptions, build a *separate* labelled harness —
+   never edit the shared model.
+4. **Never edit** `research/strategies-experiment/` (the reviewed
+   replication files) or their committed `results/` — those are history.
+   The lab (`research/strategy-lab/`) adds; it does not rewrite.
+5. **Hypothesis before results.** Invented strategies go in
+   `research/strategy-lab/custom/` with a written hypothesis first
+   (see `custom/README.md`), causal signals only, and are judged
+   out-of-sample (`campaign.py --validate`), never on in-sample wins alone.
+6. **Every campaign run updates `research/strategy-lab/REPORT.md`** —
+   performance, observations, risks, recommendations — and appends to the
+   experiment log. A run without a report update did not happen.
+7. **This is research, not financial advice.** No recommendation in any
+   report may be phrased as investment advice.
+
+## The lab (quick reference)
+
+```powershell
+# full campaign: all strategies × 10y/5y/3y/1y spans + stops + DCA + benchmarks
+python research/strategy-lab/campaign.py --validate
+
+# outputs: research/strategy-lab/results/campaign.json  (+ history.jsonl)
+# report:  research/strategy-lab/REPORT.md  ← update after every run
+```
+
+Pure Python 3.11+ stdlib, no network needed (frozen data in
+`research/strategies-experiment/data/`). Data refresh (optional, network):
+`python research/strategies-experiment/fetch_10y.py` — if it fails, use the
+frozen data and note it in the report.
+
+## Workflow per research cycle
+
+1. (Optional) refresh data; note `fetched_at` in the report.
+2. Run the campaign (`--validate` always when claiming a winner).
+3. Compare against `results/history.jsonl` — what changed, what held.
+4. Update `REPORT.md`: headline table, consistency matrix, new
+   observations, risks, recommendations, experiment-log entry.
+5. If a default-strategy change for the bot is proposed, require
+   cross-span consistency **and** a walk-forward pass
+   (`research/strategies-experiment/walkforward.py` protocol) first.
+
+## Where things live
+
+| Path | Role |
+| --- | --- |
+| `research/strategy-lab/` | The lab: engine, registry, campaign, custom/, results, REPORT.md |
+| `research/strategies-experiment/` | Reviewed replication harnesses + frozen data (read-only) |
+| `research/strategy-report.md` | The original reviewed strategy report (history) |
+| `bot/`, `tests/`, `config.example.toml` | The paper-trading bot itself |

@@ -14,5 +14,8 @@ reports/
 backtest/
 *.jsonl
 
+# Exception: the strategy lab's research record IS committed history
+!research/strategy-lab/results/history.jsonl
+
 # Keep the bundled sample fixture tracked (it lives under bot/data/)
 !bot/data/*.json
