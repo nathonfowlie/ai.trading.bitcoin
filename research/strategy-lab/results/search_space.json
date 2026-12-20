@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T03:05:00+11:00",
+  "updated_at": "2026-12-21T03:20:00+11:00",
   "spans": [
     "10y",
     "5y",
@@ -655,7 +655,13 @@
         },
         {
           "id": "winner_wf_protocol_robustness",
-          "status": "queued",
+          "status": "done",
+          "result": {
+            "verdict": "protocol-sensitive",
+            "evaluated_at": "2026-12-21T03:18:00+11:00",
+            "results_file": "results/cycle2/winner_wf_protocol_robustness.json",
+            "summary": "Pre-specified variants on refreshed data (3,653 bars). V1 monthly (train 365d -> trade 30d, 109 windows): riskadj plurality st_20_4.0 46/109 (sma100 35, macd 28). V2 long-train (730d -> 90d, 32 windows): tie sma100 13 / st_20_4.0 13 (macd 6). Unique plurality fails under BOTH variants; strict-tail RA top = sma100_filter (51.00 vs 39.95 / 31.57; B&H -22.13) holds. Pre-specified rule -> PROTOCOL-SENSITIVE (flagged): the WF selection-frequency lens does not independently support the nomination under either variant - the cycle-1 section 12.4 divergence repeating (frozen protocol: st_20_4.0 plurality 18/36); the nomination continues to rest on the mission's primary criteria (cross-span consistency + OOS survival). No winner switch. Observations: st_20_4.0 tops the static WF span under both variants (+1,435% / +3,232%) but is the least cross-span consistent (5y span +44.9% vs sma100 +120.4%; 5y sweep rank 58/226); long-train riskadj meta +1,730% slightly underperforms B&H +1,789% over its span (monthly meta +1,612% vs B&H +307%). Wiring check: frozen 365/90 on refreshed data reproduces cycle-1 selection counts (10/8/18) and riskadj meta 162,575.54 AUD exactly; four-span context matches campaign #4 to the cent."
+          },
           "variants_prespecified": [
             "monthly windows: train 365d -> trade 30d",
             "train 730d -> trade 90d"

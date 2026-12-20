@@ -6,16 +6,18 @@
 >
 > **Timezone:** all timestamps in this report are Australia/Sydney local time (AEDT, UTC+11 in daylight saving; AEST, UTC+10 in winter). Harness JSON keeps UTC.
 >
-> **Status:** ACTIVE — cycle 2 in progress: 3 of 5 items done (data
+> **Status:** ACTIVE — cycle 2 in progress: 4 of 5 items done (data
 > refresh + campaign #4 + ranking diff · parameter sensitivity ROBUST ·
-> cost sensitivity COST-ROBUST, §14); next item
-> `winner_wf_protocol_robustness`. Cycle 1 COMPLETE: winner `sma100_filter`
-> (§12, `st_20_4.0` documented alternative); three campaigns + 226-config
-> sweep (§10) + invented strategies (§11) + FINAL (§12).
-> **Last updated:** 2026-12-21 03:05 AEDT (§14.2 added: cycle-2 item 3
-> cost sensitivity — labelled deviation study, the frozen 0.5% model stays
-> canonical; campaign #4 tables unchanged: 37-entry pool incl. the 5
-> customs; data 2016-12-20 .. 2026-12-20, 3,653 daily BTC-AUD bars)
+> cost sensitivity COST-ROBUST · WF-protocol robustness PROTOCOL-SENSITIVE
+> — flagged, §14.3); next item `combo_filter_x_ddscaling`. Cycle 1
+> COMPLETE: winner `sma100_filter` (§12, `st_20_4.0` documented
+> alternative); three campaigns + 226-config sweep (§10) + invented
+> strategies (§11) + FINAL (§12).
+> **Last updated:** 2026-12-21 03:22 AEDT (§14.3 added: cycle-2 item 4
+> WF-protocol robustness — nomination flagged protocol-sensitive on the
+> selection-frequency lens; mission-criteria basis unchanged; campaign #4
+> tables unchanged: 37-entry pool incl. the 5 customs; data 2016-12-20 ..
+> 2026-12-20, 3,653 daily BTC-AUD bars)
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
 fills · long-only · no leverage · no slippage/spread modelled · **paper
@@ -817,10 +819,10 @@ remain canonical on the cycle-1 frozen dataset (snapshot preserved);
 cycle-2 items run on the refreshed dataset (fetched 2026-12-20 22:00
 AEDT, 3,653 bars) and say so per item.
 
-Item status: 3/5 done — item 1 (data refresh + campaign diff, see the
-2026-12-21 01:25 log entry), item 2 (parameter sensitivity, §14.1) and
-item 3 (cost sensitivity, §14.2); items 4–5 queued (WF-protocol
-robustness · combo hypothesis).
+Item status: 4/5 done — item 1 (data refresh + campaign diff, see the
+2026-12-21 01:25 log entry), item 2 (parameter sensitivity, §14.1),
+item 3 (cost sensitivity, §14.2) and item 4 (WF-protocol robustness,
+§14.3); item 5 queued (combo hypothesis).
 
 ### 14.1 Item 2 — winner parameter sensitivity: verdict **ROBUST**
 
@@ -922,6 +924,70 @@ stays positive at 1.0%/side.
   verified before publishing).
 - **Verdict: COST-ROBUST.** No winner change; the frozen 0.5%/side model
   remains canonical.
+
+### 14.3 Item 4 — winner WF-protocol robustness: verdict **PROTOCOL-SENSITIVE** (flagged)
+
+**Pre-specified variants** (fixed before any run): V1 monthly windows —
+train 365d → trade the next 30d; V2 longer training — train 730d → trade
+the next 90d. Pool: the same pre-specified FINAL pool (`sma100_filter`,
+`macd_17_21_12`, `st_20_4.0`). Everything else identical to the frozen
+protocol (fresh 10k per training window, 0.5%/side, close fills,
+long-only; riskadj = training return − 0.5×|training max DD|; ties →
+higher training return → lower training DD → alphabetical; one spliced
+10k portfolio). Runner: `cycle2_wf_protocol.py`; results:
+`results/cycle2/winner_wf_protocol_robustness.json`. Refreshed data
+(3,653 bars, fetched 2026-12-20 22:00 AEDT).
+
+**Pre-specified rule:** the nomination survives iff `sma100_filter`
+remains the riskadj rule's **unique plurality** AND the **top strict-tail
+RA** candidate under **both** variants; otherwise flag protocol-sensitive.
+
+| Variant | Windows | WF span | riskadj meta Final AUD | Return | Max DD | B&H Final AUD | B&H ret | B&H max DD | riskadj picks (sma / macd / st) | Unique plurality? |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| V1 monthly 365→30 | 109 | 2017-12-20 → 2026-12-02 | 171,176 | +1,611.8% | −50.6% | 40,727 | +307.3% | −79.8% | 35 / 28 / **46** | no — st_20_4.0 |
+| V2 long-train 730→90 | 32 | 2018-12-20 → 2026-11-07 | 182,999 | +1,730.0% | −53.9% | 188,912 | +1,789.1% | −73.8% | 13 / 6 / 13 | no — sma/st tie |
+| Frozen 365→90 (cycle-1; reproduced) | 36 | 2017-12-20 → 2026-11-02 | 162,576 | +1,525.8% | −50.6% | 50,289 | +402.9% | −79.8% | 10 / 8 / **18** | no — st_20_4.0 |
+
+Strict-tail grounding (static, protocol-independent; refreshed data,
+split 2023-12-21):
+
+| Candidate | Strict 10y-tail return | Max DD | RA | Exposure |
+| --- | ---: | ---: | ---: | ---: |
+| **`sma100_filter`** | **+70.1%** | −38.3% | **51.00** | 54.3% |
+| `macd_17_21_12` | +53.8% | −27.6% | 39.95 | 47.8% |
+| `st_20_4.0` | +52.1% | −41.1% | 31.57 | 53.1% |
+| Buy & hold | +10.5% | −65.3% | −22.13 | — |
+
+- **Unique plurality fails under both variants** (V1: st_20_4.0 46/109 vs
+  sma100 35; V2: 13–13 tie, macd 6) → rule **not satisfied** →
+  **verdict: PROTOCOL-SENSITIVE (flagged)**, applied as written, no
+  post-hoc reinterpretation.
+- **Top strict-tail RA holds:** `sma100_filter` 51.00 vs 39.95 / 31.57
+  (B&H −22.13).
+- **Reading, plainly:** the WF selection-frequency lens does not
+  independently support the nomination under any protocol variant tested
+  — this is the cycle-1 §12.4 divergence repeating (frozen protocol:
+  st_20_4.0 plurality 18/36). The nomination continues to rest on the
+  mission's primary criteria — cross-span consistency + OOS survival —
+  which `sma100_filter` wins outright (§12.1, §12.3). **No winner
+  switch** (forbidden mid-cycle; evidence flag only).
+- **Why the lens keeps favouring `st_20_4.0`:** it tops the static WF
+  span under both variants (+1,435% V1; +3,232% V2) — but it is the
+  *least* cross-span consistent candidate (5y span +44.9% vs
+  `sma100_filter` +120.4%; 5y sweep rank 58/226, §12.3). Single-span WF
+  strength is exactly what the mission says is not a nomination.
+- **Honest negative worth stating:** in V2 the riskadj meta (+1,730%)
+  slightly *underperforms* buy & hold (+1,789%) over its span — the
+  selection lens adds no value there; in V1 it adds a lot (+1,612% vs
+  +307%). Selection value is protocol-dependent; the static strict-tail
+  RA margin is not.
+- **Wiring check:** the frozen (365, 90) protocol re-run on the refreshed
+  data reproduces the cycle-1 selection counts (10/8/18) and riskadj meta
+  162,575.54 AUD exactly — harness fidelity confirmed before publishing.
+  The pool's four-span context in the results JSON matches campaign #4 to
+  the cent (e.g. `sma100_filter` 1,060,144.59 / 22,038.35 / 16,954.86 /
+  10,237.68 AUD); item 4 adds no new strategy, so the §1/§2 headline
+  tables are unchanged.
 
 ---
 
@@ -1438,3 +1504,40 @@ stays positive at 1.0%/side.
 - Cycle-2 progress: 3/5 items done. Next queued:
   `winner_wf_protocol_robustness` (monthly-window and train-730d
   variants on the same pre-specified FINAL pool).
+
+### 2026-12-21 03:22 AEDT — Cycle 2 item 4: winner WF-protocol robustness (verdict PROTOCOL-SENSITIVE — flagged)
+
+- **Ledger step:** cycle-2 item 4 `winner_wf_protocol_robustness` (first
+  queued item; variants and robustness rule pre-specified in the ledger
+  before the run).
+- **Run:** `cycle2_wf_protocol.py` — pre-specified variants V1 monthly
+  (train 365d → trade 30d, 109 windows) and V2 long-train (730d → 90d,
+  32 windows) over the same pre-specified FINAL pool (`sma100_filter`,
+  `macd_17_21_12`, `st_20_4.0`); refreshed data (3,653 bars, fetched
+  2026-12-20 22:00 AEDT); frozen protocol otherwise (fresh 10k per
+  window, 0.5%/side, close fills, long-only). Results:
+  `results/cycle2/winner_wf_protocol_robustness.json`; headline table:
+  §14.3.
+- **Pre-specified rule:** nomination survives iff `sma100_filter` is the
+  riskadj unique plurality AND top strict-tail RA under both variants.
+  Result: unique plurality fails under both (V1: st_20_4.0 46/109 vs
+  sma100 35; V2: 13–13 tie); top strict-tail RA holds (51.00 vs 39.95 /
+  31.57; B&H −22.13) → **PROTOCOL-SENSITIVE (flagged)**, applied as
+  written. The WF selection-frequency lens does not independently support
+  the nomination under any protocol variant — the §12.4 divergence
+  repeating; the nomination continues to rest on the mission's primary
+  criteria (cross-span consistency + OOS survival). No winner switch.
+- **Honest negatives recorded:** in V2 the riskadj meta (+1,730%)
+  slightly underperforms buy & hold (+1,789%) over its span; V1 meta
+  +1,612% vs B&H +307%. `st_20_4.0` tops the static WF span under both
+  variants (+1,435% / +3,232%) but is the least cross-span consistent
+  candidate (5y +44.9% vs +120.4%).
+- **Wiring check:** the frozen (365, 90) re-run on refreshed data
+  reproduces the cycle-1 selection counts (10/8/18) and riskadj meta
+  162,575.54 AUD exactly. Four-span context in the JSON matches campaign
+  #4 to the cent.
+- **Tables:** `campaign.json` unchanged this tick (no campaign re-run);
+  §1/§2 tables remain current — no regeneration needed.
+- Cycle-2 progress: 4/5 items done. Next queued: `combo_filter_x_ddscaling`
+  (custom protocol: sma100_filter gate × DD-scaled sizing; falsifier
+  pre-specified in the ledger).
