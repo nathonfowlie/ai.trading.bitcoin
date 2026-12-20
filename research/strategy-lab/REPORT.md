@@ -282,9 +282,10 @@ For the bot's paper configuration, ranked by strength of evidence:
 - [ ] Invent 2–3 custom strategies (hypothesis-first, `custom/` protocol).
       Pre-hypothesised candidates now live in the sweep ledger
       (`results/search_space.json` → `program.custom_queue`):
-      `regime_gated_donchian`, `momentum_trend_hybrid`,
-      `drawdown_scaled_sizing`, `calendar_seasonality` — plus the earlier
-      AUD-weakness-hedge idea. Reconcile the lists before building.
+      `regime_gated_donchian` (REJECT), `momentum_trend_hybrid` (KEEP),
+      `drawdown_scaled_sizing` (KEEP), `calendar_seasonality` (queued) —
+      plus the earlier AUD-weakness-hedge idea. Reconcile the lists before
+      building.
 - [ ] Fee-tier sensitivity sweep (0.1% / 0.25% / 0.5%) for the top 5 —
       does the ranking survive at a realistic tier?
 - [ ] Test `trailing_stop_30`'s 3y win against a re-entrant variant (its 2
@@ -516,3 +517,46 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
 - **Push duty (AGENTS.md rule 8):** commit `15426d6` is local; `git push
   origin main` was blocked by the cron approval policy at 2026-12-20T06:55Z
   — push awaits user approval (not retried per policy).
+
+### 2026-12-20 — Custom #3: drawdown_scaled_sizing (invented, KEEP)
+
+- **Run:** evaluated `2026-12-20T07:01Z` · `eval_custom.py` (4 spans +
+  70/30 OOS split vs baseline `vol_target_20`) · same frozen data
+  (2016-12-20..2026-12-20, 3,652 bars, fetched 2026-12-20T01:53Z). No data
+  refresh; no `campaign.py` re-run this tick (`history.jsonl` untouched —
+  the custom module is auto-discovered by the next full campaign).
+- **Hypothesis (pre-specified in the ledger queue BEFORE running):**
+  vt_20 de-risks too slowly in crashes (realized-vol spikes lag the price
+  fall); scaling position size by distance from the running ATH (deeper
+  de-risking as drawdown deepens) should improve max DD on the 10y span.
+  Falsifier (written before any result): reject unless the overlay beats
+  `vol_target_20` on OOS risk-adjusted score in ≥3 of the 4 spans; the
+  hypothesis also names a target metric — the 10y FULL-span max DD must
+  improve vs baseline; flat-position OOS "wins" don't count.
+- **Implementation:** `custom/drawdown_scaled_sizing.py` (causal, long-only,
+  weights in [0,1]: vt_20 sizing × linear drawdown scale `max(0, 1−dd)`
+  from the full-history running ATH; no state). Full numbers:
+  `results/custom/drawdown_scaled_sizing.json`. Exposure verified on every
+  OOS tail (76.8% / 66.2% / 52.9% / 54.3%) — no vacuous flat wins.
+- **Results (OOS = untouched 30% tail, fresh 10k, same frozen model):**
+  - Target metric MET: 10y full maxDD **−55.1%** vs baseline −75.0%
+    (exposure 60.3% vs 95.1%).
+  - 10y tail (strict test — B&H +11.6%): custom +17.9% (RA −7.4, maxDD
+    −50.8%) vs baseline RA −20.7. Positive but modest; the tail is a
+    choppy recovery window, not a clean bull.
+  - 5y/3y/1y tails: custom −40.7% / −26.8% / −18.5% (RA −66.0 / −41.9 /
+    −32.2) vs baseline RA −87.1 / −66.3 / −57.0. These are capital
+    preservation on bear tails, not alpha (baseline and B&H lose far more).
+  - Upside give-up is real: 10y full +2,206% vs baseline +3,931%.
+  - OOS risk-adjusted wins vs baseline: **4/4**.
+- **Verdict:** **KEEP** — passes the pre-specified ≥3/4 rule AND the
+  hypothesis's own target metric, with non-vacuous exposure. Second custom
+  strategy to survive OOS; candidate for the final walk-forward phase.
+  Caveats: the 10y-tail win is small in absolute terms and the 5y/3y/1y
+  wins are bear-tail preservation; the overlay's value is drawdown control,
+  not return generation — consistent with its design intent. Selection
+  across the 5-item queue is still in play; walk-forward is the arbiter.
+  Ledger queue: 3/5 done.
+- **Push duty:** this tick's commit stays local — push to origin remains
+  blocked pending user approval (see the 2026-12-20T06:55Z note above and
+  commit `8ad02aa`). Not retried per the standing guardrail.

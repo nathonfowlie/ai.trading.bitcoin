@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T06:50:00+00:00",
+  "updated_at": "2026-12-20T07:01:54+00:00",
   "spans": [
     "10y",
     "5y",
@@ -479,7 +479,7 @@
       },
       "invented_strategies": {
         "status": "in_progress",
-        "note": "2/5 done - regime_gated_donchian REJECT, momentum_trend_hybrid KEEP (2026-12-20). hypothesis-first, custom/ protocol, OOS-judged"
+        "note": "3/5 done - regime_gated_donchian REJECT, momentum_trend_hybrid KEEP, drawdown_scaled_sizing KEEP (2026-12-20). hypothesis-first, custom/ protocol, OOS-judged"
       },
       "final_identification": {
         "status": "pending",
@@ -513,8 +513,15 @@
       },
       {
         "id": "drawdown_scaled_sizing",
-        "status": "queued",
-        "hypothesis": "Vol-target sizing (vt_20) de-risks too slowly in crashes; a position size scaled by distance from the running ATH (deeper de-risking as drawdown deepens) should improve max DD on the 10y span."
+        "status": "done",
+        "hypothesis": "Vol-target sizing (vt_20) de-risks too slowly in crashes; a position size scaled by distance from the running ATH (deeper de-risking as drawdown deepens) should improve max DD on the 10y span.",
+        "result": {
+          "verdict": "keep",
+          "evaluated_at": "2026-12-20T07:01:54+00:00",
+          "results_file": "results/custom/drawdown_scaled_sizing.json",
+          "oos_risk_adjusted_wins_vs_baseline": "4/4",
+          "summary": "Passes the pre-specified >=3/4 OOS rule vs vol_target_20 AND the hypothesis's target metric: 10y full maxDD -55.1% vs baseline -75.0% (exposure 60.3% vs 95.1%). OOS tails: 10y +17.9% (RA -7.4, exposure 76.8%) vs baseline RA -20.7; 5y/3y/1y tails are capital preservation on bear tails (custom -40.7%/-26.8%/-18.5% vs baseline RA -87.1/-66.3/-57.0), not alpha. Overlay gives up upside (10y full +2,206% vs baseline +3,931%) for shallower DD. Non-vacuous exposure on every tail (52.9-76.8%). Second custom strategy to survive OOS; candidate for the final walk-forward phase."
+        }
       },
       {
         "id": "calendar_seasonality",
