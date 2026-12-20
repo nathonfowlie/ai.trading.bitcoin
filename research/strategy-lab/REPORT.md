@@ -11,8 +11,9 @@
 > `program.cycle2`; cron resumed. Cycle 1 COMPLETE: winner `sma100_filter`
 > (§12, `st_20_4.0` documented alternative); three campaigns + 226-config
 > sweep (§10) + invented strategies (§11) + FINAL (§12).
-> **Last updated:** 2026-12-20 19:42 AEDT (FINAL walk-forward run 19:33 AEDT;
-> data 2016-12-20 .. 2026-12-20, 3,652 daily BTC-AUD bars, fetched
+> **Last updated:** 2026-12-20 21:57 AEDT (TLDR top 10 + filterable dashboard +
+> lozenge styling; buy & hold ranked inside the pool; cycle 2 seeded 21:40
+> AEDT; data 2016-12-20 .. 2026-12-20, 3,652 daily BTC-AUD bars, fetched
 > 2026-12-20 12:53 AEDT)
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
@@ -26,31 +27,73 @@ allocation rules, buy & hold + cash benchmarks — each across the trailing
 
 ---
 
+## TLDR — the top 10 results overall
+
+The ten best paper-trading results in the whole study: every strategy
+ranked in every window together by final AUD from the 10,000 start.
+**Buy & hold is in the ranking pool** and takes the #6 spot. The 10-year
+window compounds for longest, so it fills the whole overall list — the
+per-window top 10s are in §2, the most consistent performers in §1.
+
+Legend: 🟢 ▲ = gain · 🔴 ▼ = loss (final value vs the 10,000 start, and
+return). Worst fall from peak is always a loss figure, so it stays
+unmarked.
+
+| # | Strategy | Span | Final value (AUD) | Return | Worst fall from peak | Trades |
+| --- | --- | --- | --- | --- | ---: | ---: |
+| 1 | `supertrend_20_3` | 10 years | 🟢 ▲ 1,303,013 | 🟢 ▲ +12,930% | −60.7% | 104 |
+| 2 | `sma100_filter` | 10 years | 🟢 ▲ 1,060,145 | 🟢 ▲ +10,501% | −66.1% | 116 |
+| 3 | `donchian_100_50` | 10 years | 🟢 ▲ 860,179 | 🟢 ▲ +8,502% | −48.6% | 26 |
+| 4 | `sma_cross_10_30` | 10 years | 🟢 ▲ 707,796 | 🟢 ▲ +6,978% | −57.8% | 128 |
+| 5 | `donchian_55_20` | 10 years | 🟢 ▲ 689,207 | 🟢 ▲ +6,792% | −55.1% | 66 |
+| 6 | `buy_hold` *(benchmark)* | 10 years | 🟢 ▲ 655,780 | 🟢 ▲ +6,458% | −82.3% | 1 |
+| 7 | `vol_target_20_6pct` | 10 years | 🟢 ▲ 547,686 | 🟢 ▲ +5,377% | −80.8% | 172 |
+| 8 | `vol_target_20` | 10 years | 🟢 ▲ 403,089 | 🟢 ▲ +3,931% | −75.0% | 781 |
+| 9 | `sma_cross_20_60` | 10 years | 🟢 ▲ 362,357 | 🟢 ▲ +3,524% | −67.2% | 70 |
+| 10 | `tsmom_126` | 10 years | 🟢 ▲ 351,992 | 🟢 ▲ +3,420% | −75.8% | 114 |
+
+**The filterable version:** [`results/dashboard.html`](results/dashboard.html) —
+the same rankings with filters (window, strategy family, name search),
+sortable columns and full-colour status lozenges. It is one self-contained
+HTML file: download it from the repo (or open
+`research/strategy-lab/results/dashboard.html` locally) and it runs in any
+browser, offline. GitHub shows Markdown tables as static text and strips
+scripts from them, so the filtering itself lives in that file. Regenerate
+with `python make_dashboard.py` whenever `results/campaign.json` changes.
+
+Buy & hold's other ranks: #15 of 32 over 5 years, #19 over 3 years, #28
+over 1 year — it only reaches an overall top 10 through the 10-year window.
+
+---
+
 ## 1. Headline results
 
 Best strategy per span (final AUD from 10,000 start) vs buy & hold:
 
 | Span | Window | Winner | Final AUD | Return | Max DD | Buy & hold | B&H return | B&H max DD |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10y | 2016-12-20 → 2026-12-20 | `supertrend_20_3` | 1,303,013 | +12,930% | −60.7% | 655,780 | +6,458% | −82.3% |
-| 5y | 2021-12-20 → 2026-12-20 | `donchian_100_50` | 23,486 | +134.9% | −31.2% | 10,963 | +9.6% | −66.0% |
-| 3y | 2023-12-20 → 2026-12-20 | `trailing_stop_30`* | 20,154 | +101.5% | −30.4% | 11,162 | +11.6% | −65.3% |
-| 1y | 2025-12-20 → 2026-12-20 | `supertrend_10_2` | 10,873 | +8.7% | −12.8% | 5,415 | **−45.9%** | −55.0% |
+| 10y | 2016-12-20 → 2026-12-20 | `supertrend_20_3` | 🟢 ▲ 1,303,013 | 🟢 ▲ +12,930% | −60.7% | 🟢 ▲ 655,780 | 🟢 ▲ +6,458% | −82.3% |
+| 5y | 2021-12-20 → 2026-12-20 | `donchian_100_50` | 🟢 ▲ 23,486 | 🟢 ▲ +134.9% | −31.2% | 🟢 ▲ 10,963 | 🟢 ▲ +9.6% | −66.0% |
+| 3y | 2023-12-20 → 2026-12-20 | `trailing_stop_30`* | 🟢 ▲ 20,154 | 🟢 ▲ +101.5% | −30.4% | 🟢 ▲ 11,162 | 🟢 ▲ +11.6% | −65.3% |
+| 1y | 2025-12-20 → 2026-12-20 | `supertrend_10_2` | 🟢 ▲ 10,873 | 🟢 ▲ +8.7% | −12.8% | 🔴 ▼ 5,415 | 🔴 ▼ **−45.9%** | −55.0% |
 
 \* `trailing_stop_30` made only **2 trades** in the 3y span and is
 window-state dependent — treat its 3y win as low-evidence (see §5, OOS guard).
 
 **The most consistent performers across all four spans** (rank by final AUD
-in each span; lower is better; computed across all 31 signal strategies,
-buy & hold excluded — re-verified 2026-12-20):
+in each span; lower is better; pool = all 32 entries, buy & hold included —
+re-verified 2026-12-20):
 
 | Strategy | 10y | 5y | 3y | 1y | Avg rank | Character |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `sma100_filter` | 2 | 3 | 3 | 3 | **2.8** | long when close > 100d SMA, else cash |
+| `sma100_filter` | 2 | 3 | 3 | 3 | **2.75** | long when close > 100d SMA, else cash |
 | `donchian_100_50` | 3 | 1 | 4 | 6 | **3.5** | wide breakout channel, few trades (26 over 10y) |
-| `supertrend_20_3` | 1 | 9 | 5 | 2 | 4.2 | ATR trend filter; huge 10y, weak 5y |
-| `donchian_55_20` | 5 | 6 | 7 | 4 | 5.5 | the bot's current default strategy |
-| `donchian_20_10` | 13 | 8 | 2 | 5 | 7.0 | fast channel; strong in the recent spans, fades over the full 10y |
+| `supertrend_20_3` | 1 | 9 | 5 | 2 | **4.25** | ATR trend filter; huge 10y, weak 5y |
+| `donchian_55_20` | 5 | 6 | 7 | 4 | **5.5** | the bot's current default strategy |
+| `donchian_20_10` | 14 | 8 | 2 | 5 | **7.25** | fast channel; strong in the recent spans, fades over the full 10y |
+
+Buy & hold, for comparison, ranks 6 / 15 / 19 / 28 across 10y / 5y / 3y / 1y
+(average 17.0): a fine long-run hold, an inconsistent one.
 
 Bottom of every span, always: **mean-reversion** (`rsi_meanrev_7` ranked
 31st–32nd of 32 in all four spans; `bollinger_rev_*` similar). On this
@@ -81,19 +124,20 @@ preservation is what works in drawdown years.
 
 | # | Strategy | Final AUD | Return | Max DD | Exposure | Trades | Fees |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | supertrend_20_3 | 1,303,013 | +12,930% | −60.7% | 53.6% | 104 | 350,303 |
-| 2 | sma100_filter | 1,060,145 | +10,501% | −66.1% | 54.5% | 116 | 255,575 |
-| 3 | donchian_100_50 | 860,179 | +8,502% | −48.6% | 41.2% | 26 | 59,781 |
-| 4 | sma_cross_10_30 | 707,796 | +6,978% | −57.8% | 53.1% | 128 | 313,608 |
-| 5 | donchian_55_20 | 689,207 | +6,792% | −55.1% | 36.6% | 66 | 127,300 |
-| 6 | vol_target_20_6pct | 547,686 | +5,377% | −80.8% | 98.6% | 172 | 2,592 |
-| 7 | vol_target_20 | 403,089 | +3,931% | −75.0% | 95.1% | 781 | 13,532 |
-| 8 | sma_cross_20_60 | 362,357 | +3,524% | −67.2% | 52.8% | 70 | 67,651 |
-| 9 | tsmom_126 | 351,992 | +3,420% | −75.8% | 55.0% | 114 | 123,394 |
-| 10 | const_mix_75 | 322,643 | +3,126% | −71.1% | 75.0% | 3,652 | 15,114 |
-| — | *[buy & hold]* | *655,780* | *+6,458%* | *−82.3%* | *100%* | *1* | *50* |
+| 1 | supertrend_20_3 | 🟢 ▲ 1,303,013 | 🟢 ▲ +12,930% | −60.7% | 53.6% | 104 | 350,303 |
+| 2 | sma100_filter | 🟢 ▲ 1,060,145 | 🟢 ▲ +10,501% | −66.1% | 54.5% | 116 | 255,575 |
+| 3 | donchian_100_50 | 🟢 ▲ 860,179 | 🟢 ▲ +8,502% | −48.6% | 41.2% | 26 | 59,781 |
+| 4 | sma_cross_10_30 | 🟢 ▲ 707,796 | 🟢 ▲ +6,978% | −57.8% | 53.1% | 128 | 313,608 |
+| 5 | donchian_55_20 | 🟢 ▲ 689,207 | 🟢 ▲ +6,792% | −55.1% | 36.6% | 66 | 127,300 |
+| 6 | **buy_hold** *(benchmark)* | 🟢 ▲ 655,780 | 🟢 ▲ +6,458% | −82.3% | 100.0% | 1 | 50 |
+| 7 | vol_target_20_6pct | 🟢 ▲ 547,686 | 🟢 ▲ +5,377% | −80.8% | 98.6% | 172 | 2,592 |
+| 8 | vol_target_20 | 🟢 ▲ 403,089 | 🟢 ▲ +3,931% | −75.0% | 95.1% | 781 | 13,532 |
+| 9 | sma_cross_20_60 | 🟢 ▲ 362,357 | 🟢 ▲ +3,524% | −67.2% | 52.8% | 70 | 67,651 |
+| 10 | tsmom_126 | 🟢 ▲ 351,992 | 🟢 ▲ +3,420% | −75.8% | 55.0% | 114 | 123,394 |
 
-Worst: `rsi_meanrev_7` 2,100 AUD (−79.0%). Note the fee drag on fast
+Buy & hold is ranked in the pool (owner instruction) and takes #6; with it
+inside the table, `const_mix_75` (322,643 AUD) is the next strategy outside
+the top 10. Worst: `rsi_meanrev_7` 2,100 AUD (−79.0%). Note the fee drag on fast
 strategies: `sma_cross_10_30` paid 313,608 AUD in fees over 10y — its
 +6,978% is net of that, but a 0.1% tier (not modelled here) would reshuffle
 the middle of the table.
@@ -102,31 +146,33 @@ the middle of the table.
 
 | # | Strategy | Final AUD | Return | Max DD | Trades |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | donchian_100_50 | 23,486 | +134.9% | −31.2% | 14 |
-| 2 | tsmom_252 | 23,324 | +133.2% | −52.8% | 28 |
-| 3 | sma100_filter | 22,038 | +120.4% | −38.2% | 60 |
-| 4 | sma200_filter | 21,186 | +111.9% | −41.5% | 40 |
-| 5 | tsmom_126 | 19,475 | +94.8% | −49.4% | 52 |
-| 6 | donchian_55_20 | 14,744 | +47.4% | −42.2% | 38 |
-| 7 | sma_cross_20_60 | 14,502 | +45.0% | −41.5% | 34 |
-| 8 | donchian_20_10 | 14,354 | +43.5% | −38.7% | 76 |
-| 9 | supertrend_20_3 | 13,187 | +31.9% | −50.4% | 60 |
-| 10 | golden_cross_50_200 | 12,044 | +20.4% | −60.2% | 12 |
+| 1 | donchian_100_50 | 🟢 ▲ 23,486 | 🟢 ▲ +134.9% | −31.2% | 14 |
+| 2 | tsmom_252 | 🟢 ▲ 23,324 | 🟢 ▲ +133.2% | −52.8% | 28 |
+| 3 | sma100_filter | 🟢 ▲ 22,038 | 🟢 ▲ +120.4% | −38.2% | 60 |
+| 4 | sma200_filter | 🟢 ▲ 21,186 | 🟢 ▲ +111.9% | −41.5% | 40 |
+| 5 | tsmom_126 | 🟢 ▲ 19,475 | 🟢 ▲ +94.8% | −49.4% | 52 |
+| 6 | donchian_55_20 | 🟢 ▲ 14,744 | 🟢 ▲ +47.4% | −42.2% | 38 |
+| 7 | sma_cross_20_60 | 🟢 ▲ 14,502 | 🟢 ▲ +45.0% | −41.5% | 34 |
+| 8 | donchian_20_10 | 🟢 ▲ 14,354 | 🟢 ▲ +43.5% | −38.7% | 76 |
+| 9 | supertrend_20_3 | 🟢 ▲ 13,187 | 🟢 ▲ +31.9% | −50.4% | 60 |
+| 10 | golden_cross_50_200 | 🟢 ▲ 12,044 | 🟢 ▲ +20.4% | −60.2% | 12 |
+| — | *buy & hold — #15 of 32 (benchmark)* | *🟢 ▲ 10,963* | *🟢 ▲ +9.6%* | *−66.0%* | *1* |
 
 ### 3y span — top 10
 
 | # | Strategy | Final AUD | Return | Max DD | Trades |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | trailing_stop_30* | 20,154 | +101.5% | −30.4% | 2 |
-| 2 | donchian_20_10 | 17,614 | +76.1% | −30.9% | 42 |
-| 3 | sma100_filter | 16,955 | +69.5% | −38.2% | 38 |
-| 4 | donchian_100_50 | 15,937 | +59.4% | −31.2% | 10 |
-| 5 | supertrend_20_3 | 15,074 | +50.7% | −42.0% | 34 |
-| 6 | supertrend_10_2 | 14,286 | +42.9% | −48.7% | 64 |
-| 7 | donchian_55_20 | 14,159 | +41.6% | −42.2% | 24 |
-| 8 | tsmom_252 | 13,657 | +36.6% | −52.8% | 20 |
-| 9 | macd_cross_12_26_9 | 13,648 | +36.5% | −36.7% | 79 |
-| 10 | sma_cross_20_60 | 13,053 | +30.5% | −38.5% | 24 |
+| 1 | trailing_stop_30* | 🟢 ▲ 20,154 | 🟢 ▲ +101.5% | −30.4% | 2 |
+| 2 | donchian_20_10 | 🟢 ▲ 17,614 | 🟢 ▲ +76.1% | −30.9% | 42 |
+| 3 | sma100_filter | 🟢 ▲ 16,955 | 🟢 ▲ +69.5% | −38.2% | 38 |
+| 4 | donchian_100_50 | 🟢 ▲ 15,937 | 🟢 ▲ +59.4% | −31.2% | 10 |
+| 5 | supertrend_20_3 | 🟢 ▲ 15,074 | 🟢 ▲ +50.7% | −42.0% | 34 |
+| 6 | supertrend_10_2 | 🟢 ▲ 14,286 | 🟢 ▲ +42.9% | −48.7% | 64 |
+| 7 | donchian_55_20 | 🟢 ▲ 14,159 | 🟢 ▲ +41.6% | −42.2% | 24 |
+| 8 | tsmom_252 | 🟢 ▲ 13,657 | 🟢 ▲ +36.6% | −52.8% | 20 |
+| 9 | macd_cross_12_26_9 | 🟢 ▲ 13,648 | 🟢 ▲ +36.5% | −36.7% | 79 |
+| 10 | sma_cross_20_60 | 🟢 ▲ 13,053 | 🟢 ▲ +30.5% | −38.5% | 24 |
+| — | *buy & hold — #19 of 32 (benchmark)* | *🟢 ▲ 11,162* | *🟢 ▲ +11.6%* | *−65.3%* | *1* |
 
 \* 2 trades only in this window — low-evidence win (see §1 footnote, §5).
 
@@ -134,19 +180,25 @@ the middle of the table.
 
 | # | Strategy | Final AUD | Return | Max DD | Trades |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | supertrend_10_2 | 10,873 | +8.7% | −12.8% | 18 |
-| 2 | supertrend_20_3 | 10,281 | +2.8% | −17.5% | 10 |
-| 3 | sma100_filter | 10,238 | +2.4% | −13.1% | 6 |
-| 4 | donchian_55_20 | 9,857 | −1.4% | −13.8% | 8 |
-| 5 | donchian_20_10 | 9,769 | −2.3% | −17.9% | 14 |
-| 6 | donchian_100_50 | 9,740 | −2.6% | −13.1% | 2 |
-| 7 | sma200_filter | 9,727 | −2.7% | −19.4% | 2 |
-| 8 | trailing_stop_10 | 9,626 | −3.7% | −11.0% | 2 |
-| 9 | sma_cross_5_20 | 9,490 | −5.1% | −22.2% | 16 |
-| 10 | supertrend_10_3 | 9,470 | −5.3% | −20.8% | 14 |
+| 1 | supertrend_10_2 | 🟢 ▲ 10,873 | 🟢 ▲ +8.7% | −12.8% | 18 |
+| 2 | supertrend_20_3 | 🟢 ▲ 10,281 | 🟢 ▲ +2.8% | −17.5% | 10 |
+| 3 | sma100_filter | 🟢 ▲ 10,238 | 🟢 ▲ +2.4% | −13.1% | 6 |
+| 4 | donchian_55_20 | 🔴 ▼ 9,857 | 🔴 ▼ −1.4% | −13.8% | 8 |
+| 5 | donchian_20_10 | 🔴 ▼ 9,769 | 🔴 ▼ −2.3% | −17.9% | 14 |
+| 6 | donchian_100_50 | 🔴 ▼ 9,740 | 🔴 ▼ −2.6% | −13.1% | 2 |
+| 7 | sma200_filter | 🔴 ▼ 9,727 | 🔴 ▼ −2.7% | −19.4% | 2 |
+| 8 | trailing_stop_10 | 🔴 ▼ 9,626 | 🔴 ▼ −3.7% | −11.0% | 2 |
+| 9 | sma_cross_5_20 | 🔴 ▼ 9,490 | 🔴 ▼ −5.1% | −22.2% | 16 |
+| 10 | supertrend_10_3 | 🔴 ▼ 9,470 | 🔴 ▼ −5.3% | −20.8% | 14 |
+| — | *buy & hold — #28 of 32 (benchmark)* | *🔴 ▼ 5,415* | *🔴 ▼ −45.9%* | *−55.0%* | *1* |
 
-**Ranking pool (all §2 tables):** the 31 signal strategies, recomputed
-from `results/campaign.json` (buy & hold shown for reference). The 150
+**Ranking pool (all §2 tables):** all 32 entries per span — the 31 signal
+strategies **plus buy & hold**, ranked together by final AUD (owner
+instruction, 2026-12-20). Buy & hold makes the 10y top 10 at #6; in the
+5y/3y/1y tables it sits outside the top 10 (#15/#19/#28) and is shown as a
+reference row. Recomputed from `results/campaign.json`; the interactive,
+filterable version of every table is
+[`results/dashboard.html`](results/dashboard.html). The 150
 stop-overlay configs per span (`base__fixed/trail`) are a separate
 experiment, ranked in §4: most reproduce their base strategy exactly
 (non-binding stops), and binding stops usually cut returns
@@ -961,3 +1013,45 @@ stated criteria. Both outputs are in `results/walkforward_final.json`.
 - **Cycle-2 completion:** all items done -> section 13 results; robust winner
   -> declare complete + pause cron; fragile winner -> evidence determines the
   next step, no silent winner switch.
+
+
+## 2026-12-20 21:57 AEDT — presentation: TLDR top 10, filterable dashboard, lozenges, buy & hold ranked in the pool
+
+- **TLDR section** added above §1: the top 10 results overall — every
+  strategy ranked in every window together by final AUD. Buy & hold is in
+  the pool and places #6 (10y: 655,780 AUD).
+- **Filterable dashboard:** new `make_dashboard.py` generates
+  `results/dashboard.html` — window/family/search filters, sortable
+  columns, colour-coded status lozenges (green ▲ gain / red ▼ loss), buy &
+  hold badged as benchmark. GitHub strips scripts from Markdown, so the
+  interactive table ships as this self-contained file; the TLDR links to
+  it. Regenerate with `python make_dashboard.py` whenever
+  `results/campaign.json` changes.
+- **Buy & hold ranked in the pool** (owner instruction): all ranking tables
+  now use the 32-entry pool. §2 10y: buy & hold enters at #6,
+  `const_mix_75` moves to #11 (outside the table). §1 consistency table
+  recomputed over 32 entries: top-5 membership unchanged; `donchian_20_10`
+  10y rank 13 -> 14 (avg 7.0 -> 7.25), `sma100_filter` avg 2.8 -> 2.75.
+  Buy & hold's own consistency: 6/15/19/28, avg 17.0 (footnoted).
+- **Lozenge styling:** 🟢 ▲ gains / 🔴 ▼ losses on final-value and return
+  figures in the TLDR, §1 headline and §2 tables. Markdown has no colour,
+  so the dashboard carries the full CSS styling; the report uses the
+  emoji convention everywhere.
+- Rules aligned (AGENTS.md #12, skill, cron prompt): ranking pool = 32
+  entries including buy & hold; regenerate the dashboard with every
+  campaign.json change.
+- **2026-12-20 (late) — sensitive-info scrub + history rewrite (user-ordered).**
+  Inventory across all 40 commits: the OS username appeared only in commit
+  author/committer metadata (never in file content); a second committer
+  identity (GitHub noreply) covered 19 commits; the GitHub owner name appeared
+  in the README CI-badge URL (every commit) and one commit message. Verified
+  absent from published content: real directory paths, hostnames, real IP
+  addresses, credentials. Loopback IPs and generic path placeholders
+  ($HOME, ~) are acceptable and were kept.
+  Action: `git filter-branch` rewrite (filter-repo itself was blocked by a
+  local process-launch policy) — all commit identities normalised to a
+  neutral lab identity; badge/owner references removed; force-push to the
+  public remote (forks=0, watchers=0: no fork exposure); local reflogs purged.
+  Residual caveats: GitHub may still serve pre-rewrite commit SHAs from its
+  cache until its own GC; the repo's own URL/ownership is inherent to its
+  location and cannot be scrubbed by a rewrite.

@@ -162,7 +162,7 @@ HTML = """<!DOCTYPE html>
         <th data-key="final" class="sorted">Final value (AUD) <span class="arrow">▼</span></th>
         <th data-key="ret">Return</th>
         <th data-key="dd">Worst fall from peak</th>
-        <th data-key="expo">Time in market</th>
+        <th data-key="expo">Exposure</th>
         <th data-key="trades">Trades</th>
         <th data-key="fees">Fees paid (AUD)</th>
       </tr>
