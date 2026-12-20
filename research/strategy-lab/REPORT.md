@@ -444,3 +444,35 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
   proposed — walk-forward on the survivors is the next gate (§9).
 - **Custom strategies invented:** none — four candidates pre-hypothesised
   in the ledger queue (`program.custom_queue`).
+
+### 2026-12-20 — Custom #1: regime_gated_donchian (invented, REJECT)
+
+- **Run:** evaluated `2026-12-20T06:39:52+00:00` · `eval_custom.py`
+  (direct `lab_engine`, 4 spans + 70/30 OOS split) · same frozen data
+  (2016-12-20..2026-12-20, 3,652 bars, fetched 2026-12-20T01:53Z). No data
+  refresh; no `campaign.py` re-run this tick (`history.jsonl` untouched —
+  custom strategies are auto-discovered by the next full campaign).
+- **Hypothesis (pre-specified in the ledger queue BEFORE running):**
+  donchian breakouts fail in high-vol chop; gate NEW entries by an ATR%
+  regime filter (enter only when 20d ATR% ≤ its trailing 252d median) and
+  expect better risk-adjusted return than plain `donchian_55_20`.
+  Falsifier (written before any result): reject unless the gate beats the
+  baseline on OOS risk-adjusted score in ≥3 of the 4 spans.
+- **Implementation:** `custom/regime_gated_donchian.py` (causal, long-only,
+  weights {0,1}; exits never gated). Reusable OOS harness added:
+  `eval_custom.py`; gate-binding diagnostics `diag_gate.py` +
+  `diag_taildiff.py`. Full numbers: `results/custom/regime_gated_donchian.json`.
+- **Results (OOS = untouched 30% tail, fresh 10k, same frozen model):** the
+  gate binds in-sample (blocks 197/346 10y breakouts; 10y full 2,966% vs
+  baseline 6,792% — it cuts the 2020-21 bull trades) but is NON-BINDING in
+  3 of 4 OOS tails (0 position-diff days on 5y/3y/1y → identical to plain
+  donchian there). Only the 10y tail improved: gated +54.1% (RA 34.8,
+  maxDD −38.6%) vs baseline +41.6% (RA 20.5, maxDD −42.2%); B&H +11.6% on
+  that tail. 5y/3y/1y tails: gated ≡ baseline (−22.2% / +8.3% / −0.2%).
+  OOS risk-adjusted wins vs baseline: **1/4**.
+- **Verdict:** **REJECT.** Fails the pre-specified ≥3/4 rule. The single
+  10y-tail win is one span (a hypothesis, not evidence) and is outweighed by
+  a large in-sample give-up. Mechanism: the vol-chop the gate targets sits in
+  the in-sample head (2021-22); the recent (OOS) regime has little of it, so
+  the gate has nothing left to filter. Not a default-strategy candidate.
+  Ledger queue: 1/5 done.

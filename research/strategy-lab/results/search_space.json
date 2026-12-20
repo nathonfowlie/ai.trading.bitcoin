@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T06:30:13+00:00",
+  "updated_at": "2026-12-20T06:39:52+00:00",
   "spans": [
     "10y",
     "5y",
@@ -479,7 +479,7 @@
       },
       "invented_strategies": {
         "status": "in_progress",
-        "note": "hypothesis-first, custom/ protocol, OOS-judged"
+        "note": "1/5 done - regime_gated_donchian REJECT (2026-12-20). hypothesis-first, custom/ protocol, OOS-judged"
       },
       "final_identification": {
         "status": "pending",
@@ -489,8 +489,15 @@
     "custom_queue": [
       {
         "id": "regime_gated_donchian",
-        "status": "queued",
-        "hypothesis": "Donchian breakouts fail in high-volatility chop; gate entries by an ATR-percentile or vol-of-vol regime filter and expect better risk-adjusted returns than plain donchian."
+        "status": "done",
+        "hypothesis": "Donchian breakouts fail in high-volatility chop; gate entries by an ATR-percentile or vol-of-vol regime filter and expect better risk-adjusted returns than plain donchian.",
+        "result": {
+          "verdict": "reject",
+          "evaluated_at": "2026-12-20T06:39:52+00:00",
+          "results_file": "results/custom/regime_gated_donchian.json",
+          "oos_risk_adjusted_wins_vs_baseline": "1/4",
+          "summary": "ATR%-median entry gate binds in-sample (blocks 197/346 10y breakouts; 10y full 2,966% vs baseline 6,792%) but is non-binding in 3 of 4 OOS tails (0 position-diff days on 5y/3y/1y), so it degenerates to plain donchian_55_20 out-of-sample. Only the 10y OOS tail improved (RA 34.8 vs 20.5) - single-span, outweighed by the in-sample drag. Fails the pre-specified >=3/4 OOS risk-adjusted rule."
+        }
       },
       {
         "id": "momentum_trend_hybrid",
