@@ -5,6 +5,7 @@ All times are injected — no wall-clock reads, no network.
 
 from __future__ import annotations
 
+import logging
 import random
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
@@ -42,6 +43,77 @@ def test_dca_rejects_bad_params():
         DcaStrategy(amount_aud=0)
     with pytest.raises(ValueError):
         DcaStrategy(interval_seconds=-5)
+    with pytest.raises(ValueError, match="dca mode"):
+        DcaStrategy(mode="yolo")
+
+
+# -- DCA value_avg mode (w = 1/price) ------------------------------------------------
+
+
+def test_dca_value_avg_first_buy_is_exactly_amount_aud():
+    # The mean of one weight is that weight, so the first buy is unscaled.
+    strategy = DcaStrategy(amount_aud=250.0, interval_seconds=60.0, mode="value_avg")
+    orders, _ = feed_prices(strategy, [45_000.0], FakePortfolio())
+    assert len(orders) == 1
+    assert orders[0].amount_aud == pytest.approx(250.0)
+    assert orders[0].side == "buy"
+    assert orders[0].strategy == "dca"
+
+
+def test_dca_value_avg_constant_price_reproduces_fixed_mode():
+    prices = [70_000.0] * 4
+    value = DcaStrategy(amount_aud=100.0, interval_seconds=60.0, mode="value_avg")
+    fixed = DcaStrategy(amount_aud=100.0, interval_seconds=60.0)
+    v_orders, _ = feed_prices(value, prices, FakePortfolio())
+    f_orders, _ = feed_prices(fixed, prices, FakePortfolio())
+    assert [o.amount_aud for o in v_orders] == [o.amount_aud for o in f_orders]
+    assert [o.amount_aud for o in v_orders] == [100.0] * 4
+
+
+def test_dca_value_avg_spend_scales_with_weight():
+    # spend = amount_aud * w / mean(w), w = 1/price, mean over buys so far:
+    #   p=50  -> w=0.02  mean=0.02      ratio=1.000  spend=100.00
+    #   p=50  -> w=0.02  mean=0.02      ratio=1.000  spend=100.00
+    #   p=100 -> w=0.01  mean=0.05/3    ratio=0.600  spend=60.00  (richer: less)
+    #   p=25  -> w=0.04  mean=0.09/4    ratio=1.778  spend=177.78 (cheaper: more)
+    strategy = DcaStrategy(amount_aud=100.0, interval_seconds=60.0, mode="value_avg")
+    orders, _ = feed_prices(strategy, [50.0, 50.0, 100.0, 25.0], FakePortfolio())
+    amounts = [o.amount_aud for o in orders]
+    assert amounts == pytest.approx([100.0, 100.0, 60.0, 177.78])
+    assert amounts[3] > 100.0 > amounts[2]  # cheap -> more, rich -> less
+    assert orders[2].reason.startswith("DCA (value_avg): buy 60.00 AUD at 100.00")
+    assert "weight 0.60x mean" in orders[2].reason
+
+
+def test_dca_value_avg_rounds_to_cents(caplog):
+    # Second buy's weight is ~200x smaller than the mean -> spend rounds to
+    # 0.00 AUD: no order is emitted, and the reason is debug-logged.
+    strategy = DcaStrategy(amount_aud=1.0, interval_seconds=60.0, mode="value_avg")
+    with caplog.at_level(logging.DEBUG, logger="bot.strategy"):
+        orders, _ = feed_prices(strategy, [10.0, 100_000.0], FakePortfolio())
+    assert len(orders) == 1  # only the first (1.00 AUD) buy
+    assert orders[0].amount_aud == pytest.approx(1.0)
+    assert all(o.amount_aud == round(o.amount_aud, 2) for o in orders)
+    assert any("rounds to 0.00" in r.getMessage() for r in caplog.records)
+
+
+def test_dca_value_avg_nonpositive_price_skips_buy(caplog):
+    # Defensive: 1/price must never divide by zero in a long-running bot.
+    strategy = DcaStrategy(amount_aud=100.0, interval_seconds=60.0, mode="value_avg")
+    with caplog.at_level(logging.DEBUG, logger="bot.strategy"):
+        orders, _ = feed_prices(strategy, [0.0], FakePortfolio())
+    assert orders == []
+    assert any("non-positive price" in r.getMessage() for r in caplog.records)
+
+
+def test_dca_value_avg_schedule_unchanged():
+    # Scheduling is identical to fixed mode: buy now, then on the interval.
+    strategy = DcaStrategy(amount_aud=100.0, interval_seconds=3600.0, mode="value_avg")
+    market = make_market(50_000.0)
+    portfolio = FakePortfolio()
+    assert len(strategy.on_tick(market, portfolio, T0)) == 1
+    assert strategy.on_tick(market, portfolio, T0 + timedelta(seconds=3599)) == []
+    assert len(strategy.on_tick(market, portfolio, T0 + timedelta(seconds=3600))) == 1
 
 
 # -- SMA cross ------------------------------------------------------------------
