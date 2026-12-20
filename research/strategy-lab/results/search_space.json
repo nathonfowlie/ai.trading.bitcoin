@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T21:40:00+11:00",
+  "updated_at": "2026-12-21T01:25:00+11:00",
   "spans": [
     "10y",
     "5y",
@@ -602,7 +602,14 @@
       "items": [
         {
           "id": "data_refresh_campaign_diff",
-          "status": "queued",
+          "status": "done",
+          "result": {
+            "verdict": "confirmed",
+            "evaluated_at": "2026-12-21T01:25:00+11:00",
+            "campaign": 4,
+            "data_fetched_at": "2026-12-20T22:00:50+11:00",
+            "summary": "Same-day refresh (one extra bar, 3,653 vs 3,652; range endpoints unchanged). Re-ranking the identical 32-entry cycle-1 pool on refreshed data: 10y zero rank moves; 5y/3y/1y two/two/three adjacent mid-table swaps only - hypothesis CONFIRMED. Values drift ~1% (buy & hold 10y 655,780 -> 647,259 AUD). Campaign #4 is the first to auto-discover the 5 customs: ranking pool 32 -> 37; asymmetric_trend_exit (OOS REJECT) tops the 5y span and the consistency table (avg 2.75 vs sma100_filter 3.25) - a leaderboard fact, not evidence; FINAL winner sma100_filter unaffected (OOS-survival gate). Cycle-1 dataset + campaign #3 results snapshotted to results/snapshots/cycle1/ before the refresh (data policy honoured). REPORT.md tables refreshed to campaign #4, 37-entry pool."
+          },
           "hypothesis": "Rankings are stable across data refreshes; any drift is small and documented.",
           "note": "Last fetch was the same day — a same-day refresh adds only a partial current-day bar. Most valuable >=1 day after the last fetch; if run same-day, note it and proceed. Snapshot the cycle-1 dataset first, then re-run campaign.py exactly once and diff rankings vs campaign #3."
         },
