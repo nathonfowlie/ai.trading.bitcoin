@@ -10,7 +10,7 @@ from bot.config import StrategyConfig, load_config
 from bot.errors import ConfigError
 from bot.strategy import DonchianChannelStrategy, DcaStrategy, build_strategy
 
-ROOT_EXAMPLE = str(Path(__file__).resolve().parent.parent / "config.example.toml")
+ROOT_EXAMPLE = str(Path(__file__).resolve().parents[2] / "config.example.toml")
 
 
 def test_example_config_loads_with_expected_defaults():

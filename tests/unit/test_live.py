@@ -29,7 +29,7 @@ def test_no_credentials_read_anywhere_in_v1():
     # v1 must never read API-key style environment variables or config.
     from pathlib import Path
 
-    repo = Path(__file__).resolve().parent.parent
+    repo = Path(__file__).resolve().parents[2]
     suspects = ("api_key", "apikey", "secret", "private_key", "password")
     for path in sorted((repo / "bot").rglob("*.py")):
         text = path.read_text(encoding="utf-8").lower()
