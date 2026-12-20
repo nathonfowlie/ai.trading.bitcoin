@@ -1,0 +1,293 @@
+{
+  "family": "kama_filter",
+  "configs": [
+    {
+      "label": "kama_5",
+      "params": [
+        5
+      ],
+      "spans": {
+        "10y": {
+          "final_aud": 30596.27,
+          "profit_aud": 20596.27,
+          "return_pct": 205.96,
+          "max_dd_pct": -81.79,
+          "exposure_pct": 51.5,
+          "trades": 647,
+          "fees_aud": 190916.58,
+          "time_in_market_pct": 51.5
+        },
+        "5y": {
+          "final_aud": 2485.12,
+          "profit_aud": -7514.88,
+          "return_pct": -75.15,
+          "max_dd_pct": -75.15,
+          "exposure_pct": 49.1,
+          "trades": 329,
+          "fees_aud": 8090.38,
+          "time_in_market_pct": 49.1
+        },
+        "3y": {
+          "final_aud": 5095.23,
+          "profit_aud": -4904.77,
+          "return_pct": -49.05,
+          "max_dd_pct": -70.06,
+          "exposure_pct": 48.6,
+          "trades": 197,
+          "fees_aud": 9494.52,
+          "time_in_market_pct": 48.6
+        },
+        "1y": {
+          "final_aud": 6403.21,
+          "profit_aud": -3596.79,
+          "return_pct": -35.97,
+          "max_dd_pct": -35.9,
+          "exposure_pct": 39.2,
+          "trades": 65,
+          "fees_aud": 2724.99,
+          "time_in_market_pct": 39.2
+        }
+      }
+    },
+    {
+      "label": "kama_10",
+      "params": [
+        10
+      ],
+      "spans": {
+        "10y": {
+          "final_aud": 37719.73,
+          "profit_aud": 27719.73,
+          "return_pct": 277.2,
+          "max_dd_pct": -79.6,
+          "exposure_pct": 49.6,
+          "trades": 492,
+          "fees_aud": 162657.74,
+          "time_in_market_pct": 49.6
+        },
+        "5y": {
+          "final_aud": 2894.04,
+          "profit_aud": -7105.96,
+          "return_pct": -71.06,
+          "max_dd_pct": -71.06,
+          "exposure_pct": 48.2,
+          "trades": 250,
+          "fees_aud": 6166.44,
+          "time_in_market_pct": 48.2
+        },
+        "3y": {
+          "final_aud": 5811.2,
+          "profit_aud": -4188.8,
+          "return_pct": -41.89,
+          "max_dd_pct": -60.09,
+          "exposure_pct": 48.2,
+          "trades": 154,
+          "fees_aud": 7126.44,
+          "time_in_market_pct": 48.2
+        },
+        "1y": {
+          "final_aud": 7420.7,
+          "profit_aud": -2579.3,
+          "return_pct": -25.79,
+          "max_dd_pct": -28.72,
+          "exposure_pct": 43.0,
+          "trades": 48,
+          "fees_aud": 2184.15,
+          "time_in_market_pct": 43.0
+        }
+      }
+    },
+    {
+      "label": "kama_15",
+      "params": [
+        15
+      ],
+      "spans": {
+        "10y": {
+          "final_aud": 56670.26,
+          "profit_aud": 46670.26,
+          "return_pct": 466.7,
+          "max_dd_pct": -76.33,
+          "exposure_pct": 48.4,
+          "trades": 418,
+          "fees_aud": 172718.38,
+          "time_in_market_pct": 48.4
+        },
+        "5y": {
+          "final_aud": 3598.32,
+          "profit_aud": -6401.68,
+          "return_pct": -64.02,
+          "max_dd_pct": -65.55,
+          "exposure_pct": 47.0,
+          "trades": 222,
+          "fees_aud": 6033.35,
+          "time_in_market_pct": 47.0
+        },
+        "3y": {
+          "final_aud": 7073.84,
+          "profit_aud": -2926.16,
+          "return_pct": -29.26,
+          "max_dd_pct": -60.39,
+          "exposure_pct": 47.6,
+          "trades": 132,
+          "fees_aud": 6867.19,
+          "time_in_market_pct": 47.6
+        },
+        "1y": {
+          "final_aud": 7950.39,
+          "profit_aud": -2049.61,
+          "return_pct": -20.5,
+          "max_dd_pct": -26.35,
+          "exposure_pct": 44.7,
+          "trades": 38,
+          "fees_aud": 1661.58,
+          "time_in_market_pct": 44.7
+        }
+      }
+    },
+    {
+      "label": "kama_20",
+      "params": [
+        20
+      ],
+      "spans": {
+        "10y": {
+          "final_aud": 142315.8,
+          "profit_aud": 132315.8,
+          "return_pct": 1323.16,
+          "max_dd_pct": -65.68,
+          "exposure_pct": 48.8,
+          "trades": 368,
+          "fees_aud": 274912.26,
+          "time_in_market_pct": 48.8
+        },
+        "5y": {
+          "final_aud": 5047.51,
+          "profit_aud": -4952.49,
+          "return_pct": -49.52,
+          "max_dd_pct": -57.14,
+          "exposure_pct": 46.8,
+          "trades": 200,
+          "fees_aud": 6341.95,
+          "time_in_market_pct": 46.8
+        },
+        "3y": {
+          "final_aud": 8422.52,
+          "profit_aud": -1577.48,
+          "return_pct": -15.77,
+          "max_dd_pct": -55.02,
+          "exposure_pct": 45.5,
+          "trades": 122,
+          "fees_aud": 6581.66,
+          "time_in_market_pct": 45.5
+        },
+        "1y": {
+          "final_aud": 7701.32,
+          "profit_aud": -2298.68,
+          "return_pct": -22.99,
+          "max_dd_pct": -32.08,
+          "exposure_pct": 41.4,
+          "trades": 44,
+          "fees_aud": 1836.79,
+          "time_in_market_pct": 41.4
+        }
+      }
+    },
+    {
+      "label": "kama_30",
+      "params": [
+        30
+      ],
+      "spans": {
+        "10y": {
+          "final_aud": 210494.93,
+          "profit_aud": 200494.93,
+          "return_pct": 2004.95,
+          "max_dd_pct": -64.3,
+          "exposure_pct": 51.5,
+          "trades": 314,
+          "fees_aud": 309376.24,
+          "time_in_market_pct": 51.5
+        },
+        "5y": {
+          "final_aud": 4861.77,
+          "profit_aud": -5138.23,
+          "return_pct": -51.38,
+          "max_dd_pct": -59.34,
+          "exposure_pct": 49.8,
+          "trades": 160,
+          "fees_aud": 4623.95,
+          "time_in_market_pct": 49.8
+        },
+        "3y": {
+          "final_aud": 8855.61,
+          "profit_aud": -1144.39,
+          "return_pct": -11.44,
+          "max_dd_pct": -45.54,
+          "exposure_pct": 50.3,
+          "trades": 96,
+          "fees_aud": 5114.52,
+          "time_in_market_pct": 50.3
+        },
+        "1y": {
+          "final_aud": 8404.06,
+          "profit_aud": -1595.94,
+          "return_pct": -15.96,
+          "max_dd_pct": -21.85,
+          "exposure_pct": 49.6,
+          "trades": 30,
+          "fees_aud": 1302.03,
+          "time_in_market_pct": 49.6
+        }
+      }
+    },
+    {
+      "label": "kama_40",
+      "params": [
+        40
+      ],
+      "spans": {
+        "10y": {
+          "final_aud": 337131.44,
+          "profit_aud": 327131.44,
+          "return_pct": 3271.31,
+          "max_dd_pct": -57.83,
+          "exposure_pct": 49.6,
+          "trades": 270,
+          "fees_aud": 375553.51,
+          "time_in_market_pct": 49.6
+        },
+        "5y": {
+          "final_aud": 6527.61,
+          "profit_aud": -3472.39,
+          "return_pct": -34.72,
+          "max_dd_pct": -52.54,
+          "exposure_pct": 48.2,
+          "trades": 148,
+          "fees_aud": 5517.63,
+          "time_in_market_pct": 48.2
+        },
+        "3y": {
+          "final_aud": 8891.95,
+          "profit_aud": -1108.05,
+          "return_pct": -11.08,
+          "max_dd_pct": -52.54,
+          "exposure_pct": 49.1,
+          "trades": 96,
+          "fees_aud": 5199.23,
+          "time_in_market_pct": 49.1
+        },
+        "1y": {
+          "final_aud": 8108.82,
+          "profit_aud": -1891.18,
+          "return_pct": -18.91,
+          "max_dd_pct": -31.95,
+          "exposure_pct": 47.4,
+          "trades": 34,
+          "fees_aud": 1377.48,
+          "time_in_market_pct": 47.4
+        }
+      }
+    }
+  ]
+}

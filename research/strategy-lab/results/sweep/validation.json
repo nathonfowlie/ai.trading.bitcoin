@@ -1,0 +1,462 @@
+{
+  "run_at": "2026-12-20T06:29:14+00:00",
+  "note": "in-sample winner per family/span, scored on untouched 30% tail",
+  "families": {
+    "donchian_breakout": {
+      "10y": {
+        "winner": "donchian_30_20",
+        "in_sample_return_pct": 8366.29,
+        "oos_return_pct": 24.45,
+        "oos_final_aud": 12444.62,
+        "oos_max_dd_pct": -40.36,
+        "buy_hold_oos_return_pct": 11.62,
+        "beat_buy_hold_oos": true
+      },
+      "5y": {
+        "winner": "donchian_100_50",
+        "in_sample_return_pct": 174.33,
+        "oos_return_pct": -13.9,
+        "oos_final_aud": 8610.3,
+        "oos_max_dd_pct": -27.9,
+        "buy_hold_oos_return_pct": -54.73,
+        "beat_buy_hold_oos": true
+      },
+      "3y": {
+        "winner": "donchian_55_50",
+        "in_sample_return_pct": 80.94,
+        "oos_return_pct": 1.36,
+        "oos_final_aud": 10136.04,
+        "oos_max_dd_pct": -13.19,
+        "buy_hold_oos_return_pct": -42.26,
+        "beat_buy_hold_oos": true
+      },
+      "1y": {
+        "winner": "donchian_80_10",
+        "in_sample_return_pct": 4.34,
+        "oos_return_pct": -5.18,
+        "oos_final_aud": 9481.85,
+        "oos_max_dd_pct": -7.45,
+        "buy_hold_oos_return_pct": -33.26,
+        "beat_buy_hold_oos": true
+      }
+    },
+    "sma_crossover": {
+      "10y": {
+        "winner": "sma_cross_3_30",
+        "in_sample_return_pct": 7883.39,
+        "oos_return_pct": 20.07,
+        "oos_final_aud": 12007.34,
+        "oos_max_dd_pct": -39.37,
+        "buy_hold_oos_return_pct": 11.62,
+        "beat_buy_hold_oos": true
+      },
+      "5y": {
+        "winner": "sma_cross_30_50",
+        "in_sample_return_pct": 188.87,
+        "oos_return_pct": -37.39,
+        "oos_final_aud": 6261.15,
+        "oos_max_dd_pct": -48.83,
+        "buy_hold_oos_return_pct": -54.73,
+        "beat_buy_hold_oos": true
+      },
+      "3y": {
+        "winner": "sma_cross_50_100",
+        "in_sample_return_pct": 113.13,
+        "oos_return_pct": -33.36,
+        "oos_final_aud": 6663.75,
+        "oos_max_dd_pct": -37.73,
+        "buy_hold_oos_return_pct": -42.26,
+        "beat_buy_hold_oos": true
+      },
+      "1y": {
+        "winner": "sma_cross_15_20",
+        "in_sample_return_pct": 12.92,
+        "oos_return_pct": -0.52,
+        "oos_final_aud": 9947.96,
+        "oos_max_dd_pct": -6.21,
+        "buy_hold_oos_return_pct": -33.26,
+        "beat_buy_hold_oos": true
+      }
+    },
+    "trend_filter": {
+      "10y": {
+        "winner": "sma100_filter",
+        "in_sample_return_pct": 5908.32,
+        "oos_return_pct": 69.55,
+        "oos_final_aud": 16954.86,
+        "oos_max_dd_pct": -38.25,
+        "buy_hold_oos_return_pct": 11.62,
+        "beat_buy_hold_oos": true
+      },
+      "5y": {
+        "winner": "sma300_filter",
+        "in_sample_return_pct": 205.76,
+        "oos_return_pct": -28.6,
+        "oos_final_aud": 7140.39,
+        "oos_max_dd_pct": -39.22,
+        "buy_hold_oos_return_pct": -54.73,
+        "beat_buy_hold_oos": true
+      },
+      "3y": {
+        "winner": "sma300_filter",
+        "in_sample_return_pct": 92.75,
+        "oos_return_pct": -23.64,
+        "oos_final_aud": 7635.63,
+        "oos_max_dd_pct": -23.64,
+        "buy_hold_oos_return_pct": -42.26,
+        "beat_buy_hold_oos": true
+      },
+      "1y": {
+        "winner": "sma200_filter",
+        "in_sample_return_pct": 6.24,
+        "oos_return_pct": -7.87,
+        "oos_final_aud": 9212.82,
+        "oos_max_dd_pct": -19.37,
+        "buy_hold_oos_return_pct": -33.26,
+        "beat_buy_hold_oos": true
+      }
+    },
+    "time_series_momentum": {
+      "10y": {
+        "winner": "tsmom_21",
+        "in_sample_return_pct": 3380.14,
+        "oos_return_pct": 0.86,
+        "oos_final_aud": 10086.37,
+        "oos_max_dd_pct": -48.61,
+        "buy_hold_oos_return_pct": 11.62,
+        "beat_buy_hold_oos": false
+      },
+      "5y": {
+        "winner": "tsmom_252",
+        "in_sample_return_pct": 323.52,
+        "oos_return_pct": -44.61,
+        "oos_final_aud": 5538.59,
+        "oos_max_dd_pct": -52.78,
+        "buy_hold_oos_return_pct": -54.73,
+        "beat_buy_hold_oos": true
+      },
+      "3y": {
+        "winner": "tsmom_378",
+        "in_sample_return_pct": 109.13,
+        "oos_return_pct": 0.0,
+        "oos_final_aud": 10000.0,
+        "oos_max_dd_pct": 0.0,
+        "buy_hold_oos_return_pct": -42.26,
+        "beat_buy_hold_oos": true
+      },
+      "1y": {
+        "winner": "tsmom_189",
+        "in_sample_return_pct": 12.08,
+        "oos_return_pct": -0.75,
+        "oos_final_aud": 9925.11,
+        "oos_max_dd_pct": -13.14,
+        "buy_hold_oos_return_pct": -33.26,
+        "beat_buy_hold_oos": true
+      }
+    },
+    "rsi_meanrev": {
+      "10y": {
+        "winner": "rsi_7_20",
+        "in_sample_return_pct": 146.3,
+        "oos_return_pct": -35.32,
+        "oos_final_aud": 6468.14,
+        "oos_max_dd_pct": -55.02,
+        "buy_hold_oos_return_pct": 11.62,
+        "beat_buy_hold_oos": false
+      },
+      "5y": {
+        "winner": "rsi_10_30",
+        "in_sample_return_pct": 40.32,
+        "oos_return_pct": -57.76,
+        "oos_final_aud": 4224.17,
+        "oos_max_dd_pct": -63.12,
+        "buy_hold_oos_return_pct": -54.73,
+        "beat_buy_hold_oos": false
+      },
+      "3y": {
+        "winner": "rsi_21_40",
+        "in_sample_return_pct": 43.8,
+        "oos_return_pct": -46.96,
+        "oos_final_aud": 5304.06,
+        "oos_max_dd_pct": -52.97,
+        "buy_hold_oos_return_pct": -42.26,
+        "beat_buy_hold_oos": false
+      },
+      "1y": {
+        "winner": "rsi_21_25",
+        "in_sample_return_pct": 21.1,
+        "oos_return_pct": -18.6,
+        "oos_final_aud": 8140.35,
+        "oos_max_dd_pct": -29.22,
+        "buy_hold_oos_return_pct": -33.26,
+        "beat_buy_hold_oos": true
+      }
+    },
+    "bollinger_reversion": {
+      "10y": {
+        "winner": "boll_20_3.0",
+        "in_sample_return_pct": 57.27,
+        "oos_return_pct": -12.5,
+        "oos_final_aud": 8750.49,
+        "oos_max_dd_pct": -32.16,
+        "buy_hold_oos_return_pct": 11.62,
+        "beat_buy_hold_oos": false
+      },
+      "5y": {
+        "winner": "boll_20_1.5",
+        "in_sample_return_pct": 28.09,
+        "oos_return_pct": -53.01,
+        "oos_final_aud": 4699.18,
+        "oos_max_dd_pct": -62.54,
+        "buy_hold_oos_return_pct": -54.73,
+        "beat_buy_hold_oos": true
+      },
+      "3y": {
+        "winner": "boll_10_2.0",
+        "in_sample_return_pct": 53.68,
+        "oos_return_pct": -49.75,
+        "oos_final_aud": 5025.26,
+        "oos_max_dd_pct": -55.45,
+        "buy_hold_oos_return_pct": -42.26,
+        "beat_buy_hold_oos": false
+      },
+      "1y": {
+        "winner": "boll_20_2.5",
+        "in_sample_return_pct": 5.53,
+        "oos_return_pct": -26.35,
+        "oos_final_aud": 7364.63,
+        "oos_max_dd_pct": -35.48,
+        "buy_hold_oos_return_pct": -33.26,
+        "beat_buy_hold_oos": true
+      }
+    },
+    "macd_crossover": {
+      "10y": {
+        "winner": "macd_17_21_12",
+        "in_sample_return_pct": 4379.98,
+        "oos_return_pct": 55.78,
+        "oos_final_aud": 15578.29,
+        "oos_max_dd_pct": -27.61,
+        "buy_hold_oos_return_pct": 11.62,
+        "beat_buy_hold_oos": true
+      },
+      "5y": {
+        "winner": "macd_17_26_12",
+        "in_sample_return_pct": 34.54,
+        "oos_return_pct": -19.64,
+        "oos_final_aud": 8036.44,
+        "oos_max_dd_pct": -28.1,
+        "buy_hold_oos_return_pct": -54.73,
+        "beat_buy_hold_oos": true
+      },
+      "3y": {
+        "winner": "macd_17_26_12",
+        "in_sample_return_pct": 98.95,
+        "oos_return_pct": -5.84,
+        "oos_final_aud": 9416.23,
+        "oos_max_dd_pct": -20.2,
+        "buy_hold_oos_return_pct": -42.26,
+        "beat_buy_hold_oos": true
+      },
+      "1y": {
+        "winner": "macd_12_21_5",
+        "in_sample_return_pct": 16.31,
+        "oos_return_pct": -15.62,
+        "oos_final_aud": 8438.48,
+        "oos_max_dd_pct": -25.14,
+        "buy_hold_oos_return_pct": -33.26,
+        "beat_buy_hold_oos": true
+      }
+    },
+    "supertrend": {
+      "10y": {
+        "winner": "st_20_4.0",
+        "in_sample_return_pct": 9854.56,
+        "oos_return_pct": 51.61,
+        "oos_final_aud": 15161.17,
+        "oos_max_dd_pct": -41.1,
+        "buy_hold_oos_return_pct": 11.62,
+        "beat_buy_hold_oos": true
+      },
+      "5y": {
+        "winner": "st_14_4.0",
+        "in_sample_return_pct": 104.13,
+        "oos_return_pct": -10.88,
+        "oos_final_aud": 8912.14,
+        "oos_max_dd_pct": -35.68,
+        "buy_hold_oos_return_pct": -54.73,
+        "beat_buy_hold_oos": true
+      },
+      "3y": {
+        "winner": "st_30_1.5",
+        "in_sample_return_pct": 70.87,
+        "oos_return_pct": 10.79,
+        "oos_final_aud": 11078.64,
+        "oos_max_dd_pct": -12.12,
+        "buy_hold_oos_return_pct": -42.26,
+        "beat_buy_hold_oos": true
+      },
+      "1y": {
+        "winner": "st_10_1.5",
+        "in_sample_return_pct": 19.38,
+        "oos_return_pct": -8.67,
+        "oos_final_aud": 9132.77,
+        "oos_max_dd_pct": -9.57,
+        "buy_hold_oos_return_pct": -33.26,
+        "beat_buy_hold_oos": true
+      }
+    },
+    "volatility_target": {
+      "10y": {
+        "winner": "vt_40_6",
+        "in_sample_return_pct": 5442.84,
+        "oos_return_pct": 11.62,
+        "oos_final_aud": 11162.13,
+        "oos_max_dd_pct": -65.34,
+        "buy_hold_oos_return_pct": 11.62,
+        "beat_buy_hold_oos": false
+      },
+      "5y": {
+        "winner": "vt_40_3",
+        "in_sample_return_pct": 147.92,
+        "oos_return_pct": -55.24,
+        "oos_final_aud": 4475.92,
+        "oos_max_dd_pct": -65.48,
+        "buy_hold_oos_return_pct": -54.73,
+        "beat_buy_hold_oos": false
+      },
+      "3y": {
+        "winner": "vt_10_6",
+        "in_sample_return_pct": 98.56,
+        "oos_return_pct": -42.17,
+        "oos_final_aud": 5782.72,
+        "oos_max_dd_pct": -48.81,
+        "buy_hold_oos_return_pct": -42.26,
+        "beat_buy_hold_oos": true
+      },
+      "1y": {
+        "winner": "vt_20_2",
+        "in_sample_return_pct": -17.8,
+        "oos_return_pct": -31.18,
+        "oos_final_aud": 6881.66,
+        "oos_max_dd_pct": -43.0,
+        "buy_hold_oos_return_pct": -33.26,
+        "beat_buy_hold_oos": true
+      }
+    },
+    "constant_mix": {
+      "10y": {
+        "winner": "mix_90",
+        "in_sample_return_pct": 4243.48,
+        "oos_return_pct": 12.72,
+        "oos_final_aud": 11272.31,
+        "oos_max_dd_pct": -61.17,
+        "buy_hold_oos_return_pct": 11.62,
+        "beat_buy_hold_oos": true
+      },
+      "5y": {
+        "winner": "mix_90",
+        "in_sample_return_pct": 129.95,
+        "oos_return_pct": -50.58,
+        "oos_final_aud": 4941.79,
+        "oos_max_dd_pct": -61.17,
+        "buy_hold_oos_return_pct": -54.73,
+        "beat_buy_hold_oos": true
+      },
+      "3y": {
+        "winner": "mix_90",
+        "in_sample_return_pct": 88.0,
+        "oos_return_pct": -38.58,
+        "oos_final_aud": 6141.62,
+        "oos_max_dd_pct": -44.92,
+        "buy_hold_oos_return_pct": -42.26,
+        "beat_buy_hold_oos": true
+      },
+      "1y": {
+        "winner": "mix_10",
+        "in_sample_return_pct": -1.62,
+        "oos_return_pct": -3.68,
+        "oos_final_aud": 9632.33,
+        "oos_max_dd_pct": -6.04,
+        "buy_hold_oos_return_pct": -33.26,
+        "beat_buy_hold_oos": true
+      }
+    },
+    "trailing_stop": {
+      "10y": {
+        "winner": "trail_5",
+        "in_sample_return_pct": 24.04,
+        "oos_return_pct": 0.0,
+        "oos_final_aud": 10000.0,
+        "oos_max_dd_pct": 0.0,
+        "buy_hold_oos_return_pct": 11.62,
+        "beat_buy_hold_oos": false
+      },
+      "5y": {
+        "winner": "trail_5",
+        "in_sample_return_pct": -1.2,
+        "oos_return_pct": 0.0,
+        "oos_final_aud": 10000.0,
+        "oos_max_dd_pct": 0.0,
+        "buy_hold_oos_return_pct": -54.73,
+        "beat_buy_hold_oos": true
+      },
+      "3y": {
+        "winner": "trail_30",
+        "in_sample_return_pct": 101.54,
+        "oos_return_pct": 0.0,
+        "oos_final_aud": 10000.0,
+        "oos_max_dd_pct": 0.0,
+        "buy_hold_oos_return_pct": -42.26,
+        "beat_buy_hold_oos": true
+      },
+      "1y": {
+        "winner": "trail_5",
+        "in_sample_return_pct": -2.7,
+        "oos_return_pct": 0.0,
+        "oos_final_aud": 10000.0,
+        "oos_max_dd_pct": 0.0,
+        "buy_hold_oos_return_pct": -33.26,
+        "beat_buy_hold_oos": true
+      }
+    },
+    "kama_filter": {
+      "10y": {
+        "winner": "kama_40",
+        "in_sample_return_pct": 3543.21,
+        "oos_return_pct": -11.08,
+        "oos_final_aud": 8891.95,
+        "oos_max_dd_pct": -52.54,
+        "buy_hold_oos_return_pct": 11.62,
+        "beat_buy_hold_oos": false
+      },
+      "5y": {
+        "winner": "kama_40",
+        "in_sample_return_pct": -13.84,
+        "oos_return_pct": -24.24,
+        "oos_final_aud": 7575.85,
+        "oos_max_dd_pct": -40.24,
+        "buy_hold_oos_return_pct": -54.73,
+        "beat_buy_hold_oos": true
+      },
+      "3y": {
+        "winner": "kama_20",
+        "in_sample_return_pct": 2.97,
+        "oos_return_pct": -18.2,
+        "oos_final_aud": 8179.85,
+        "oos_max_dd_pct": -30.91,
+        "buy_hold_oos_return_pct": -42.26,
+        "beat_buy_hold_oos": true
+      },
+      "1y": {
+        "winner": "kama_10",
+        "in_sample_return_pct": -4.11,
+        "oos_return_pct": -21.35,
+        "oos_final_aud": 7865.26,
+        "oos_max_dd_pct": -21.35,
+        "buy_hold_oos_return_pct": -33.26,
+        "beat_buy_hold_oos": true
+      }
+    }
+  }
+}

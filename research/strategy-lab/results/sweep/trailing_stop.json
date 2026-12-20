@@ -1,0 +1,293 @@
+{
+  "family": "trailing_stop",
+  "configs": [
+    {
+      "label": "trail_5",
+      "params": [
+        0.05
+      ],
+      "spans": {
+        "10y": {
+          "final_aud": 12404.5,
+          "profit_aud": 2404.5,
+          "return_pct": 24.04,
+          "max_dd_pct": -13.27,
+          "exposure_pct": 0.4,
+          "trades": 2,
+          "fees_aud": 112.09,
+          "time_in_market_pct": 0.4
+        },
+        "5y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        },
+        "3y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        },
+        "1y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        }
+      }
+    },
+    {
+      "label": "trail_10",
+      "params": [
+        0.1
+      ],
+      "spans": {
+        "10y": {
+          "final_aud": 12404.5,
+          "profit_aud": 2404.5,
+          "return_pct": 24.04,
+          "max_dd_pct": -13.27,
+          "exposure_pct": 0.4,
+          "trades": 2,
+          "fees_aud": 112.09,
+          "time_in_market_pct": 0.4
+        },
+        "5y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        },
+        "3y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        },
+        "1y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        }
+      }
+    },
+    {
+      "label": "trail_15",
+      "params": [
+        0.15
+      ],
+      "spans": {
+        "10y": {
+          "final_aud": 11113.29,
+          "profit_aud": 1113.29,
+          "return_pct": 11.13,
+          "max_dd_pct": -22.3,
+          "exposure_pct": 0.5,
+          "trades": 2,
+          "fees_aud": 105.6,
+          "time_in_market_pct": 0.5
+        },
+        "5y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        },
+        "3y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        },
+        "1y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        }
+      }
+    },
+    {
+      "label": "trail_20",
+      "params": [
+        0.2
+      ],
+      "spans": {
+        "10y": {
+          "final_aud": 11113.29,
+          "profit_aud": 1113.29,
+          "return_pct": 11.13,
+          "max_dd_pct": -22.3,
+          "exposure_pct": 0.5,
+          "trades": 2,
+          "fees_aud": 105.6,
+          "time_in_market_pct": 0.5
+        },
+        "5y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        },
+        "3y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        },
+        "1y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        }
+      }
+    },
+    {
+      "label": "trail_25",
+      "params": [
+        0.25
+      ],
+      "spans": {
+        "10y": {
+          "final_aud": 9382.2,
+          "profit_aud": -617.8,
+          "return_pct": -6.18,
+          "max_dd_pct": -34.4,
+          "exposure_pct": 0.6,
+          "trades": 2,
+          "fees_aud": 96.9,
+          "time_in_market_pct": 0.6
+        },
+        "5y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        },
+        "3y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        },
+        "1y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        }
+      }
+    },
+    {
+      "label": "trail_30",
+      "params": [
+        0.3
+      ],
+      "spans": {
+        "10y": {
+          "final_aud": 9382.2,
+          "profit_aud": -617.8,
+          "return_pct": -6.18,
+          "max_dd_pct": -34.4,
+          "exposure_pct": 0.6,
+          "trades": 2,
+          "fees_aud": 96.9,
+          "time_in_market_pct": 0.6
+        },
+        "5y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        },
+        "3y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        },
+        "1y": {
+          "final_aud": 10000.0,
+          "profit_aud": 0.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "exposure_pct": 0.0,
+          "trades": 0,
+          "fees_aud": 0.0,
+          "time_in_market_pct": 0.0
+        }
+      }
+    }
+  ]
+}

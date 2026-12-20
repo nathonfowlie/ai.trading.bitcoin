@@ -1,0 +1,524 @@
+{
+  "updated_at": "2026-12-20T06:30:13+00:00",
+  "spans": [
+    "10y",
+    "5y",
+    "3y",
+    "1y"
+  ],
+  "families": {
+    "donchian_breakout": {
+      "status": "done",
+      "total": 45,
+      "done": 45,
+      "best_by_span": {
+        "10y": {
+          "label": "donchian_30_20",
+          "final_aud": 1096458.88,
+          "return_pct": 10864.59,
+          "max_dd_pct": -61.25,
+          "trades": 84
+        },
+        "5y": {
+          "label": "donchian_100_50",
+          "final_aud": 23486.2,
+          "return_pct": 134.86,
+          "max_dd_pct": -31.16,
+          "trades": 14
+        },
+        "3y": {
+          "label": "donchian_55_30",
+          "final_aud": 18488.23,
+          "return_pct": 84.88,
+          "max_dd_pct": -33.33,
+          "trades": 16
+        },
+        "1y": {
+          "label": "donchian_80_30",
+          "final_aud": 10628.76,
+          "return_pct": 6.29,
+          "max_dd_pct": -7.78,
+          "trades": 4
+        }
+      }
+    },
+    "sma_crossover": {
+      "status": "done",
+      "total": 38,
+      "done": 38,
+      "best_by_span": {
+        "10y": {
+          "label": "sma_cross_5_100",
+          "final_aud": 1249438.02,
+          "return_pct": 12394.38,
+          "max_dd_pct": -68.8,
+          "trades": 56
+        },
+        "5y": {
+          "label": "sma_cross_3_100",
+          "final_aud": 25363.49,
+          "return_pct": 153.63,
+          "max_dd_pct": -37.64,
+          "trades": 38
+        },
+        "3y": {
+          "label": "sma_cross_5_100",
+          "final_aud": 18463.77,
+          "return_pct": 84.64,
+          "max_dd_pct": -34.16,
+          "trades": 20
+        },
+        "1y": {
+          "label": "sma_cross_15_20",
+          "final_aud": 11163.73,
+          "return_pct": 11.64,
+          "max_dd_pct": -13.33,
+          "trades": 18
+        }
+      }
+    },
+    "trend_filter": {
+      "status": "done",
+      "total": 6,
+      "done": 6,
+      "best_by_span": {
+        "10y": {
+          "label": "sma100_filter",
+          "final_aud": 1060144.59,
+          "return_pct": 10501.45,
+          "max_dd_pct": -66.1,
+          "trades": 116
+        },
+        "5y": {
+          "label": "sma100_filter",
+          "final_aud": 22038.35,
+          "return_pct": 120.38,
+          "max_dd_pct": -38.25,
+          "trades": 60
+        },
+        "3y": {
+          "label": "sma100_filter",
+          "final_aud": 16954.86,
+          "return_pct": 69.55,
+          "max_dd_pct": -38.25,
+          "trades": 38
+        },
+        "1y": {
+          "label": "sma100_filter",
+          "final_aud": 10237.68,
+          "return_pct": 2.38,
+          "max_dd_pct": -13.14,
+          "trades": 6
+        }
+      }
+    },
+    "time_series_momentum": {
+      "status": "done",
+      "total": 7,
+      "done": 7,
+      "best_by_span": {
+        "10y": {
+          "label": "tsmom_63",
+          "final_aud": 414024.45,
+          "return_pct": 4040.24,
+          "max_dd_pct": -76.33,
+          "trades": 152
+        },
+        "5y": {
+          "label": "tsmom_252",
+          "final_aud": 23323.89,
+          "return_pct": 133.24,
+          "max_dd_pct": -52.78,
+          "trades": 28
+        },
+        "3y": {
+          "label": "tsmom_378",
+          "final_aud": 20913.15,
+          "return_pct": 109.13,
+          "max_dd_pct": -30.44,
+          "trades": 4
+        },
+        "1y": {
+          "label": "tsmom_189",
+          "final_aud": 11055.39,
+          "return_pct": 10.55,
+          "max_dd_pct": -13.14,
+          "trades": 2
+        }
+      }
+    },
+    "rsi_meanrev": {
+      "status": "done",
+      "total": 25,
+      "done": 25,
+      "best_by_span": {
+        "10y": {
+          "label": "rsi_7_20",
+          "final_aud": 15930.92,
+          "return_pct": 59.31,
+          "max_dd_pct": -55.71,
+          "trades": 62
+        },
+        "5y": {
+          "label": "rsi_21_20",
+          "final_aud": 11907.18,
+          "return_pct": 19.07,
+          "max_dd_pct": -9.96,
+          "trades": 3
+        },
+        "3y": {
+          "label": "rsi_21_20",
+          "final_aud": 11907.18,
+          "return_pct": 19.07,
+          "max_dd_pct": -9.96,
+          "trades": 3
+        },
+        "1y": {
+          "label": "rsi_21_20",
+          "final_aud": 11907.18,
+          "return_pct": 19.07,
+          "max_dd_pct": -9.96,
+          "trades": 3
+        }
+      }
+    },
+    "bollinger_reversion": {
+      "status": "done",
+      "total": 16,
+      "done": 16,
+      "best_by_span": {
+        "10y": {
+          "label": "boll_20_3.0",
+          "final_aud": 13762.32,
+          "return_pct": 37.62,
+          "max_dd_pct": -47.68,
+          "trades": 33
+        },
+        "5y": {
+          "label": "boll_10_3.0",
+          "final_aud": 10000.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "trades": 0
+        },
+        "3y": {
+          "label": "boll_10_3.0",
+          "final_aud": 10000.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "trades": 0
+        },
+        "1y": {
+          "label": "boll_10_3.0",
+          "final_aud": 10000.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "trades": 0
+        }
+      }
+    },
+    "macd_crossover": {
+      "status": "done",
+      "total": 27,
+      "done": 27,
+      "best_by_span": {
+        "10y": {
+          "label": "macd_17_26_12",
+          "final_aud": 774859.32,
+          "return_pct": 7648.59,
+          "max_dd_pct": -65.14,
+          "trades": 191
+        },
+        "5y": {
+          "label": "macd_17_35_12",
+          "final_aud": 12173.68,
+          "return_pct": 21.74,
+          "max_dd_pct": -63.96,
+          "trades": 83
+        },
+        "3y": {
+          "label": "macd_17_35_12",
+          "final_aud": 22128.22,
+          "return_pct": 121.28,
+          "max_dd_pct": -21.05,
+          "trades": 43
+        },
+        "1y": {
+          "label": "macd_17_35_12",
+          "final_aud": 11110.98,
+          "return_pct": 11.11,
+          "max_dd_pct": -15.63,
+          "trades": 13
+        }
+      }
+    },
+    "supertrend": {
+      "status": "done",
+      "total": 30,
+      "done": 30,
+      "best_by_span": {
+        "10y": {
+          "label": "st_14_4.0",
+          "final_aud": 1579509.3,
+          "return_pct": 15695.09,
+          "max_dd_pct": -60.69,
+          "trades": 94
+        },
+        "5y": {
+          "label": "st_14_4.0",
+          "final_aud": 18192.5,
+          "return_pct": 81.93,
+          "max_dd_pct": -38.83,
+          "trades": 52
+        },
+        "3y": {
+          "label": "st_30_1.5",
+          "final_aud": 18929.72,
+          "return_pct": 89.3,
+          "max_dd_pct": -32.73,
+          "trades": 36
+        },
+        "1y": {
+          "label": "st_7_2.0",
+          "final_aud": 11859.81,
+          "return_pct": 18.6,
+          "max_dd_pct": -12.47,
+          "trades": 18
+        }
+      }
+    },
+    "volatility_target": {
+      "status": "done",
+      "total": 15,
+      "done": 15,
+      "best_by_span": {
+        "10y": {
+          "label": "vt_40_6",
+          "final_aud": 643869.14,
+          "return_pct": 6338.69,
+          "max_dd_pct": -79.89,
+          "trades": 165
+        },
+        "5y": {
+          "label": "vt_20_4",
+          "final_aud": 11174.02,
+          "return_pct": 11.74,
+          "max_dd_pct": -65.4,
+          "trades": 115
+        },
+        "3y": {
+          "label": "vt_20_4",
+          "final_aud": 11187.6,
+          "return_pct": 11.88,
+          "max_dd_pct": -65.16,
+          "trades": 45
+        },
+        "1y": {
+          "label": "vt_20_2",
+          "final_aud": 5627.95,
+          "return_pct": -43.72,
+          "max_dd_pct": -50.75,
+          "trades": 162
+        }
+      }
+    },
+    "constant_mix": {
+      "status": "done",
+      "total": 5,
+      "done": 5,
+      "best_by_span": {
+        "10y": {
+          "label": "mix_90",
+          "final_aud": 507547.28,
+          "return_pct": 4975.47,
+          "max_dd_pct": -78.39,
+          "trades": 3652
+        },
+        "5y": {
+          "label": "mix_50",
+          "final_aud": 11695.27,
+          "return_pct": 16.95,
+          "max_dd_pct": -39.9,
+          "trades": 1826
+        },
+        "3y": {
+          "label": "mix_75",
+          "final_aud": 11341.47,
+          "return_pct": 13.41,
+          "max_dd_pct": -54.12,
+          "trades": 1096
+        },
+        "1y": {
+          "label": "mix_10",
+          "final_aud": 9470.78,
+          "return_pct": -5.29,
+          "max_dd_pct": -7.08,
+          "trades": 365
+        }
+      }
+    },
+    "trailing_stop": {
+      "status": "done",
+      "total": 6,
+      "done": 6,
+      "best_by_span": {
+        "10y": {
+          "label": "trail_5",
+          "final_aud": 12404.5,
+          "return_pct": 24.04,
+          "max_dd_pct": -13.27,
+          "trades": 2
+        },
+        "5y": {
+          "label": "trail_5",
+          "final_aud": 10000.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "trades": 0
+        },
+        "3y": {
+          "label": "trail_5",
+          "final_aud": 10000.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "trades": 0
+        },
+        "1y": {
+          "label": "trail_5",
+          "final_aud": 10000.0,
+          "return_pct": 0.0,
+          "max_dd_pct": 0.0,
+          "trades": 0
+        }
+      }
+    },
+    "kama_filter": {
+      "status": "done",
+      "total": 6,
+      "done": 6,
+      "best_by_span": {
+        "10y": {
+          "label": "kama_40",
+          "final_aud": 337131.44,
+          "return_pct": 3271.31,
+          "max_dd_pct": -57.83,
+          "trades": 270
+        },
+        "5y": {
+          "label": "kama_40",
+          "final_aud": 6527.61,
+          "return_pct": -34.72,
+          "max_dd_pct": -52.54,
+          "trades": 148
+        },
+        "3y": {
+          "label": "kama_40",
+          "final_aud": 8891.95,
+          "return_pct": -11.08,
+          "max_dd_pct": -52.54,
+          "trades": 96
+        },
+        "1y": {
+          "label": "kama_30",
+          "final_aud": 8404.06,
+          "return_pct": -15.96,
+          "max_dd_pct": -21.85,
+          "trades": 30
+        }
+      }
+    }
+  },
+  "global_best_by_span": {
+    "10y": {
+      "family": "supertrend",
+      "label": "st_14_4.0",
+      "final_aud": 1579509.3,
+      "return_pct": 15695.09,
+      "max_dd_pct": -60.69,
+      "trades": 94
+    },
+    "5y": {
+      "family": "sma_crossover",
+      "label": "sma_cross_3_100",
+      "final_aud": 25363.49,
+      "return_pct": 153.63,
+      "max_dd_pct": -37.64,
+      "trades": 38
+    },
+    "3y": {
+      "family": "macd_crossover",
+      "label": "macd_17_35_12",
+      "final_aud": 22128.22,
+      "return_pct": 121.28,
+      "max_dd_pct": -21.05,
+      "trades": 43
+    },
+    "1y": {
+      "family": "rsi_meanrev",
+      "label": "rsi_21_20",
+      "final_aud": 11907.18,
+      "return_pct": 19.07,
+      "max_dd_pct": -9.96,
+      "trades": 3
+    }
+  },
+  "program": {
+    "goal": "Identify the most performant strategy (max AUD profit from 10,000 AUD, 10y/5y/3y/1y spans) by exhausting the search space: known families x parameter grids, stop overlays, DCA rules, then agent-invented strategies. Paper trading only.",
+    "phases": {
+      "parameter_sweeps": {
+        "status": "done",
+        "note": "226/226 configs, results/sweep/, validated 2026-12-20"
+      },
+      "stop_overlays": {
+        "status": "done",
+        "note": "150 variants in campaign results"
+      },
+      "dca_rules": {
+        "status": "done",
+        "note": "8 rules x 4 spans in campaign results"
+      },
+      "invented_strategies": {
+        "status": "in_progress",
+        "note": "hypothesis-first, custom/ protocol, OOS-judged"
+      },
+      "final_identification": {
+        "status": "pending",
+        "note": "walk-forward top 3 OOS-surviving candidates; name the winner; then pause the cron job"
+      }
+    },
+    "custom_queue": [
+      {
+        "id": "regime_gated_donchian",
+        "status": "queued",
+        "hypothesis": "Donchian breakouts fail in high-volatility chop; gate entries by an ATR-percentile or vol-of-vol regime filter and expect better risk-adjusted returns than plain donchian."
+      },
+      {
+        "id": "momentum_trend_hybrid",
+        "status": "queued",
+        "hypothesis": "Time-series momentum (tsmom_252) whipsaws in range-bound markets; gating it with an sma100 trend filter should cut drawdowns without giving up bull-market exposure."
+      },
+      {
+        "id": "drawdown_scaled_sizing",
+        "status": "queued",
+        "hypothesis": "Vol-target sizing (vt_20) de-risks too slowly in crashes; a position size scaled by distance from the running ATH (deeper de-risking as drawdown deepens) should improve max DD on the 10y span."
+      },
+      {
+        "id": "calendar_seasonality",
+        "status": "queued",
+        "hypothesis": "BTC shows Q4/January strength in some years; a simple calendar-tilt overlay on a trend strategy may add return \u2014 test and report honestly even if null."
+      },
+      {
+        "id": "agent_open",
+        "status": "queued",
+        "hypothesis": "The agent may add its own hypothesis-driven strategies here (append with id/status/hypothesis), following custom/README.md."
+      }
+    ],
+    "exhaustion_criteria": [
+      "all sweep families done (226/226)",
+      "stop overlays + DCA rules done",
+      "at least 5 invented strategies tested with OOS verdicts recorded",
+      "final walk-forward run on the top 3 OOS-surviving candidates",
+      "no new candidate beats the identified winner on the OOS-surviving, cross-span-consistent basis"
+    ]
+  }
+}
