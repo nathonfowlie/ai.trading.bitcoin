@@ -4,8 +4,9 @@
 > every campaign run. Newest analysis at the top of each section; the
 > experiment log (bottom) is append-only.
 >
-> **Status:** ACTIVE — two campaigns complete (baseline + stability re-run)
-> **Last updated:** 2026-12-20 (campaign run `2026-12-20T06:20:59+00:00`,
+> **Status:** ACTIVE — three campaigns complete (baseline + stability re-run
+> + weekly re-run)
+> **Last updated:** 2026-12-20 (campaign run `2026-12-20T06:23:13+00:00`,
 > data 2016-12-20 .. 2026-12-20, 3,652 daily BTC-AUD bars, fetched 2026-12-20)
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
@@ -311,4 +312,20 @@ For the bot's paper configuration, ranked by strength of evidence:
   3y 4/13, 1y 3/13).
 - **Verdict:** harness is deterministic; rankings are not an artifact of
   run order. §1–§9 unchanged. No new observations.
+- **Custom strategies invented:** none (queue in §9 stands).
+
+### 2026-12-20 — Campaign #3 (weekly cron re-run)
+
+- **Run:** `2026-12-20T06:23:13+00:00` · `campaign.py --validate` ·
+  same frozen data (2016-12-20..2026-12-20, 3,652 bars, fetched
+  2026-12-20T01:53Z). No data refresh this cycle.
+- **Diff vs #1/#2:** none. Per-span winners identical to the cent
+  (10y `supertrend_20_3` 1,303,013 · 5y `donchian_100_50` 23,486 ·
+  3y `trailing_stop_30` 20,154 · 1y `supertrend_10_2` 10,873);
+  consistency-matrix ranks re-verified from `campaign.json`
+  (sma100_filter 2.8, donchian_100_50 3.5, supertrend_20_3 4.2,
+  donchian_55_20 5.5); OOS guard counts unchanged (10y 6/13, 5y 4/13,
+  3y 4/13, 1y 3/13).
+- **Verdict:** stability confirmed on a third consecutive run — no
+  code, data or registry drift. §1–§9 unchanged. No new observations.
 - **Custom strategies invented:** none (queue in §9 stands).
