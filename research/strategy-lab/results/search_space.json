@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T01:25:00+11:00",
+  "updated_at": "2026-12-21T02:55:00+11:00",
   "spans": [
     "10y",
     "5y",
@@ -615,7 +615,13 @@
         },
         {
           "id": "winner_param_sensitivity",
-          "status": "queued",
+          "status": "done",
+          "result": {
+            "verdict": "robust",
+            "evaluated_at": "2026-12-21T02:53:00+11:00",
+            "results_file": "results/cycle2/winner_param_sensitivity.json",
+            "summary": "Pre-specified grid {70,85,100,115,130} (fixed before run) on refreshed data (3,653 bars, fetched 2026-12-20 22:00 AEDT). Baseline sma100 strict-tail RA recomputed 51.0 on current data (cycle-1: 50.4; one-bar drift). Neighbour strict-tail RAs: 70 -> 43.80, 85 -> 49.04, 115 -> 56.39, 130 -> 26.15; mean 43.84 >= 25.2 (0.5 x 50.4; also >= 25.5 vs recomputed 51.0) - rule (a) PASS. All neighbours non-negative - rule (b) PASS. VERDICT: ROBUST. Consistency check: window-100 reproduces campaign.json sma100_filter to the cent on all 4 spans. Observation (hypothesis only, NOT a switch): window 115 posts the highest strict-tail RA (56.39) and best 5y/3y full-span returns but is worst on 1y (-11.3%); re-picking the window on the same tail used for judgment would be selection bias - the pre-specified rule tests neighbourhood robustness, not optimality. Window 130 is the fragile edge (tail RA 26.15, 3y +45.2%, 1y -10.2%). Baseline 100 is best-in-grid on 1y (+2.4%)."
+          },
           "grid_prespecified": {
             "sma_windows": [
               70,
@@ -661,7 +667,7 @@
       ],
       "completion_criteria": [
         "all 5 cycle-2 items done with recorded verdicts",
-        "REPORT.md section 13 written with cycle-2 results",
+        "REPORT.md section 14 written with cycle-2 results (renumbered 2026-12-21: section 13 was taken by the after-tax overlay added earlier the same day)",
         "if winner robust: declare cycle 2 complete and pause cron",
         "if winner fragile: evidence determines next step; no silent winner switch mid-cycle"
       ]

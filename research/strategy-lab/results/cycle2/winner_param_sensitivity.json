@@ -1,0 +1,253 @@
+{
+  "item": "winner_param_sensitivity",
+  "grid_prespecified": {
+    "sma_windows": [
+      70,
+      85,
+      100,
+      115,
+      130
+    ],
+    "fixed_before_any_run": true
+  },
+  "baseline_window": 100,
+  "cycle1_baseline_strict_tail_ra": 50.4,
+  "model": {
+    "fee_per_side": 0.005,
+    "start_aud": 10000.0,
+    "fill": "same-day close",
+    "long_only": true
+  },
+  "data": {
+    "range": [
+      "2016-12-20",
+      "2026-12-20"
+    ],
+    "bars": 3653,
+    "fetched_at": "2026-12-20T11:00:50.589112+00:00"
+  },
+  "windows": {
+    "70": {
+      "spans": {
+        "10y": {
+          "final_aud": 521271.56,
+          "return_pct": 5112.72,
+          "max_dd_pct": -65.57,
+          "exposure_pct": 53.7,
+          "trades": 162
+        },
+        "5y": {
+          "final_aud": 16594.07,
+          "return_pct": 65.94,
+          "max_dd_pct": -48.33,
+          "exposure_pct": 49.4,
+          "trades": 80
+        },
+        "3y": {
+          "final_aud": 16386.54,
+          "return_pct": 63.87,
+          "max_dd_pct": -41.24,
+          "exposure_pct": 52.7,
+          "trades": 42
+        },
+        "1y": {
+          "final_aud": 10185.91,
+          "return_pct": 1.86,
+          "max_dd_pct": -16.33,
+          "exposure_pct": 37.4,
+          "trades": 12
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-21",
+        "return_pct": 64.42,
+        "max_dd_pct": -41.24,
+        "risk_adjusted": 43.8,
+        "exposure_pct": 52.6,
+        "trades": 42,
+        "final_aud": 16441.54
+      }
+    },
+    "85": {
+      "spans": {
+        "10y": {
+          "final_aud": 607304.92,
+          "return_pct": 5973.05,
+          "max_dd_pct": -62.3,
+          "exposure_pct": 53.0,
+          "trades": 138
+        },
+        "5y": {
+          "final_aud": 22716.1,
+          "return_pct": 127.16,
+          "max_dd_pct": -37.45,
+          "exposure_pct": 48.4,
+          "trades": 70
+        },
+        "3y": {
+          "final_aud": 16721.08,
+          "return_pct": 67.21,
+          "max_dd_pct": -37.45,
+          "exposure_pct": 51.7,
+          "trades": 44
+        },
+        "1y": {
+          "final_aud": 9853.06,
+          "return_pct": -1.47,
+          "max_dd_pct": -19.12,
+          "exposure_pct": 32.5,
+          "trades": 10
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-21",
+        "return_pct": 67.77,
+        "max_dd_pct": -37.45,
+        "risk_adjusted": 49.04,
+        "exposure_pct": 51.6,
+        "trades": 44,
+        "final_aud": 16777.21
+      }
+    },
+    "100": {
+      "spans": {
+        "10y": {
+          "final_aud": 1060144.59,
+          "return_pct": 10501.45,
+          "max_dd_pct": -66.1,
+          "exposure_pct": 54.4,
+          "trades": 116
+        },
+        "5y": {
+          "final_aud": 22038.35,
+          "return_pct": 120.38,
+          "max_dd_pct": -38.25,
+          "exposure_pct": 49.6,
+          "trades": 60
+        },
+        "3y": {
+          "final_aud": 16954.86,
+          "return_pct": 69.55,
+          "max_dd_pct": -38.25,
+          "exposure_pct": 54.3,
+          "trades": 38
+        },
+        "1y": {
+          "final_aud": 10237.68,
+          "return_pct": 2.38,
+          "max_dd_pct": -13.14,
+          "exposure_pct": 32.5,
+          "trades": 6
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-21",
+        "return_pct": 70.12,
+        "max_dd_pct": -38.25,
+        "risk_adjusted": 51.0,
+        "exposure_pct": 54.3,
+        "trades": 38,
+        "final_aud": 17011.78
+      }
+    },
+    "115": {
+      "spans": {
+        "10y": {
+          "final_aud": 1177217.16,
+          "return_pct": 11672.17,
+          "max_dd_pct": -68.03,
+          "exposure_pct": 54.4,
+          "trades": 98
+        },
+        "5y": {
+          "final_aud": 23416.81,
+          "return_pct": 134.17,
+          "max_dd_pct": -34.63,
+          "exposure_pct": 50.1,
+          "trades": 58
+        },
+        "3y": {
+          "final_aud": 17311.86,
+          "return_pct": 73.12,
+          "max_dd_pct": -34.63,
+          "exposure_pct": 55.5,
+          "trades": 38
+        },
+        "1y": {
+          "final_aud": 8866.19,
+          "return_pct": -11.34,
+          "max_dd_pct": -17.57,
+          "exposure_pct": 31.7,
+          "trades": 12
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-21",
+        "return_pct": 73.7,
+        "max_dd_pct": -34.63,
+        "risk_adjusted": 56.39,
+        "exposure_pct": 55.5,
+        "trades": 38,
+        "final_aud": 17369.97
+      }
+    },
+    "130": {
+      "spans": {
+        "10y": {
+          "final_aud": 1164966.36,
+          "return_pct": 11549.66,
+          "max_dd_pct": -68.89,
+          "exposure_pct": 53.3,
+          "trades": 90
+        },
+        "5y": {
+          "final_aud": 22814.67,
+          "return_pct": 128.15,
+          "max_dd_pct": -39.08,
+          "exposure_pct": 49.5,
+          "trades": 52
+        },
+        "3y": {
+          "final_aud": 14520.71,
+          "return_pct": 45.21,
+          "max_dd_pct": -39.08,
+          "exposure_pct": 54.6,
+          "trades": 38
+        },
+        "1y": {
+          "final_aud": 8985.11,
+          "return_pct": -10.15,
+          "max_dd_pct": -16.16,
+          "exposure_pct": 28.7,
+          "trades": 8
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-21",
+        "return_pct": 45.69,
+        "max_dd_pct": -39.08,
+        "risk_adjusted": 26.15,
+        "exposure_pct": 54.6,
+        "trades": 38,
+        "final_aud": 14569.46
+      }
+    }
+  },
+  "robustness_rule": {
+    "baseline_strict_tail_ra_recomputed": 51.0,
+    "baseline_strict_tail_ra_cycle1": 50.4,
+    "neighbour_strict_tail_ra": {
+      "70": 43.8,
+      "85": 49.04,
+      "115": 56.39,
+      "130": 26.15
+    },
+    "mean_neighbour_ra": 43.84,
+    "rule_a_mean_ge_half_baseline": {
+      "vs_recomputed_baseline": true,
+      "vs_cycle1_50_4": true
+    },
+    "rule_b_no_negative_neighbour_ra": true,
+    "verdict": "robust"
+  }
+}

@@ -806,6 +806,79 @@ onto the pre-tax one.
 
 ---
 
+## 14. Cycle 2 — winner robustness checks (started 2026-12-21)
+
+Cycle 2 (seeded 2026-12-20 21:40 AEDT on the user's "resume research"
+instruction) stress-tests the FINAL winner `sma100_filter` against
+pre-specified falsifiers recorded in `results/search_space.json` →
+`cycle2` — every grid and rule was fixed before any run. Cycle-1 results
+remain canonical on the cycle-1 frozen dataset (snapshot preserved);
+cycle-2 items run on the refreshed dataset (fetched 2026-12-20 22:00
+AEDT, 3,653 bars) and say so per item.
+
+Item status: 2/5 done — item 1 (data refresh + campaign diff, see the
+2026-12-21 01:25 log entry) and item 2 (parameter sensitivity, §14.1);
+items 3–5 queued (cost sensitivity · WF-protocol robustness · combo
+hypothesis).
+
+### 14.1 Item 2 — winner parameter sensitivity: verdict **ROBUST**
+
+**Pre-specified grid** (fixed before any run): SMA filter windows
+{70, 85, 100, 115, 130}; baseline = 100 (the FINAL winner). Frozen
+protocol: 0.5%/side fee, close fills, long-only, 10,000 AUD start.
+Runner: `cycle2_param_sensitivity.py`; results:
+`results/cycle2/winner_param_sensitivity.json`.
+
+Table format is parallel to §1 (per-span Final AUD / Return / Max DD);
+the last column is the strict 10y-tail OOS RA — the program's only strict
+alpha test (70/30 split at 2023-12-21, untouched 1,096-bar tail).
+
+| Window | 10y Final AUD | 10y Ret | 10y Max DD | 5y Final AUD | 5y Ret | 5y Max DD | 3y Final AUD | 3y Ret | 3y Max DD | 1y Final AUD | 1y Ret | 1y Max DD | Strict-tail RA |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 70 | 521,272 | +5,112.7% | −65.6% | 16,594 | +65.9% | −48.3% | 16,387 | +63.9% | −41.2% | 10,186 | +1.9% | −16.3% | 43.80 |
+| 85 | 607,305 | +5,973.1% | −62.3% | 22,716 | +127.2% | −37.5% | 16,721 | +67.2% | −37.5% | 9,853 | −1.5% | −19.1% | 49.04 |
+| **100 (base)** | **1,060,145** | **+10,501.5%** | **−66.1%** | **22,038** | **+120.4%** | **−38.3%** | **16,955** | **+69.5%** | **−38.3%** | **10,238** | **+2.4%** | **−13.1%** | **51.00** |
+| 115 | 1,177,217 | +11,672.2% | −68.0% | 23,417 | +134.2% | −34.6% | 17,312 | +73.1% | −34.6% | 8,866 | −11.3% | −17.6% | 56.39 |
+| 130 | 1,164,966 | +11,549.7% | −68.9% | 22,815 | +128.2% | −39.1% | 14,521 | +45.2% | −39.1% | 8,985 | −10.2% | −16.2% | 26.15 |
+| Buy & hold (ref) | 647,259 | +6,372.6% | −82.3% | 10,821 | +8.2% | −66.0% | 11,017 | +10.2% | −65.3% | 5,345 | −46.6% | −55.0% | −22.13 |
+
+**Pre-specified robustness rule:** SMA100 is robust iff (a) the mean
+strict-tail RA of the four neighbours ≥ 0.5 × baseline RA and (b) no
+neighbour has a strictly negative strict-tail RA.
+
+- Baseline strict-tail RA recomputed on refreshed data: **51.00**
+  (cycle-1 value 50.4; one-bar drift, as expected).
+- Neighbour strict-tail RAs: 70 → 43.80 · 85 → 49.04 · 115 → 56.39 ·
+  130 → 26.15. Mean **43.84** ≥ 25.2 (= 0.5 × 50.4; also ≥ 25.5 vs the
+  recomputed baseline) — rule (a) **passes**.
+- All neighbours non-negative — rule (b) **passes**.
+- **Verdict: ROBUST.** The close>SMA filter mechanism is not knife-edge
+  dependent on the exact window 100: every neighbour from 70 to 130 keeps
+  a positive strict-tail RA (26–56) versus B&H's −22.1 on the same tail.
+
+**Consistency check:** window-100 reproduces `campaign.json`'s
+`sma100_filter` to the cent on all four spans (1,060,144.59 / 22,038.35 /
+16,954.86 / 10,237.68 AUD).
+
+**Observations (hypotheses only — not verdicts; no winner switch):**
+
+- Window 115 posts the *highest* strict-tail RA (56.39) and the best 5y
+  and 3y full-span returns, but is the worst window on the 1y bear span
+  (−11.3% vs baseline +2.4%). Re-picking the window on the same tail used
+  for judgment would be selection bias; the pre-specified rule tests
+  neighbourhood robustness, not optimality. Recorded as a hypothesis for
+  a future cycle only.
+- Window 130 is the fragile edge of the grid: tail RA collapses to 26.15,
+  3y return drops to +45.2%, and 1y is negative — the filter reacts too
+  slowly in bear spans.
+- The baseline window 100 is best-in-grid on the 1y span (+2.4%): the
+  winning parameter is also the most bear-span-tolerant of the five.
+- Exposure is stable across the grid (10y: 53–54%), so the verdict is not
+  an exposure artefact; trade counts fall monotonically with window
+  (162 → 90), fee drag with them.
+
+---
+
 ## Experiment log (append-only)
 
 ### 2026-12-20 — Campaign #1 (initial baseline)
@@ -1262,3 +1335,34 @@ onto the pre-tax one.
   tax. The 1-year bear span realises losses for most of the pool → zero tax.
 - **No change to the pre-tax tables, rankings or the FINAL winner** — the
   tax overlay is an additional lens, not a re-run of the campaign.
+
+### 2026-12-21 02:53 AEDT — Cycle 2 item 2: winner parameter sensitivity (verdict ROBUST) + tax-file gap closed
+
+- **Ledger step:** cycle-2 item 2 `winner_param_sensitivity` (first queued
+  item; item 1 data refresh done 01:25).
+- **Run:** `cycle2_param_sensitivity.py` — pre-specified grid
+  {70, 85, 100, 115, 130} fixed before the run; refreshed data (3,653
+  bars, fetched 2026-12-20 22:00 AEDT); frozen protocol (0.5%/side, close
+  fills, long-only, 10k start); all four spans per window + strict 10y
+  tail. Results: `results/cycle2/winner_param_sensitivity.json`;
+  headline table: §14.1.
+- **Pre-specified rule:** robust iff (a) mean neighbour strict-tail RA ≥
+  0.5 × baseline RA and (b) no negative neighbour. Baseline recomputed
+  51.0 (cycle-1 50.4); neighbours 43.80 / 49.04 / 56.39 / 26.15, mean
+  43.84 → both rules pass → **ROBUST**. No winner switch: the rule tests
+  robustness, not optimality; window 115's higher tail RA (56.39, but
+  worst-in-grid on 1y) recorded as a hypothesis only.
+- **Consistency check:** window-100 reproduces `campaign.json`
+  `sma100_filter` to the cent on all four spans.
+- **Also this tick:** closed the f22a2c3 gap — the §13 after-tax report
+  section was committed and pushed but its supporting files
+  (`tax_engine.py`, `tax_campaign.py`, `results/campaign_tax.json`) were
+  left untracked. Verified by full recomputation before committing
+  (every §13.2 row, §13.3 winners re-derived as true argmax, B&H
+  hand-compute, 148 runs, fingerprint match — all checks pass), then
+  committed as `chore: commit tax overlay scripts + results referenced by
+  §13` (refs #1).
+- **Tables:** `campaign.json` unchanged this tick (mtime 2026-12-20
+  22:01); §1/§2 tables remain current — no regeneration needed.
+- Cycle-2 progress: 2/5 items done. Next queued: `winner_cost_sensitivity`
+  (labelled deviation study; the frozen 0.5% model stays canonical).
