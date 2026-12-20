@@ -12,9 +12,9 @@ Given a config file, the bot:
 
 1. **Fetches live BTC-AUD market data** from [Independent Reserve](https://www.independentreserve.com)'s public (unauthenticated) API — with a graceful, journaled fallback to a bundled synthetic sample feed when the network is unavailable.
 2. **Runs a rule-based strategy** that emits orders. Three built-ins:
+   - `donchian` (**the default**): Donchian channel breakout — buy a close above the prior N-day high, sell the full balance on a close below the prior M-day low (long-only, cash otherwise; the best-performing family of the cross-strategy experiment over the last year, mostly by staying flat).
+   - `dca`: buy a fixed AUD amount on a schedule — or value-average it (`mode = "value_avg"`: weight 1/price, spend more AUD when price is low).
    - `sma_cross` (the demo strategy): short/long simple-moving-average crossover — buy on a golden cross, sell the full balance on a death cross.
-   - `dca`: buy a fixed AUD amount on a schedule.
-   - `donchian`: Donchian channel breakout — buy a close above the prior N-day high, sell the full balance on a close below the prior M-day low (long-only, cash otherwise; the best-performing family of the cross-strategy experiment over the last year, mostly by staying flat).
 3. **Checks every order against risk limits** (max order size, max total position, max daily realised loss, max open orders). `max_order_size_aud` and the position cap apply to **buys only** — a position-closing sell is never blocked by order size, so the bot can always exit a position that grew past the cap (sells remain subject to the other limits, including a tripped daily-loss halt, which rejects everything). Anything over a limit is rejected and journaled with its reason; hitting the daily loss limit halts trading for the rest of the Australia/Sydney day.
 4. **Fills orders in a paper broker** at the current market price with a configurable fee model (default 0.5% taker — Independent Reserve's base tier), tracking cash AUD and BTC holdings with **FIFO cost basis** (fees included in acquisition cost, netted off proceeds). Portfolio state persists to JSON with atomic writes.
 5. **Journals every event** to an append-only JSONL log (orders, fills, rejections, halts, config loads, feed switches) and **exports ATO-ready records**: `trades.csv`, `trades.json` and a FIFO realised-gains summary (`summary.json`) with timestamps in both UTC and Australia/Sydney time, grouped by Australian financial year.
@@ -63,7 +63,7 @@ A `bot` console script is also installed (`bot run --config config.toml --once`)
 python -m pytest
 ```
 
-119 tests, no network access — the live feed is exercised through injected fake HTTP sessions and the offline paths use the bundled fixture.
+129 tests, no network access — the live feed is exercised through injected fake HTTP sessions and the offline paths use the bundled fixture.
 
 ## Configuration
 
@@ -74,10 +74,10 @@ python -m pytest
 | `[feed]` | `source` | `auto` | `auto` = live with sample fallback; `sample` = offline fixture; `independent_reserve` = live only (fails loudly) |
 | | `primary` / `secondary` | `Xbt` / `Aud` | Independent Reserve codes Bitcoin **`Xbt`** (historical, not BTC); the AUD code is discovered at runtime via `GetValidSecondaryCurrencyCodes` |
 | | `max_retries`, `backoff_s`, `min_request_interval_s` | 3 / 0.5 / 0.25 | Simple retry/backoff + rate limiting |
-| `[strategy]` | `type` | `sma_cross` | `sma_cross`, `dca` or `donchian` |
-| `[strategy.params]` | `fast`, `slow`, `order_size_aud` | 5 / 20 / 250 | SMA windows and buy size (sma_cross) |
-| | `amount_aud`, `interval_seconds` | 100 / 3600 | Buy size and schedule (dca) |
-| | `entry_window`, `exit_window`, `order_size_aud` | 55 / 20 / 250 | Channel windows and buy size (donchian) |
+| `[strategy]` | `type` | `donchian` | `donchian` (default), `dca` or `sma_cross` |
+| `[strategy.params]` | `entry_window`, `exit_window`, `order_size_aud` | 55 / 20 / 250 | Channel windows and buy size (donchian, the default) |
+| | `amount_aud`, `interval_seconds`, `mode` | 100 / 3600 / `fixed` | Buy size, schedule and allocation mode (dca — `mode = "value_avg"` weights spend by 1/price) |
+| | `fast`, `slow`, `order_size_aud` | 5 / 20 / 250 | SMA windows and buy size (sma_cross) |
 | `[risk]` | `max_order_size_aud` | 500 | Largest single **buy** — exposure-increasing orders only; closing sells are exempt so the bot can always exit |
 | | `max_total_position_aud` | 5000 | Largest total BTC position value |
 | | `max_daily_realised_loss_aud` | 500 | Realised loss halts trading for the (Sydney) day |
@@ -127,7 +127,7 @@ bot/
 scripts/
   make_sample_feed.py   Regenerates the deterministic synthetic fixture (bot/data/sample_feed.json)
 config.example.toml     Commented example configuration
-tests/                  119 tests; none touch the network
+tests/                  129 tests; none touch the network
 ```
 
 The bundled sample feed is **synthetic** (clearly labelled in the fixture) — it is not a record of real Independent Reserve trades. It exists so the bot runs, demos and tests with zero network access.
