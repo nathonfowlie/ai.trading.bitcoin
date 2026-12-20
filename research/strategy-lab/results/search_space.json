@@ -483,7 +483,37 @@
       },
       "final_identification": {
         "status": "pending",
-        "note": "walk-forward top 3 OOS-surviving candidates; name the winner; then pause the cron job"
+        "note": "walk-forward the pre-specified candidate pool below (top 3 by the selection rule), name the single most performant strategy in a FINAL section of REPORT.md, commit, then pause the cron job",
+        "candidate_pool_prespecification": {
+          "added_by": "review agent (btc-strategy-lab), 2026-12-20 ~19:30 +11:00, BEFORE the FINAL run — pool fixed on record so the top-3 narrowing cannot be post-hoc",
+          "pool": [
+            {
+              "id": "sma100_filter",
+              "evidence": "campaign consistency rank #1 (avg 2.8); best strict 10y-tail OOS in sweep: +69.5%, maxDD -38.3% -> tail RA 50.4"
+            },
+            {
+              "id": "macd_17_21_12",
+              "evidence": "sweep strict 10y-tail survivor: +55.8%, maxDD -27.6% -> tail RA 42.0 (best DD-adjusted)"
+            },
+            {
+              "id": "st_20_4.0",
+              "evidence": "sweep strict 10y-tail survivor: +51.6%, maxDD -41.1% -> tail RA 31.1"
+            },
+            {
+              "id": "momentum_trend_hybrid",
+              "evidence": "custom KEEP: OOS RA 4/4 vs tsmom_252; strict 10y tail +50.0% (B&H +11.6%), maxDD -38.3% -> tail RA 30.9"
+            },
+            {
+              "id": "drawdown_scaled_sizing",
+              "evidence": "custom KEEP: OOS RA 4/4 vs vol_target_20; strict tail RA -7.4 — drawdown-control specialist, negative tail RA"
+            },
+            {
+              "id": "donchian_100_50",
+              "evidence": "campaign 5y winner, consistency rank 3.5; NO strict-tail OOS measurement (not in sweep grid)"
+            }
+          ],
+          "selection_rule": "rank the pool by strict 10y-tail OOS RA (return_pct - 0.5*|max_dd_pct| on the untouched 30% tail — the program's only strict alpha test); top 3 = sma100_filter (50.4), macd_17_21_12 (42.0), st_20_4.0 (31.1). momentum_trend_hybrid is 4th by 0.2 RA (noise); if the FINAL phase prefers custom-KEEP representation it may swap st_20_4.0 -> momentum_trend_hybrid, recording the swap reason. donchian_100_50 is INELIGIBLE under the RA rule (no strict-tail measurement) — do not walk-forward it without running that measurement first. drawdown_scaled_sizing ranks last on the strict tail; eligible only via a stated design-goal argument, not the RA ranking. The winner must clear walk-forward (train 365d -> trade next 90d, quarterly) on the frozen data; single-span results are not nominations."
+        }
       }
     },
     "custom_queue": [
@@ -526,7 +556,7 @@
       {
         "id": "calendar_seasonality",
         "status": "done",
-        "hypothesis": "BTC shows Q4/January strength in some years; a simple calendar-tilt overlay on a trend strategy may add return \u2014 test and report honestly even if null.",
+        "hypothesis": "BTC shows Q4/January strength in some years; a simple calendar-tilt overlay on a trend strategy may add return — test and report honestly even if null.",
         "result": {
           "verdict": "reject",
           "evaluated_at": "2026-12-20T07:16:00+00:00",

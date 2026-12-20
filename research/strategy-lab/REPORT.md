@@ -304,8 +304,12 @@ For the bot's paper configuration, ranked by strength of evidence:
 - [x] Exhaustive parameter sweep (226 configs × 12 families, §10) — done
       2026-12-20; OOS survivors feed the walk-forward item below.
 - [ ] Refresh data when a new fetch lands; re-run campaign; diff rankings.
-- [ ] Walk-forward the OOS survivors (`sma100_filter`, `donchian_100_50`,
-      plus sweep picks `macd_17_21_12`, `st_20_4.0` — §10)
+- [ ] Walk-forward the top 3 of the **pre-specified candidate pool** (fixed
+      in the ledger before the FINAL run — `search_space.json` →
+      `phases.final_identification.candidate_pool_prespecification`:
+      `sma100_filter`, `macd_17_21_12`, `st_20_4.0`, with `momentum_trend_hybrid`
+      4th by 0.2 tail RA and a recorded swap option; `donchian_100_50` and
+      `drawdown_scaled_sizing` ineligible under the strict-tail RA rule)
       with the `../strategies-experiment/walkforward.py` protocol (train
       365d → trade next 90d) across the full 10y — the strictest available
       test before any default-strategy change.
