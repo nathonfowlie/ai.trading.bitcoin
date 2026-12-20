@@ -309,14 +309,13 @@ For the bot's paper configuration, ranked by strength of evidence:
       with the `../strategies-experiment/walkforward.py` protocol (train
       365d → trade next 90d) across the full 10y — the strictest available
       test before any default-strategy change.
-- [ ] Invent 2–3 custom strategies (hypothesis-first, `custom/` protocol).
-      Pre-hypothesised candidates now live in the sweep ledger
-      (`results/search_space.json` → `program.custom_queue`):
+- [x] Invent custom strategies (hypothesis-first, `custom/` protocol) —
+      done 2026-12-20: 5/5 evaluated with OOS verdicts (§11):
       `regime_gated_donchian` (REJECT), `momentum_trend_hybrid` (KEEP),
       `drawdown_scaled_sizing` (KEEP), `calendar_seasonality` (REJECT —
-      null, 0/4 OOS) — plus the earlier AUD-weakness-hedge idea. Reconcile
-      the lists before building. One queued slot remains: `agent_open`
-      (ledger), which exhausts the ≥5-invented-strategies criterion.
+      null, 0/4 OOS), `asymmetric_trend_exit` (REJECT, 2/4 OOS). The
+      ledger queue (`results/search_space.json` → `program.custom_queue`)
+      is exhausted; the ≥5-invented-strategies criterion is met.
 - [ ] Fee-tier sensitivity sweep (0.1% / 0.25% / 0.5%) for the top 5 —
       does the ranking survive at a realistic tier?
 - [ ] Test `trailing_stop_30`'s 3y win against a re-entrant variant (its 2
@@ -398,9 +397,9 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
 
 ---
 
-## 11. Invented strategies (custom #1–#4, evaluated 2026-12-20)
+## 11. Invented strategies (custom #1–#5, evaluated 2026-12-20)
 
-Four strategies invented under the `custom/` protocol (hypothesis-first,
+Five strategies invented under the `custom/` protocol (hypothesis-first,
 frozen model, causal position series, full numbers in
 `results/custom/*.json`). Every run covers all four spans (10y / 5y / 3y /
 1y). Verdict rule pre-specified per strategy: **KEEP** only if it beats
@@ -412,10 +411,10 @@ members — not strawmen.
 
 | Span | Window | Winner | Final AUD | Return | Max DD | Buy & hold | B&H return | B&H max DD |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10y | 2016-12-20 → 2026-12-20 | `regime_gated_donchian` † | 306,649 | +2,966% | −55.1% | 655,780 | +6,458% | −82.3% |
-| 5y | 2021-12-20 → 2026-12-20 | `calendar_seasonality` † | 21,967 | +120% | −51.4% | 10,963 | +9.6% | −66.0% |
-| 3y | 2023-12-20 → 2026-12-20 | `regime_gated_donchian` † | 15,411 | +54% | −38.6% | 11,162 | +11.6% | −65.3% |
-| 1y | 2025-12-20 → 2026-12-20 | `regime_gated_donchian` † | 9,857 | −1% | −13.8% | 5,415 | **−45.9%** | −55.0% |
+| 10y | 2016-12-20 → 2026-12-20 | `asymmetric_trend_exit` † | 710,742 | +7,007% | −64.6% | 655,780 | +6,458% | −82.3% |
+| 5y | 2021-12-20 → 2026-12-20 | `asymmetric_trend_exit` † | 27,191 | +172% | −28.4% | 10,963 | +9.6% | −66.0% |
+| 3y | 2023-12-20 → 2026-12-20 | `asymmetric_trend_exit` † | 19,927 | +99% | −28.4% | 11,162 | +11.6% | −65.3% |
+| 1y | 2025-12-20 → 2026-12-20 | `asymmetric_trend_exit` † | 9,997 | −0% | −13.1% | 5,415 | **−45.9%** | −55.0% |
 
 † **Rejected** by the pre-specified OOS verdict rule (Verdicts below) —
 the best raw invented performer per span did not clear the bar. The two
@@ -432,11 +431,13 @@ on any span.
 | 2 | `momentum_trend_hybrid` | 252d momentum + 100d SMA trend filter | `tsmom_252` | 4/4 | **KEEP** |
 | 3 | `drawdown_scaled_sizing` | Scale exposure down as drawdown deepens | `vol_target_20` | 4/4 | **KEEP** |
 | 4 | `calendar_seasonality` | Calendar tilt on time-series momentum | `tsmom_252` | 0/4 | **REJECT** (null) |
+| 5 | `asymmetric_trend_exit` | Fast 20d-high entry + slow SMA100 exit (hysteresis) | `donchian_55_20` | 2/4 | **REJECT** |
 
 ### Full-span performance (10,000 AUD start, frozen model)
 
 | Strategy | 10y | 5y | 3y | 1y | 10y max DD |
 |----------|----:|---:|---:|---:|-----------:|
+| `asymmetric_trend_exit` | 710,742 (+7,007%) | 27,191 (+172%) | 19,927 (+99%) | 9,997 (−0%) | −64.6% |
 | `regime_gated_donchian` | 306,649 (+2,966%) | 14,494 (+45%) | 15,411 (+54%) | 9,857 (−1%) | −55.1% |
 | `drawdown_scaled_sizing` | 230,563 (+2,206%) | 10,821 (+8%) | 11,795 (+18%) | 6,975 (−30%) | **−55.1%** |
 | `calendar_seasonality` | 167,359 (+1,574%) | 21,967 (+120%) | 13,019 (+30%) | 7,673 (−23%) | −66.8% |
@@ -447,6 +448,7 @@ on any span.
 
 | Strategy | 10y | 5y | 3y | 1y | Beats baseline OOS (risk-adj.) |
 |----------|----:|---:|---:|---:|:------------------------------ |
+| `asymmetric_trend_exit` | +99.3% | −1.6% | −0.03% | −0.8% | 2/4 |
 | `regime_gated_donchian` | +54.1% | −22.1% | +8.3% | −0.2% | 1/4 |
 | `momentum_trend_hybrid` | +50.0% | −19.1% | −9.4% | −9.4% | **4/4** |
 | `drawdown_scaled_sizing` | +17.9% | −40.6% | −26.8% | −18.5% | **4/4** |
@@ -469,9 +471,18 @@ on any span.
    finding of the invention phase so far.
 4. **`calendar_seasonality` is null:** no OOS advantage in any span
    (0/4) — rejected exactly as pre-specified.
-5. The two KEEPs feed the **final identification phase**: they join the
+5. **Custom #5 `asymmetric_trend_exit` is the sharpest near-miss:** it
+   posted the widest 10y-tail win of any custom strategy (+99.3% vs
+   baseline +41.6%, RA 85.05 vs 20.49, 52.1% exposure — non-vacuous) and
+   the best raw 10y figure of the whole invention phase (710,742 AUD) —
+   and was still **rejected**: the slow SMA100 exit that preserves trends
+   also holds through the 2026 grind lower, losing both the 3y and 1y
+   tails (maxDD −13.1% vs baseline −7.8%/−6.5%). 2/4 < the pre-specified
+   3/4 bar. The mechanism works in sustained trends, fails in recent chop.
+6. The two KEEPs feed the **final identification phase**: they join the
    sweep survivors (`sma100_filter`, `macd_17_21_12`, `st_20_4.0`) for
-   the walk-forward protocol before any "most performant" claim.
+   the walk-forward protocol before any "most performant" claim. The
+   invented-strategies queue is now exhausted (5/5 with OOS verdicts).
 
 ---
 
@@ -716,3 +727,49 @@ on any span.
 - **Push duty:** this tick's commit stays local — push to origin remains
   blocked pending user approval (see the 2026-12-20T17:55+11:00 note and commit
   `8ad02aa`). Not retried per the standing guardrail.
+
+### 2026-12-20 — Custom #5: asymmetric_trend_exit (invented, REJECT)
+
+- **Run:** evaluated `2026-12-20T18:32+11:00` · `eval_custom.py` (4 spans +
+  70/30 OOS split vs baseline `donchian_55_20`) · same frozen data
+  (2016-12-20..2026-12-20, 3,652 bars, fetched 2026-12-20T12:53+11:00). No data
+  refresh; no `campaign.py` re-run this tick (`history.jsonl` untouched —
+  the custom module is auto-discovered by the next full campaign). Fills
+  the ledger's last queued slot (`agent_open`).
+- **Hypothesis (written in the module docstring BEFORE any run):**
+  symmetric channel Donchian (55-in/20-out) gives back profits in chop —
+  the fast 20d-low exit fires on noise inside an intact uptrend at ~1%
+  round-trip fee cost. Asymmetric design: enter EARLY on a 20-day-high
+  breakout (only when close ≥ SMA100, to avoid instant re-exits), exit
+  LATE on a slow trend break (close < SMA100), hold through pullbacks.
+  Falsifier (written before any result): reject unless it beats
+  `donchian_55_20` on OOS RA in ≥3 of 4 spans; flat-position OOS wins
+  don't count.
+- **Implementation:** `custom/asymmetric_trend_exit.py` (causal, long-only,
+  stateful hysteresis, weights {0,1}; warm-up day 99). Full numbers:
+  `results/custom/asymmetric_trend_exit.json`. Exposure verified on every
+  OOS tail (52.1% / 36.3% / 35.9% / 61.8%) — no vacuous flat wins.
+- **Results (OOS = untouched 30% tail, fresh 10k, same frozen model):**
+  - 10y tail (strict test — B&H +11.6%): custom **+99.3%** (RA 85.05,
+    maxDD −28.4%, 22 trades) vs baseline +41.6% (RA 20.49). The widest
+    10y-tail win of any custom strategy so far.
+  - 5y tail: custom −1.6% (RA −13.9) vs baseline −22.2% (RA −39.0); B&H
+    −54.7%. Capital preservation on a bear tail, not alpha.
+  - 3y tail: custom −0.03% (RA −6.6, maxDD −13.1%) vs baseline +8.3%
+    (RA +4.4, maxDD −7.8%) — LOSS. 1y tail: −0.8% (RA −7.3) vs −0.2%
+    (RA −3.5) — LOSS. The slow SMA100 exit holds through the 2026 grind
+    lower where the fast 20d-low exit would have cut earlier.
+  - In-sample: 10y full +7,007% vs baseline +6,792% — only a marginal
+    head win; the custom's real edge showed up in the OOS 10y tail.
+  - OOS risk-adjusted wins vs baseline: **2/4**.
+- **Verdict:** **REJECT** — fails the pre-specified ≥3/4 rule. The 10y-tail
+  win is one span (a hypothesis, not evidence) and the two most recent
+  tails veto the mechanism: slow exits give back more in grinding bears.
+  It is also the highest raw 10y figure any invented strategy posted
+  (710,742 AUD) — rejected anyway; leaderboard ≠ evidence, once more.
+  Not a walk-forward candidate. Ledger queue: **5/5 done** —
+  invented_strategies phase complete; the next tick moves to final
+  identification (walk-forward on the OOS survivors).
+- **Push duty:** this tick's commit stays local — push to origin remains
+  blocked pending user approval (see the 2026-12-20T17:55+11:00 note and
+  commit `8ad02aa`). Not retried per the standing guardrail.

@@ -1,0 +1,290 @@
+{
+  "strategy": "asymmetric_trend_exit",
+  "custom_path": "custom\\asymmetric_trend_exit.py",
+  "params": {
+    "entry_lb": 20,
+    "sma_window": 100,
+    "entry_requires_sma": true
+  },
+  "family": "asymmetric_trend_exit",
+  "hypothesis": "Asymmetric trend entry/exit (invented strategy #5, agent_open slot).",
+  "baseline": "donchian_55_20",
+  "data_range": [
+    "2016-12-20",
+    "2026-12-20"
+  ],
+  "data_fetched_at": "2026-12-20T01:53:48.153673+00:00",
+  "model": {
+    "fee_per_side": 0.005,
+    "start_aud": 10000.0,
+    "fill": "same-day close",
+    "long_only": true
+  },
+  "spans": {
+    "10y": {
+      "full": {
+        "final_aud": 710741.51,
+        "profit_aud": 700741.51,
+        "return_pct": 7007.42,
+        "max_dd_pct": -64.64,
+        "exposure_pct": 51.4,
+        "trades": 74,
+        "fees_aud": 98144.59,
+        "time_in_market_pct": 51.4
+      },
+      "is_head": {
+        "final_aud": 342729.92,
+        "profit_aud": 332729.92,
+        "return_pct": 3327.3,
+        "max_dd_pct": -64.64,
+        "exposure_pct": 51.1,
+        "trades": 53,
+        "fees_aud": 33819.1,
+        "time_in_market_pct": 51.1
+      },
+      "oos_tail": {
+        "final_aud": 19927.0,
+        "profit_aud": 9927.0,
+        "return_pct": 99.27,
+        "max_dd_pct": -28.43,
+        "exposure_pct": 52.1,
+        "trades": 22,
+        "fees_aud": 1853.24,
+        "time_in_market_pct": 52.1
+      },
+      "oos_risk_adjusted": 85.05,
+      "baseline_full": {
+        "final_aud": 689206.64,
+        "profit_aud": 679206.64,
+        "return_pct": 6792.07,
+        "max_dd_pct": -55.06,
+        "exposure_pct": 36.6,
+        "trades": 66,
+        "fees_aud": 127299.88,
+        "time_in_market_pct": 36.6
+      },
+      "baseline_oos": {
+        "final_aud": 14158.98,
+        "profit_aud": 4158.98,
+        "return_pct": 41.59,
+        "max_dd_pct": -42.2,
+        "exposure_pct": 34.5,
+        "trades": 24,
+        "fees_aud": 1773.86,
+        "time_in_market_pct": 34.5
+      },
+      "baseline_oos_risk_adjusted": 20.49,
+      "custom_beats_baseline_oos_ra": true,
+      "buy_hold_oos": {
+        "final_aud": 11162.13,
+        "profit_aud": 1162.13,
+        "return_pct": 11.62,
+        "max_dd_pct": -65.34,
+        "exposure_pct": 100.0,
+        "trades": 1,
+        "fees_aud": 49.75,
+        "time_in_market_pct": 100.0
+      }
+    },
+    "5y": {
+      "full": {
+        "final_aud": 27190.77,
+        "profit_aud": 17190.77,
+        "return_pct": 171.91,
+        "max_dd_pct": -28.43,
+        "exposure_pct": 48.0,
+        "trades": 36,
+        "fees_aud": 3155.87,
+        "time_in_market_pct": 48.0
+      },
+      "is_head": {
+        "final_aud": 27794.73,
+        "profit_aud": 17794.73,
+        "return_pct": 177.95,
+        "max_dd_pct": -28.43,
+        "exposure_pct": 53.0,
+        "trades": 25,
+        "fees_aud": 1664.01,
+        "time_in_market_pct": 53.0
+      },
+      "oos_tail": {
+        "final_aud": 9838.57,
+        "profit_aud": -161.43,
+        "return_pct": -1.61,
+        "max_dd_pct": -24.51,
+        "exposure_pct": 36.3,
+        "trades": 12,
+        "fees_aud": 589.56,
+        "time_in_market_pct": 36.3
+      },
+      "oos_risk_adjusted": -13.87,
+      "baseline_full": {
+        "final_aud": 14743.65,
+        "profit_aud": 4743.65,
+        "return_pct": 47.44,
+        "max_dd_pct": -42.2,
+        "exposure_pct": 31.9,
+        "trades": 38,
+        "fees_aud": 2356.69,
+        "time_in_market_pct": 31.9
+      },
+      "baseline_oos": {
+        "final_aud": 7784.65,
+        "profit_aud": -2215.35,
+        "return_pct": -22.15,
+        "max_dd_pct": -33.65,
+        "exposure_pct": 24.6,
+        "trades": 14,
+        "fees_aud": 574.8,
+        "time_in_market_pct": 24.6
+      },
+      "baseline_oos_risk_adjusted": -38.97,
+      "custom_beats_baseline_oos_ra": true,
+      "buy_hold_oos": {
+        "final_aud": 4526.74,
+        "profit_aud": -5473.26,
+        "return_pct": -54.73,
+        "max_dd_pct": -65.34,
+        "exposure_pct": 100.0,
+        "trades": 1,
+        "fees_aud": 49.75,
+        "time_in_market_pct": 100.0
+      }
+    },
+    "3y": {
+      "full": {
+        "final_aud": 19927.0,
+        "profit_aud": 9927.0,
+        "return_pct": 99.27,
+        "max_dd_pct": -28.43,
+        "exposure_pct": 52.1,
+        "trades": 22,
+        "fees_aud": 1853.24,
+        "time_in_market_pct": 52.1
+      },
+      "is_head": {
+        "final_aud": 19932.28,
+        "profit_aud": 9932.28,
+        "return_pct": 99.32,
+        "max_dd_pct": -28.43,
+        "exposure_pct": 59.1,
+        "trades": 16,
+        "fees_aud": 1279.93,
+        "time_in_market_pct": 59.1
+      },
+      "oos_tail": {
+        "final_aud": 9997.35,
+        "profit_aud": -2.65,
+        "return_pct": -0.03,
+        "max_dd_pct": -13.14,
+        "exposure_pct": 35.9,
+        "trades": 6,
+        "fees_aud": 287.63,
+        "time_in_market_pct": 35.9
+      },
+      "oos_risk_adjusted": -6.6,
+      "baseline_full": {
+        "final_aud": 14158.98,
+        "profit_aud": 4158.98,
+        "return_pct": 41.59,
+        "max_dd_pct": -42.2,
+        "exposure_pct": 34.5,
+        "trades": 24,
+        "fees_aud": 1773.86,
+        "time_in_market_pct": 34.5
+      },
+      "baseline_oos": {
+        "final_aud": 10825.62,
+        "profit_aud": 825.62,
+        "return_pct": 8.26,
+        "max_dd_pct": -7.78,
+        "exposure_pct": 25.2,
+        "trades": 6,
+        "fees_aud": 307.65,
+        "time_in_market_pct": 25.2
+      },
+      "baseline_oos_risk_adjusted": 4.37,
+      "custom_beats_baseline_oos_ra": false,
+      "buy_hold_oos": {
+        "final_aud": 5773.59,
+        "profit_aud": -4226.41,
+        "return_pct": -42.26,
+        "max_dd_pct": -48.81,
+        "exposure_pct": 100.0,
+        "trades": 1,
+        "fees_aud": 49.75,
+        "time_in_market_pct": 100.0
+      }
+    },
+    "1y": {
+      "full": {
+        "final_aud": 9997.35,
+        "profit_aud": -2.65,
+        "return_pct": -0.03,
+        "max_dd_pct": -13.14,
+        "exposure_pct": 32.3,
+        "trades": 6,
+        "fees_aud": 287.63,
+        "time_in_market_pct": 32.3
+      },
+      "is_head": {
+        "final_aud": 10135.54,
+        "profit_aud": 135.54,
+        "return_pct": 1.36,
+        "max_dd_pct": -10.48,
+        "exposure_pct": 19.6,
+        "trades": 5,
+        "fees_aud": 237.39,
+        "time_in_market_pct": 19.6
+      },
+      "oos_tail": {
+        "final_aud": 9925.11,
+        "profit_aud": -74.89,
+        "return_pct": -0.75,
+        "max_dd_pct": -13.14,
+        "exposure_pct": 61.8,
+        "trades": 2,
+        "fees_aud": 99.63,
+        "time_in_market_pct": 61.8
+      },
+      "oos_risk_adjusted": -7.32,
+      "baseline_full": {
+        "final_aud": 9857.48,
+        "profit_aud": -142.52,
+        "return_pct": -1.43,
+        "max_dd_pct": -13.78,
+        "exposure_pct": 24.7,
+        "trades": 8,
+        "fees_aud": 375.65,
+        "time_in_market_pct": 24.7
+      },
+      "baseline_oos": {
+        "final_aud": 9977.88,
+        "profit_aud": -22.12,
+        "return_pct": -0.22,
+        "max_dd_pct": -6.49,
+        "exposure_pct": 31.8,
+        "trades": 4,
+        "fees_aud": 197.68,
+        "time_in_market_pct": 31.8
+      },
+      "baseline_oos_risk_adjusted": -3.47,
+      "custom_beats_baseline_oos_ra": false,
+      "buy_hold_oos": {
+        "final_aud": 6673.9,
+        "profit_aud": -3326.1,
+        "return_pct": -33.26,
+        "max_dd_pct": -47.46,
+        "exposure_pct": 100.0,
+        "trades": 1,
+        "fees_aud": 49.75,
+        "time_in_market_pct": 100.0
+      }
+    }
+  },
+  "oos_summary": {
+    "spans_compared": 4,
+    "custom_beats_baseline_oos_risk_adjusted": 2,
+    "note": "pre-specified falsification rule lives in the strategy docstring; this is the raw OOS evidence, not the verdict"
+  }
+}

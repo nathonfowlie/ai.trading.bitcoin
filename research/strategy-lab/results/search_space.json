@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T07:18:54+00:00",
+  "updated_at": "2026-12-20T07:40:00+00:00",
   "spans": [
     "10y",
     "5y",
@@ -478,8 +478,8 @@
         "note": "8 rules x 4 spans in campaign results"
       },
       "invented_strategies": {
-        "status": "in_progress",
-        "note": "4/5 done - regime_gated_donchian REJECT, momentum_trend_hybrid KEEP, drawdown_scaled_sizing KEEP, calendar_seasonality REJECT (null, 0/4 OOS) (2026-12-20). agent_open queued last. hypothesis-first, custom/ protocol, OOS-judged"
+        "status": "done",
+        "note": "5/5 done - regime_gated_donchian REJECT, momentum_trend_hybrid KEEP, drawdown_scaled_sizing KEEP, calendar_seasonality REJECT (null, 0/4 OOS), asymmetric_trend_exit REJECT (2/4 OOS; best raw 10y invented performer, 710,742 AUD) (2026-12-20). Exhaustion criterion '>=5 invented strategies with OOS verdicts' met. hypothesis-first, custom/ protocol, OOS-judged"
       },
       "final_identification": {
         "status": "pending",
@@ -537,8 +537,16 @@
       },
       {
         "id": "agent_open",
-        "status": "queued",
-        "hypothesis": "The agent may add its own hypothesis-driven strategies here (append with id/status/hypothesis), following custom/README.md."
+        "filled_by": "asymmetric_trend_exit",
+        "status": "done",
+        "hypothesis": "Agent-invented #5 (fills the open slot): symmetric channel Donchian (55-in/20-out) gives back profits in chop - the fast 20d-low exit fires on noise inside an intact uptrend at ~1% round-trip fee cost. Asymmetric design - enter EARLY on a 20-day-high breakout (only when close >= SMA100), exit LATE on a slow trend break (close < SMA100), hold through pullbacks - should cut turnover/fee drag and whipsaw losses while keeping bull-market upside.",
+        "result": {
+          "verdict": "reject",
+          "evaluated_at": "2026-12-20T07:32:15+00:00",
+          "results_file": "results/custom/asymmetric_trend_exit.json",
+          "oos_risk_adjusted_wins_vs_baseline": "2/4",
+          "summary": "Beats donchian_55_20 on OOS risk-adjusted score in only 2/4 spans - fails the pre-specified >=3/4 rule. 10y tail (strict test, B&H +11.6%): +99.3% (RA 85.05, maxDD -28.4%, exposure 52.1%, 22 trades) vs baseline RA 20.49 - the widest 10y-tail win of any custom so far, non-vacuous. 5y tail: -1.6% (RA -13.9) vs baseline -39.0 - capital preservation on a bear tail (B&H -54.7%), not alpha. 3y/1y tails LOSE: the slow SMA100 exit holds through the 2026 grind lower (maxDD -13.1% vs baseline -7.8%/-6.5%; RA -6.6/-7.3 vs +4.4/-3.5). In-sample 10y only marginal over baseline (7,007% vs 6,792%) - the edge lived in the OOS 10y tail, but the two most recent tails veto the mechanism. Highest raw 10y figure any invented strategy posted (710,742 AUD) - rejected anyway; leaderboard != evidence. Not a walk-forward candidate."
+        }
       }
     ],
     "exhaustion_criteria": [
