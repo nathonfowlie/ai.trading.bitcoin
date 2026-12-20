@@ -476,3 +476,40 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
   the in-sample head (2021-22); the recent (OOS) regime has little of it, so
   the gate has nothing left to filter. Not a default-strategy candidate.
   Ledger queue: 1/5 done.
+
+### 2026-12-20 — Custom #2: momentum_trend_hybrid (invented, KEEP)
+
+- **Run:** evaluated `2026-12-20T06:50Z` · `eval_custom.py` (4 spans +
+  70/30 OOS split vs baseline `tsmom_252`) · same frozen data
+  (2016-12-20..2026-12-20, 3,652 bars, fetched 2026-12-20T01:53Z). No data
+  refresh; no `campaign.py` re-run this tick (`history.jsonl` untouched —
+  the custom module is auto-discovered by the next full campaign).
+- **Hypothesis (pre-specified in the ledger queue BEFORE running):**
+  tsmom_252 whipsaws in range-bound markets; requiring close > SMA100 in
+  addition to the 12-month momentum condition should cut whipsaw trades and
+  drawdowns without giving up bull-market exposure. Falsifier (written
+  before any result): reject unless the hybrid beats `tsmom_252` on OOS
+  risk-adjusted score in ≥3 of the 4 spans; flat-position OOS "wins" don't
+  count.
+- **Implementation:** `custom/momentum_trend_hybrid.py` (causal, long-only,
+  weights {0,1}; both legs must agree; no state). Full numbers:
+  `results/custom/momentum_trend_hybrid.json`. Exposure verified on every
+  OOS tail (46.2% / 22.1% / 8.8% / 26.4%) — no vacuous flat wins.
+- **Results (OOS = untouched 30% tail, fresh 10k, same frozen model):**
+  - 10y tail (strict test — B&H +11.6%): hybrid **+50.0%** (RA 30.9,
+    maxDD −38.3%) vs baseline +36.6% (RA 10.2, maxDD −52.8%). Real
+    outperformance, not just bear-tail preservation.
+  - 5y tail: hybrid −19.1% (RA −34.6) vs baseline −44.6% (RA −71.0);
+    B&H −54.7%. 3y tail: −9.4% (RA −14.4) vs −21.9% (RA −32.9); B&H
+    −42.3%. 1y tail: −9.4% vs −21.9%; B&H −33.3%. These wins are capital
+    preservation on bear tails, not alpha.
+  - Full-span: the gate gives up upside (10y full +1,148% vs baseline
+    +1,456%; 5y +109% vs +133%) for shallower drawdowns (10y maxDD −65.7%
+    vs −71.1%; 5y −38.3% vs −52.8%).
+  - OOS risk-adjusted wins vs baseline: **4/4**.
+- **Verdict:** **KEEP** — passes the pre-specified ≥3/4 rule with
+  non-vacuous exposure. First custom strategy to survive OOS; becomes a
+  candidate for the final walk-forward phase. Caveats: only the 10y tail is
+  a strict alpha test; the 3y-tail win leans on 8.8% exposure (mostly
+  cash); selection across the 5-item queue is still in play — the walk-
+  forward phase is the arbiter, not this verdict. Ledger queue: 2/5 done.

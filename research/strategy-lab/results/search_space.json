@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T06:39:52+00:00",
+  "updated_at": "2026-12-20T06:50:00+00:00",
   "spans": [
     "10y",
     "5y",
@@ -479,7 +479,7 @@
       },
       "invented_strategies": {
         "status": "in_progress",
-        "note": "1/5 done - regime_gated_donchian REJECT (2026-12-20). hypothesis-first, custom/ protocol, OOS-judged"
+        "note": "2/5 done - regime_gated_donchian REJECT, momentum_trend_hybrid KEEP (2026-12-20). hypothesis-first, custom/ protocol, OOS-judged"
       },
       "final_identification": {
         "status": "pending",
@@ -501,8 +501,15 @@
       },
       {
         "id": "momentum_trend_hybrid",
-        "status": "queued",
-        "hypothesis": "Time-series momentum (tsmom_252) whipsaws in range-bound markets; gating it with an sma100 trend filter should cut drawdowns without giving up bull-market exposure."
+        "status": "done",
+        "hypothesis": "Time-series momentum (tsmom_252) whipsaws in range-bound markets; gating it with an sma100 trend filter should cut drawdowns without giving up bull-market exposure.",
+        "result": {
+          "verdict": "keep",
+          "evaluated_at": "2026-12-20T06:50:00+00:00",
+          "results_file": "results/custom/momentum_trend_hybrid.json",
+          "oos_risk_adjusted_wins_vs_baseline": "4/4",
+          "summary": "Passes the pre-specified >=3/4 OOS rule vs tsmom_252. 10y OOS tail (strict test, B&H +11.6%): hybrid +50.0% (RA 30.9, maxDD -38.3%, exposure 46.2%) vs baseline +36.6% (RA 10.2). 5y/3y/1y tails: wins are capital preservation on bear tails (hybrid -19.1%/-9.4%/-9.4% vs baseline -44.6%/-21.9%/-21.9%, B&H -54.7%/-42.3%/-33.3%), not alpha; 3y-tail exposure only 8.8%. Gate gives up full-span upside (10y full 1,148% vs baseline 1,456%) for shallower DD. First custom strategy to survive OOS; candidate for the final walk-forward phase."
+        }
       },
       {
         "id": "drawdown_scaled_sizing",
