@@ -61,6 +61,24 @@ def test_position_limit_allows_sell(risk):
     assert decision.allowed
 
 
+def test_order_size_cap_does_not_block_exits(risk):
+    # Regression (defect 2): max_order_size_aud caps exposure-increasing
+    # orders only.  0.02 BTC * 50,000 = 1,000 AUD — double the 500 AUD cap —
+    # must still be allowed, or the bot can never exit a position that grew
+    # past the cap (the observed death-cross lockup).
+    decision = risk.check(Order(side="sell", quantity_btc=0.02), make_state())
+    assert decision.allowed
+
+
+def test_halt_rejects_sells_too(risk):
+    # The daily-loss halt rejects *everything* once tripped — closing sells
+    # included (they are only exempt from the order-size cap, not the halt).
+    state = make_state(realised_loss_today_aud=999.0)
+    decision = risk.check(Order(side="sell", quantity_btc=0.02), state)
+    assert not decision.allowed
+    assert "halted" in decision.reason
+
+
 def test_open_orders_cap_blocks(risk):
     state = make_state(open_orders=10)
     decision = risk.check(Order(side="buy", amount_aud=100.0), state)

@@ -89,6 +89,56 @@ def test_backtest_replays_fixture_offline(workdir, capsys):
     assert not (workdir / "state").exists()
 
 
+def test_backtest_daily_feed_dca_buys_once_per_day(workdir, make_daily_feed, capsys):
+    """Defect 1 acceptance: a daily-timestamp backtest yields one DCA buy/day.
+
+    Feeds 30 daily candles through ``bot backtest`` with a DCA strategy on an
+    86400s interval; the backtest journal must show exactly 30 fills, one per
+    feed day (not the single fill the old wall-clock behaviour produced).
+    """
+    days = 30
+    feed_path = make_daily_feed([70_000.0] * days)
+
+    config = workdir / "daily.toml"
+    config.write_text(
+        "\n".join(
+            [
+                "[feed]",
+                'source = "sample"',
+                f'sample_path = "{feed_path.as_posix()}"',
+                "",
+                "[strategy]",
+                'type = "dca"',
+                "",
+                "[strategy.params]",
+                "amount_aud = 100.0",
+                "interval_seconds = 86400",
+                "",
+                "[paper]",
+                "initial_cash_aud = 100000.0",
+                'state_file = "state/portfolio.json"',
+                "",
+                "[journal]",
+                'file = "journal/events.jsonl"',
+                "",
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    code = main(["backtest", "--config", str(config)])
+    assert code == 0
+
+    events = [
+        json.loads(line)
+        for line in (workdir / "backtest" / "journal.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
+    fills = [e for e in events if e["event"] == "order_filled"]
+    assert len(fills) == days  # one buy per feed day
+    fill_days = {f["fill"]["timestamp"][:10] for f in fills}
+    assert len(fill_days) == days  # distinct days, not one day repeated
+
+
 def test_bad_config_exits_with_config_error(workdir, capsys):
     bad = workdir / "bad.toml"
     bad.write_text("[feed]\nsource = \"nope\"\n", encoding="utf-8")

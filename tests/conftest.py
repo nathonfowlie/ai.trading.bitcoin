@@ -96,3 +96,47 @@ def make_market(last_price: float, timestamp: datetime | None = None) -> MarketD
         ask=None,
         source="test",
     )
+
+
+def write_daily_feed(tmp_path, prices, start: datetime | None = None):
+    """Write a synthetic one-tick-per-day fixture; return its path.
+
+    Used to replay backtest-style daily candles (regression tests for
+    feed-time scheduling and daily-loss state).  Clearly labelled
+    synthetic, like the bundled fixture.
+    """
+    import json
+    from datetime import timedelta
+
+    day = start or datetime(2026, 1, 5, tzinfo=timezone.utc)
+    ticks = []
+    for price in prices:
+        ticks.append(
+            {
+                "timestamp": day.isoformat(),
+                "primary": "Xbt",
+                "secondary": "Aud",
+                "last_price": price,
+                "bid": price,
+                "ask": price,
+                "volume_24h": 10.0,
+            }
+        )
+        day += timedelta(days=1)
+    path = tmp_path / "daily_feed.json"
+    payload = {
+        "note": "Synthetic daily fixture for tests. NOT a record of real trades.",
+        "ticks": ticks,
+    }
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    return path
+
+
+@pytest.fixture
+def make_daily_feed(tmp_path):
+    """Factory fixture bound to tmp_path: see :func:`write_daily_feed`."""
+
+    def _make(prices, start=None):
+        return write_daily_feed(tmp_path, prices, start)
+
+    return _make
