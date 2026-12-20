@@ -101,7 +101,12 @@ immediately). Two modes:
   DCA-variants experiment's winner: it beat fixed DCA in 11 of 11 start-date
   windows over ten years). The **first buy is exactly `amount_aud`** (the
   mean of one weight is that weight — journalled as `weight 1.00x mean`),
-  and a constant price reproduces fixed mode exactly. Buys only; never sells.
+  and a constant price reproduces fixed mode exactly.
+- Implementation notes: the spend is rounded to 2 decimal places; a
+  non-positive price or a spend that rounds to 0.00 AUD is **skipped and
+  logged** (no order emitted); the strategy only scales `amount_aud` — fees
+  stay with the paper engine, and the risk caps still apply to every buy.
+- Buys only; never sells.
 
 ### `sma_cross` — moving-average crossover (demo)
 
@@ -158,7 +163,13 @@ tests/
   channels/SMA rebuild from scratch (the paper portfolio, however, does
   persist).
 - **Instant fills only.** No partial fills, no order book depth, no slippage
-  model beyond the fixed fee; fills happen at `last`/`bid`/`ask`.
+  or spread model, and no tax modelling — fills happen at `last`/`bid`/`ask`
+  minus the configured fee rate; CGT consequences are the owner's problem
+  (the export is a record-keeping aid).
+- **Backtest journals append per base dir.** `bot backtest` always starts
+  from a fresh broker but appends to `<base_dir>/backtest/journal.jsonl` —
+  use a fresh base dir per run if you want isolated journals (the e2e suite
+  does exactly that via temp dirs).
 - **Single symbol, single strategy per process** (BTC/AUD via Independent
   Reserve's `Xbt`/`Aud` codes).
 - **Sample feed is synthetic.** Backtests on it validate the machinery, not

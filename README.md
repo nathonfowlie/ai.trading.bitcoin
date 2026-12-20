@@ -1,8 +1,12 @@
 # bitcoin-trading-bot
 
+
+
 A Python bitcoin (XBT-AUD) trading bot built for solo use in Australia.
 
 **v1: paper trading only** — simulated orders against live Independent Reserve market data, with risk limits, a full trade journal and ATO-ready record exports. No real orders, no exchange API keys, no money moves.
+
+**Docs:** [User guide](docs/user-guide.md) · [Technical guide](docs/technical.md) · [Research & replication files](research/README.md)
 
 ---
 
@@ -31,7 +35,7 @@ Live order placement is a later milestone: see [`bot/live.py`](bot/live.py), a c
 
 ## How to run
 
-Requires **Python 3.11+** on Windows (or any OS). The only external dependency is `requests`.
+Requires **Python 3.11+** on Windows (or any OS). The only external dependency is `requests`. Full walkthrough in the [user guide](docs/user-guide.md).
 
 ```powershell
 # 1. Install (editable) — installs the bot and its dependencies
@@ -63,7 +67,17 @@ A `bot` console script is also installed (`bot run --config config.toml --once`)
 python -m pytest
 ```
 
-129 tests, no network access — the live feed is exercised through injected fake HTTP sessions and the offline paths use the bundled fixture.
+132 tests, no network access — the live feed is exercised through injected fake HTTP sessions and the offline paths use the bundled fixture. Layout:
+
+```
+tests/
+  conftest.py      shared fixtures (applies to every subdirectory)
+  unit/            per-module tests (106)
+  integration/     cli + paper + engine wiring (17)
+  regression/      the 6 tests pinning the two fixed defects (feed-time clock, order-cap spares exits)
+  e2e/             3 BDD scenarios through the real pipeline (config → feed → strategy → engine → journal → ATO export)
+                   on the bundled sample feed, via a dependency-free Given/When/Then harness (tests/e2e/bdd.py)
+```
 
 ## Configuration
 
@@ -124,10 +138,21 @@ bot/
   engine.py     Wires feed → strategy → risk → broker → journal; fallback logic
   cli.py        run / export / backtest commands
   timeutil.py   UTC + Australia/Sydney conversion (stdlib only, DST-rule fallback)
+  data/
+    sample_feed.json   Bundled synthetic 600-tick fixture (offline runs, tests, CI)
+docs/
+  user-guide.md        Owner-facing: compliance, install, config, run/backtest/export, safety
+  technical.md         Architecture, tick flow, strategy reference, test layout, decisions, limitations
+research/
+  strategy-report.md   The reviewed research report (verbatim)
+  strategies-experiment/   Harness scripts + frozen data + results (replication files)
+  README.md            Path note, replication instructions, model assumptions, caveats
 scripts/
-  make_sample_feed.py   Regenerates the deterministic synthetic fixture (bot/data/sample_feed.json)
-config.example.toml     Commented example configuration
-tests/                  129 tests; none touch the network
+  make_sample_feed.py  Regenerates the deterministic synthetic fixture
+.github/
+  workflows/ci.yml     GitHub Actions: pytest on Python 3.11/3.12/3.13, offline
+config.example.toml    Commented example configuration
+tests/                 132 tests (unit / integration / regression / e2e); none touch the network
 ```
 
 The bundled sample feed is **synthetic** (clearly labelled in the fixture) — it is not a record of real Independent Reserve trades. It exists so the bot runs, demos and tests with zero network access.
