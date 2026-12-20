@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""Generate results/dashboard.html — the filterable top-10 dashboard.
+
+Reads results/campaign.json (the authoritative ranking source) and writes a
+self-contained HTML file: no external dependencies, works offline. GitHub
+renders REPORT.md tables as plain text, so the *filterable* top-10 view with
+colour-coded status lozenges lives here; the report links to it.
+
+Features:
+  - span filter (All / 10y / 5y / 3y / 1y), family filter, name search
+  - sortable columns; default rank = final AUD within the selected span
+  - buy & hold is IN the ranking pool (badged as the benchmark)
+  - green ▲ / red ▼ status lozenges on final value, return and worst fall
+
+Usage:  python make_dashboard.py            (from research/strategy-lab)
+Regenerate whenever campaign.json changes.
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SRC = HERE / "results" / "campaign.json"
+OUT = HERE / "results" / "dashboard.html"
+START_AUD = 10_000.0
+
+FAMILY_PREFIXES = [
+    ("bollinger_rev", "Bollinger mean reversion"),
+    ("const_mix", "Constant-mix rebalancing"),
+    ("donchian", "Donchian channel breakout"),
+    ("golden_cross", "Golden cross"),
+    ("kama_filter", "KAMA filter"),
+    ("macd_cross", "MACD cross"),
+    ("rsi_meanrev", "RSI mean reversion"),
+    ("sma100_filter", "SMA-100 trend filter"),
+    ("sma200_filter", "SMA-200 trend filter"),
+    ("sma_cross", "SMA cross"),
+    ("supertrend", "Supertrend"),
+    ("trailing_stop", "Trailing stop"),
+    ("tsmom", "Time-series momentum"),
+    ("vol_target", "Volatility targeting"),
+]
+
+SPAN_LABELS = {"10y": "10 years", "5y": "5 years", "3y": "3 years", "1y": "1 year"}
+
+
+def family_of(name: str) -> str:
+    if name == "buy_hold":
+        return "Buy & hold"
+    for prefix, label in FAMILY_PREFIXES:
+        if name.startswith(prefix):
+            return label
+    return "Other"
+
+
+def build_rows(doc: dict) -> list[dict]:
+    rows = []
+    for span, entries in doc["spans"].items():
+        for name, m in entries.items():
+            rows.append({
+                "strategy": name,
+                "family": family_of(name),
+                "span": span,
+                "final": round(m["final_aud"], 2),
+                "ret": round(m["return_pct"], 1),
+                "dd": round(m["max_dd_pct"], 1),
+                "expo": round(m["exposure_pct"], 1),
+                "trades": int(m["trades"]),
+                "fees": round(m["fees_aud"], 2),
+                "bench": name == "buy_hold",
+            })
+    return rows
+
+
+HTML = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC-AUD Strategy Lab — Top 10 Dashboard</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --border: #d1d9e0;
+    --card: #f6f8fa; --accent: #0969da;
+    --up-bg: #dafbe1; --up-fg: #0a7a3d; --down-bg: #ffebe9; --down-fg: #c0392b;
+    --flat-bg: #eaeef2; --flat-fg: #59636e; --bench-bg: #fff4d6; --bench-fg: #7a5b00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --border: #3d444d;
+      --card: #151b23; --accent: #4493f8;
+      --up-bg: #12261a; --up-fg: #3fb950; --down-bg: #2d1214; --down-fg: #f85149;
+      --flat-bg: #21262d; --flat-fg: #9198a1; --bench-bg: #2d2405; --bench-fg: #d29900;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px; background: var(--bg); color: var(--fg);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--fg);
+    padding: 5px 12px; border-radius: 999px; cursor: pointer; font: inherit;
+  }
+  .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  select, input[type="search"] {
+    border: 1px solid var(--border); background: var(--card); color: var(--fg);
+    padding: 5px 10px; border-radius: 6px; font: inherit;
+  }
+  input[type="search"] { min-width: 200px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2),
+  th:nth-child(3), td:nth-child(3), th:nth-child(4), td:nth-child(4) { text-align: left; }
+  th { cursor: pointer; user-select: none; color: var(--muted); font-weight: 600; }
+  th:hover { color: var(--accent); }
+  th .arrow { font-size: 10px; }
+  tbody tr:hover { background: var(--card); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px; padding: 1px 9px;
+    border-radius: 999px; font-weight: 600; font-size: 12.5px;
+  }
+  .pill.up { background: var(--up-bg); color: var(--up-fg); }
+  .pill.down { background: var(--down-bg); color: var(--down-fg); }
+  .pill.flat { background: var(--flat-bg); color: var(--flat-fg); }
+  .badge {
+    display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px;
+    font-size: 11px; font-weight: 600; background: var(--bench-bg); color: var(--bench-fg);
+  }
+  .muted { color: var(--muted); }
+  .notes { margin-top: 18px; padding: 12px 16px; background: var(--card);
+           border: 1px solid var(--border); border-radius: 8px; color: var(--muted); font-size: 12.5px; }
+  .notes p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>BTC-AUD Strategy Lab — top 10 results</h1>
+  <p class="sub">Paper-trading backtest · 10,000 AUD start · 0.5% fee per side · long-only · daily closes ·
+  buy &amp; hold is included in the ranking pool. Generated __GENERATED__ from <code>results/campaign.json</code>.</p>
+
+  <div class="controls">
+    <span id="spanBtns"></span>
+    <select id="familySel" title="Filter by family"></select>
+    <input type="search" id="q" placeholder="Search strategy…">
+  </div>
+  <p class="count" id="count"></p>
+
+  <table id="tbl">
+    <thead>
+      <tr>
+        <th data-key="rank">#</th>
+        <th data-key="strategy">Strategy</th>
+        <th data-key="span">Span</th>
+        <th data-key="final" class="sorted">Final value (AUD) <span class="arrow">▼</span></th>
+        <th data-key="ret">Return</th>
+        <th data-key="dd">Worst fall from peak</th>
+        <th data-key="expo">Time in market</th>
+        <th data-key="trades">Trades</th>
+        <th data-key="fees">Fees paid (AUD)</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="notes">
+    <p><strong>Reading the lozenges:</strong> 🟢 ▲ = gain, 🔴 ▼ = loss, on final value (vs the 10,000 AUD
+    start), return, and worst fall from peak (always a loss figure).</p>
+    <p><strong>Model (fixed):</strong> 10,000 AUD start · 0.5% fee per side (Independent Reserve base tier) ·
+    same-day close fills · long-only · no leverage · no slippage or spread modelled · paper trading only —
+    nothing here can place a real order.</p>
+    <p><strong>Data:</strong> __DATA_RANGE__ daily BTC-AUD bars (__N_DAYS__ days), fetched __FETCHED__.</p>
+    <p>Ranking is by final AUD within the selected span. The "All spans" view ranks every result
+    (strategy × span) together — its top 10 is necessarily dominated by the longest window.
+    Exports are a record-keeping aid, not tax or financial advice.</p>
+  </div>
+</div>
+
+<script>
+const DATA = __DATA__;
+const SPANS = ["10y", "5y", "3y", "1y"];
+const SPAN_LABELS = __SPAN_LABELS__;
+const START = 10000;
+
+let state = { span: "all", family: "all", q: "", sortKey: "final", sortDir: -1 };
+
+// rank by final AUD within the current span filter (independent of sort column)
+function rankMap(span) {
+  const rows = DATA.filter(r => span === "all" || r.span === span)
+                   .slice().sort((a, b) => b.final - a.final);
+  const m = new Map();
+  rows.forEach((r, i) => m.set(r.strategy + "|" + r.span, i + 1));
+  return m;
+}
+
+const fmtAud = v => Math.round(v).toLocaleString("en-AU");
+const fmtPct = v => (v > 0 ? "+" : v < 0 ? "\\u2212" : "") + Math.abs(v).toFixed(1) + "%";
+
+function pill(kind, v) {
+  if (kind === "aud") {
+    const up = v >= START;
+    return `<span class="pill ${up ? "up" : "down"}">${up ? "▲" : "▼"} ${fmtAud(v)}</span>`;
+  }
+  if (kind === "dd") {
+    if (v === 0) return `<span class="pill flat">—</span>`;
+    return `<span class="pill down">▼ ${Math.abs(v).toFixed(1)}%</span>`;
+  }
+  const cls = v > 0 ? "up" : v < 0 ? "down" : "flat";
+  const arrow = v > 0 ? "▲" : v < 0 ? "▼" : "";
+  return `<span class="pill ${cls}">${arrow ? arrow + " " : ""}${fmtPct(v)}</span>`;
+}
+
+function visibleRows() {
+  const q = state.q.trim().toLowerCase();
+  return DATA.filter(r =>
+    (state.span === "all" || r.span === state.span) &&
+    (state.family === "all" || r.family === state.family) &&
+    (!q || r.strategy.toLowerCase().includes(q) || r.family.toLowerCase().includes(q)));
+}
+
+function render() {
+  const ranks = rankMap(state.span);
+  let rows = visibleRows();
+  const total = rows.length;
+  const k = state.sortKey, dir = state.sortDir;
+  rows.sort((a, b) => {
+    let va, vb;
+    if (k === "rank") { va = ranks.get(a.strategy + "|" + a.span); vb = ranks.get(b.strategy + "|" + b.span); }
+    else if (k === "strategy") { return dir * a.strategy.localeCompare(b.strategy); }
+    else if (k === "span") { va = SPANS.indexOf(a.span); vb = SPANS.indexOf(b.span); }
+    else { va = a[k]; vb = b[k]; }
+    return dir * (va - vb);
+  });
+  const top = rows.slice(0, 10);
+
+  document.getElementById("count").textContent =
+    `Showing top ${Math.min(10, total)} of ${total} result${total === 1 ? "" : "s"}` +
+    (state.span === "all" ? " (all spans combined)" : " — " + SPAN_LABELS[state.span]) +
+    (total > 10 ? ". Switch span or search to see the rest." : ".");
+
+  document.getElementById("tbody").innerHTML = top.map(r => {
+    const rank = ranks.get(r.strategy + "|" + r.span);
+    const bench = r.bench ? `<span class="badge">benchmark</span>` : "";
+    return `<tr>
+      <td class="muted">${rank}</td>
+      <td><code>${r.strategy}</code>${bench}<br><span class="muted" style="font-size:11px">${r.family}</span></td>
+      <td>${SPAN_LABELS[r.span]}</td>
+      <td>${pill("aud", r.final)}</td>
+      <td>${pill("ret", r.ret)}</td>
+      <td>${pill("dd", r.dd)}</td>
+      <td class="muted">${r.expo.toFixed(1)}%</td>
+      <td class="muted">${r.trades.toLocaleString("en-AU")}</td>
+      <td class="muted">${fmtAud(r.fees)}</td>
+    </tr>`;
+  }).join("");
+
+  document.querySelectorAll("th").forEach(th => {
+    const on = th.dataset.key === state.sortKey;
+    th.querySelector(".arrow")?.remove();
+    if (on) th.insertAdjacentHTML("beforeend",
+      ` <span class="arrow">${state.sortDir === -1 ? "▼" : "▲"}</span>`);
+  });
+}
+
+function initControls() {
+  const spanBox = document.getElementById("spanBtns");
+  const opts = [["all", "All spans"], ...SPANS.map(s => [s, SPAN_LABELS[s]])];
+  spanBox.innerHTML = opts.map(([v, l]) =>
+    `<button class="btn${state.span === v ? " active" : ""}" data-span="${v}">${l}</button>`).join(" ");
+  spanBox.querySelectorAll("button").forEach(b => b.onclick = () => {
+    state.span = b.dataset.span;
+    spanBox.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+    render();
+  });
+
+  const fams = [...new Set(DATA.map(r => r.family))].sort();
+  const sel = document.getElementById("familySel");
+  sel.innerHTML = `<option value="all">All families</option>` +
+    fams.map(f => `<option value="${f}">${f}</option>`).join("");
+  sel.onchange = () => { state.family = sel.value; render(); };
+
+  document.getElementById("q").oninput = e => { state.q = e.target.value; render(); };
+
+  document.querySelectorAll("th").forEach(th => th.onclick = () => {
+    const k = th.dataset.key;
+    if (state.sortKey === k) state.sortDir *= -1;
+    else { state.sortKey = k; state.sortDir = (k === "strategy" || k === "span") ? 1 : -1; }
+    render();
+  });
+}
+
+initControls();
+render();
+</script>
+</body>
+</html>
+"""
+
+
+def generated_stamp() -> str:
+    """Sydney-local stamp; falls back to host local time when tzdata is absent."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("Australia/Sydney")).strftime("%Y-%m-%d %H:%M %Z")
+    except Exception:
+        return datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z (UTC%z)")
+
+
+def main() -> None:
+    doc = json.loads(SRC.read_text(encoding="utf-8"))
+    meta = doc.get("meta", {})
+    rows = build_rows(doc)
+
+    generated = generated_stamp()
+    fetched = str(meta.get("data_fetched_at", "?"))
+    data_range = meta.get("data_range", ["?", "?"])
+
+    html = (HTML
+            .replace("__DATA__", json.dumps(rows, separators=(",", ":")))
+            .replace("__SPAN_LABELS__", json.dumps(SPAN_LABELS))
+            .replace("__GENERATED__", generated)
+            .replace("__DATA_RANGE__", f"{data_range[0]} .. {data_range[1]}")
+            .replace("__N_DAYS__", str(meta.get("n_days", "?")))
+            .replace("__FETCHED__", fetched))
+    OUT.write_text(html, encoding="utf-8")
+
+    # verification summary
+    print(f"wrote {OUT} ({OUT.stat().st_size:,} bytes)")
+    print(f"rows: {len(rows)} ({len(rows) // 4} strategies x 4 spans)")
+    overall = sorted(rows, key=lambda r: -r["final"])[:10]
+    print("overall top 10 (all spans, by final AUD):")
+    for i, r in enumerate(overall, 1):
+        tag = "  <-- BENCHMARK" if r["bench"] else ""
+        print(f"  {i:>2} {r['strategy']:<22} {r['span']:>3} {r['final']:>12,.0f}{tag}")
+    bh = [r for r in rows if r["bench"]]
+    print("buy & hold ranks:", {r["span"]: rank_of(rows, r) for r in bh})
+
+
+def rank_of(rows: list, r: dict) -> int:
+    same = sorted((x for x in rows if x["span"] == r["span"]), key=lambda x: -x["final"])
+    return [i + 1 for i, x in enumerate(same) if x["strategy"] == r["strategy"]][0]
+
+
+if __name__ == "__main__":
+    main()

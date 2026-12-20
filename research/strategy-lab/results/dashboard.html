@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC-AUD Strategy Lab — Top 10 Dashboard</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --border: #d1d9e0;
+    --card: #f6f8fa; --accent: #0969da;
+    --up-bg: #dafbe1; --up-fg: #0a7a3d; --down-bg: #ffebe9; --down-fg: #c0392b;
+    --flat-bg: #eaeef2; --flat-fg: #59636e; --bench-bg: #fff4d6; --bench-fg: #7a5b00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --border: #3d444d;
+      --card: #151b23; --accent: #4493f8;
+      --up-bg: #12261a; --up-fg: #3fb950; --down-bg: #2d1214; --down-fg: #f85149;
+      --flat-bg: #21262d; --flat-fg: #9198a1; --bench-bg: #2d2405; --bench-fg: #d29900;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px; background: var(--bg); color: var(--fg);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--fg);
+    padding: 5px 12px; border-radius: 999px; cursor: pointer; font: inherit;
+  }
+  .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  select, input[type="search"] {
+    border: 1px solid var(--border); background: var(--card); color: var(--fg);
+    padding: 5px 10px; border-radius: 6px; font: inherit;
+  }
+  input[type="search"] { min-width: 200px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2),
+  th:nth-child(3), td:nth-child(3), th:nth-child(4), td:nth-child(4) { text-align: left; }
+  th { cursor: pointer; user-select: none; color: var(--muted); font-weight: 600; }
+  th:hover { color: var(--accent); }
+  th .arrow { font-size: 10px; }
+  tbody tr:hover { background: var(--card); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px; padding: 1px 9px;
+    border-radius: 999px; font-weight: 600; font-size: 12.5px;
+  }
+  .pill.up { background: var(--up-bg); color: var(--up-fg); }
+  .pill.down { background: var(--down-bg); color: var(--down-fg); }
+  .pill.flat { background: var(--flat-bg); color: var(--flat-fg); }
+  .badge {
+    display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px;
+    font-size: 11px; font-weight: 600; background: var(--bench-bg); color: var(--bench-fg);
+  }
+  .muted { color: var(--muted); }
+  .notes { margin-top: 18px; padding: 12px 16px; background: var(--card);
+           border: 1px solid var(--border); border-radius: 8px; color: var(--muted); font-size: 12.5px; }
+  .notes p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>BTC-AUD Strategy Lab — top 10 results</h1>
+  <p class="sub">Paper-trading backtest · 10,000 AUD start · 0.5% fee per side · long-only · daily closes ·
+  buy &amp; hold is included in the ranking pool. Generated 2026-12-20 21:34 AUS Eastern Summer Time (UTC+1100) from <code>results/campaign.json</code>.</p>
+
+  <div class="controls">
+    <span id="spanBtns"></span>
+    <select id="familySel" title="Filter by family"></select>
+    <input type="search" id="q" placeholder="Search strategy…">
+  </div>
+  <p class="count" id="count"></p>
+
+  <table id="tbl">
+    <thead>
+      <tr>
+        <th data-key="rank">#</th>
+        <th data-key="strategy">Strategy</th>
+        <th data-key="span">Span</th>
+        <th data-key="final" class="sorted">Final value (AUD) <span class="arrow">▼</span></th>
+        <th data-key="ret">Return</th>
+        <th data-key="dd">Worst fall from peak</th>
+        <th data-key="expo">Time in market</th>
+        <th data-key="trades">Trades</th>
+        <th data-key="fees">Fees paid (AUD)</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="notes">
+    <p><strong>Reading the lozenges:</strong> 🟢 ▲ = gain, 🔴 ▼ = loss, on final value (vs the 10,000 AUD
+    start), return, and worst fall from peak (always a loss figure).</p>
+    <p><strong>Model (fixed):</strong> 10,000 AUD start · 0.5% fee per side (Independent Reserve base tier) ·
+    same-day close fills · long-only · no leverage · no slippage or spread modelled · paper trading only —
+    nothing here can place a real order.</p>
+    <p><strong>Data:</strong> 2016-12-20 .. 2026-12-20 daily BTC-AUD bars (3652 days), fetched 2026-12-20T01:53:48.153673+00:00.</p>
+    <p>Ranking is by final AUD within the selected span. The "All spans" view ranks every result
+    (strategy × span) together — its top 10 is necessarily dominated by the longest window.
+    Exports are a record-keeping aid, not tax or financial advice.</p>
+  </div>
+</div>
+
+<script>
+const DATA = [{"strategy":"buy_hold","family":"Buy & hold","span":"10y","final":655779.77,"ret":6457.8,"dd":-82.3,"expo":100.0,"trades":1,"fees":49.75,"bench":true},{"strategy":"sma200_filter","family":"SMA-200 trend filter","span":"10y","final":235445.33,"ret":2254.4,"dd":-70.2,"expo":53.8,"trades":70,"fees":50449.04,"bench":false},{"strategy":"tsmom_252","family":"Time-series momentum","span":"10y","final":155613.7,"ret":1456.1,"dd":-71.1,"expo":63.1,"trades":52,"fees":25341.14,"bench":false},{"strategy":"donchian_55_20","family":"Donchian channel breakout","span":"10y","final":689206.64,"ret":6792.1,"dd":-55.1,"expo":36.6,"trades":66,"fees":127299.88,"bench":false},{"strategy":"sma_cross_10_30","family":"SMA cross","span":"10y","final":707795.6,"ret":6978.0,"dd":-57.8,"expo":53.1,"trades":128,"fees":313607.82,"bench":false},{"strategy":"golden_cross_50_200","family":"Golden cross","span":"10y","final":50255.92,"ret":402.6,"dd":-61.8,"expo":46.5,"trades":18,"fees":4213.26,"bench":false},{"strategy":"rsi_meanrev_14","family":"RSI mean reversion","span":"10y","final":14631.09,"ret":46.3,"dd":-54.8,"expo":15.6,"trades":45,"fees":4894.25,"bench":false},{"strategy":"bollinger_rev_20_2","family":"Bollinger mean reversion","span":"10y","final":2939.63,"ret":-70.6,"dd":-81.9,"expo":25.7,"trades":117,"fees":3377.7,"bench":false},{"strategy":"macd_cross_12_26_9","family":"MACD cross","span":"10y","final":320102.34,"ret":3101.0,"dd":-56.1,"expo":51.1,"trades":253,"fees":263445.98,"bench":false},{"strategy":"trailing_stop_20","family":"Trailing stop","span":"10y","final":11113.29,"ret":11.1,"dd":-22.3,"expo":0.5,"trades":2,"fees":105.6,"bench":false},{"strategy":"const_mix_50","family":"Constant-mix rebalancing","span":"10y","final":126613.2,"ret":1166.1,"dd":-54.6,"expo":50.0,"trades":3652,"fees":8173.21,"bench":false},{"strategy":"vol_target_20","family":"Volatility targeting","span":"10y","final":403089.32,"ret":3930.9,"dd":-75.0,"expo":95.1,"trades":781,"fees":13531.95,"bench":false},{"strategy":"supertrend_10_3","family":"Supertrend","span":"10y","final":294044.97,"ret":2840.4,"dd":-61.6,"expo":54.4,"trades":156,"fees":203216.13,"bench":false},{"strategy":"kama_filter_10","family":"KAMA filter","span":"10y","final":37719.73,"ret":277.2,"dd":-79.6,"expo":49.6,"trades":492,"fees":162657.74,"bench":false},{"strategy":"donchian_20_10","family":"Donchian channel breakout","span":"10y","final":287116.65,"ret":2771.2,"dd":-61.9,"expo":40.5,"trades":152,"fees":126660.15,"bench":false},{"strategy":"donchian_100_50","family":"Donchian channel breakout","span":"10y","final":860179.42,"ret":8501.8,"dd":-48.6,"expo":41.2,"trades":26,"fees":59781.39,"bench":false},{"strategy":"sma_cross_5_20","family":"SMA cross","span":"10y","final":211202.41,"ret":2012.0,"dd":-76.0,"expo":53.0,"trades":208,"fees":190663.37,"bench":false},{"strategy":"sma_cross_20_60","family":"SMA cross","span":"10y","final":362357.0,"ret":3523.6,"dd":-67.2,"expo":52.8,"trades":70,"fees":67651.17,"bench":false},{"strategy":"sma100_filter","family":"SMA-100 trend filter","span":"10y","final":1060144.59,"ret":10501.5,"dd":-66.1,"expo":54.5,"trades":116,"fees":255574.77,"bench":false},{"strategy":"tsmom_126","family":"Time-series momentum","span":"10y","final":351991.87,"ret":3419.9,"dd":-75.8,"expo":55.0,"trades":114,"fees":123394.23,"bench":false},{"strategy":"rsi_meanrev_7","family":"RSI mean reversion","span":"10y","final":2099.73,"ret":-79.0,"dd":-87.1,"expo":22.6,"trades":146,"fees":4429.53,"bench":false},{"strategy":"bollinger_rev_20_25","family":"Bollinger mean reversion","span":"10y","final":9758.11,"ret":-2.4,"dd":-65.1,"expo":14.0,"trades":61,"fees":4514.7,"bench":false},{"strategy":"bollinger_rev_10_2","family":"Bollinger mean reversion","span":"10y","final":6245.09,"ret":-37.5,"dd":-74.6,"expo":20.8,"trades":188,"fees":11573.33,"bench":false},{"strategy":"supertrend_10_2","family":"Supertrend","span":"10y","final":192806.76,"ret":1828.1,"dd":-71.6,"expo":52.4,"trades":218,"fees":159827.71,"bench":false},{"strategy":"supertrend_20_3","family":"Supertrend","span":"10y","final":1303013.3,"ret":12930.1,"dd":-60.7,"expo":53.6,"trades":104,"fees":350302.81,"bench":false},{"strategy":"vol_target_20_2pct","family":"Volatility targeting","span":"10y","final":97452.29,"ret":874.5,"dd":-65.4,"expo":72.8,"trades":2740,"fees":29789.79,"bench":false},{"strategy":"vol_target_20_6pct","family":"Volatility targeting","span":"10y","final":547685.8,"ret":5376.9,"dd":-80.8,"expo":98.6,"trades":172,"fees":2591.56,"bench":false},{"strategy":"trailing_stop_10","family":"Trailing stop","span":"10y","final":12404.5,"ret":24.0,"dd":-13.3,"expo":0.4,"trades":2,"fees":112.09,"bench":false},{"strategy":"trailing_stop_30","family":"Trailing stop","span":"10y","final":9382.2,"ret":-6.2,"dd":-34.4,"expo":0.6,"trades":2,"fees":96.9,"bench":false},{"strategy":"const_mix_25","family":"Constant-mix rebalancing","span":"10y","final":39752.5,"ret":297.5,"dd":-31.4,"expo":25.0,"trades":3652,"fees":2241.12,"bench":false},{"strategy":"const_mix_75","family":"Constant-mix rebalancing","span":"10y","final":322642.71,"ret":3126.4,"dd":-71.1,"expo":75.0,"trades":3652,"fees":15114.46,"bench":false},{"strategy":"kama_filter_20","family":"KAMA filter","span":"10y","final":142315.8,"ret":1323.2,"dd":-65.7,"expo":48.8,"trades":368,"fees":274912.26,"bench":false},{"strategy":"buy_hold","family":"Buy & hold","span":"5y","final":10963.45,"ret":9.6,"dd":-66.0,"expo":100.0,"trades":1,"fees":49.75,"bench":true},{"strategy":"sma200_filter","family":"SMA-200 trend filter","span":"5y","final":21186.07,"ret":111.9,"dd":-41.5,"expo":52.9,"trades":40,"fees":3879.48,"bench":false},{"strategy":"tsmom_252","family":"Time-series momentum","span":"5y","final":23323.89,"ret":133.2,"dd":-52.8,"expo":62.4,"trades":28,"fees":3406.66,"bench":false},{"strategy":"donchian_55_20","family":"Donchian channel breakout","span":"5y","final":14743.65,"ret":47.4,"dd":-42.2,"expo":31.9,"trades":38,"fees":2356.69,"bench":false},{"strategy":"sma_cross_10_30","family":"SMA cross","span":"5y","final":9668.64,"ret":-3.3,"dd":-46.6,"expo":50.7,"trades":72,"fees":3365.68,"bench":false},{"strategy":"golden_cross_50_200","family":"Golden cross","span":"5y","final":12044.47,"ret":20.4,"dd":-60.2,"expo":52.8,"trades":12,"fees":881.1,"bench":false},{"strategy":"rsi_meanrev_14","family":"RSI mean reversion","span":"5y","final":6029.64,"ret":-39.7,"dd":-54.8,"expo":19.9,"trades":25,"fees":1198.83,"bench":false},{"strategy":"bollinger_rev_20_2","family":"Bollinger mean reversion","span":"5y","final":5407.95,"ret":-45.9,"dd":-60.9,"expo":26.9,"trades":63,"fees":2919.79,"bench":false},{"strategy":"macd_cross_12_26_9","family":"MACD cross","span":"5y","final":10118.9,"ret":1.2,"dd":-51.6,"expo":51.2,"trades":133,"fees":6192.03,"bench":false},{"strategy":"trailing_stop_20","family":"Trailing stop","span":"5y","final":7624.47,"ret":-23.8,"dd":-28.2,"expo":1.8,"trades":2,"fees":88.07,"bench":false},{"strategy":"const_mix_50","family":"Constant-mix rebalancing","span":"5y","final":11695.27,"ret":16.9,"dd":-39.9,"expo":50.0,"trades":1826,"fees":489.55,"bench":false},{"strategy":"vol_target_20","family":"Volatility targeting","span":"5y","final":11174.02,"ret":11.7,"dd":-65.4,"expo":99.4,"trades":115,"fees":138.15,"bench":false},{"strategy":"supertrend_10_3","family":"Supertrend","span":"5y","final":7882.21,"ret":-21.2,"dd":-61.6,"expo":52.4,"trades":86,"fees":4034.89,"bench":false},{"strategy":"kama_filter_10","family":"KAMA filter","span":"5y","final":2894.04,"ret":-71.1,"dd":-71.1,"expo":48.2,"trades":250,"fees":6166.44,"bench":false},{"strategy":"donchian_20_10","family":"Donchian channel breakout","span":"5y","final":14354.0,"ret":43.5,"dd":-38.7,"expo":37.5,"trades":76,"fees":4214.17,"bench":false},{"strategy":"donchian_100_50","family":"Donchian channel breakout","span":"5y","final":23486.2,"ret":134.9,"dd":-31.2,"expo":36.1,"trades":14,"fees":1410.2,"bench":false},{"strategy":"sma_cross_5_20","family":"SMA cross","span":"5y","final":6236.14,"ret":-37.6,"dd":-64.5,"expo":50.0,"trades":112,"fees":3470.99,"bench":false},{"strategy":"sma_cross_20_60","family":"SMA cross","span":"5y","final":14501.73,"ret":45.0,"dd":-41.5,"expo":52.3,"trades":34,"fees":2199.07,"bench":false},{"strategy":"sma100_filter","family":"SMA-100 trend filter","span":"5y","final":22038.35,"ret":120.4,"dd":-38.2,"expo":49.7,"trades":60,"fees":4631.41,"bench":false},{"strategy":"tsmom_126","family":"Time-series momentum","span":"5y","final":19474.67,"ret":94.8,"dd":-49.4,"expo":51.1,"trades":52,"fees":5312.13,"bench":false},{"strategy":"rsi_meanrev_7","family":"RSI mean reversion","span":"5y","final":3594.57,"ret":-64.0,"dd":-69.0,"expo":24.4,"trades":76,"fees":2794.52,"bench":false},{"strategy":"bollinger_rev_20_25","family":"Bollinger mean reversion","span":"5y","final":7228.77,"ret":-27.7,"dd":-46.1,"expo":17.0,"trades":35,"fees":1747.45,"bench":false},{"strategy":"bollinger_rev_10_2","family":"Bollinger mean reversion","span":"5y","final":4686.53,"ret":-53.1,"dd":-60.3,"expo":21.5,"trades":98,"fees":3864.63,"bench":false},{"strategy":"supertrend_10_2","family":"Supertrend","span":"5y","final":8978.89,"ret":-10.2,"dd":-57.5,"expo":48.7,"trades":114,"fees":4551.63,"bench":false},{"strategy":"supertrend_20_3","family":"Supertrend","span":"5y","final":13186.77,"ret":31.9,"dd":-50.4,"expo":50.4,"trades":60,"fees":3045.19,"bench":false},{"strategy":"vol_target_20_2pct","family":"Volatility targeting","span":"5y","final":9455.46,"ret":-5.5,"dd":-62.2,"expo":84.4,"trades":1149,"fees":2002.3,"bench":false},{"strategy":"vol_target_20_6pct","family":"Volatility targeting","span":"5y","final":10963.45,"ret":9.6,"dd":-66.0,"expo":100.0,"trades":1,"fees":49.75,"bench":false},{"strategy":"trailing_stop_10","family":"Trailing stop","span":"5y","final":9060.26,"ret":-9.4,"dd":-14.7,"expo":0.9,"trades":2,"fees":95.28,"bench":false},{"strategy":"trailing_stop_30","family":"Trailing stop","span":"5y","final":7326.02,"ret":-26.7,"dd":-31.0,"expo":1.8,"trades":2,"fees":86.57,"bench":false},{"strategy":"const_mix_25","family":"Constant-mix rebalancing","span":"5y","final":11116.44,"ret":11.2,"dd":-22.1,"expo":25.0,"trades":1826,"fees":335.78,"bench":false},{"strategy":"const_mix_75","family":"Constant-mix rebalancing","span":"5y","final":11642.92,"ret":16.4,"dd":-54.3,"expo":75.0,"trades":1826,"fees":407.15,"bench":false},{"strategy":"kama_filter_20","family":"KAMA filter","span":"5y","final":5047.51,"ret":-49.5,"dd":-57.1,"expo":46.8,"trades":200,"fees":6341.95,"bench":false},{"strategy":"buy_hold","family":"Buy & hold","span":"3y","final":11162.13,"ret":11.6,"dd":-65.3,"expo":100.0,"trades":1,"fees":49.75,"bench":true},{"strategy":"sma200_filter","family":"SMA-200 trend filter","span":"3y","final":12832.34,"ret":28.3,"dd":-41.5,"expo":59.8,"trades":28,"fees":1971.2,"bench":false},{"strategy":"tsmom_252","family":"Time-series momentum","span":"3y","final":13657.17,"ret":36.6,"dd":-52.8,"expo":69.3,"trades":20,"fees":1786.93,"bench":false},{"strategy":"donchian_55_20","family":"Donchian channel breakout","span":"3y","final":14158.98,"ret":41.6,"dd":-42.2,"expo":34.5,"trades":24,"fees":1773.86,"bench":false},{"strategy":"sma_cross_10_30","family":"SMA cross","span":"3y","final":11251.02,"ret":12.5,"dd":-39.4,"expo":50.0,"trades":42,"fees":2643.2,"bench":false},{"strategy":"golden_cross_50_200","family":"Golden cross","span":"3y","final":8639.73,"ret":-13.6,"dd":-60.2,"expo":59.9,"trades":8,"fees":500.29,"bench":false},{"strategy":"rsi_meanrev_14","family":"RSI mean reversion","span":"3y","final":6419.66,"ret":-35.8,"dd":-54.8,"expo":18.0,"trades":13,"fees":705.05,"bench":false},{"strategy":"bollinger_rev_20_2","family":"Bollinger mean reversion","span":"3y","final":6154.48,"ret":-38.5,"dd":-60.9,"expo":27.1,"trades":37,"fees":2062.17,"bench":false},{"strategy":"macd_cross_12_26_9","family":"MACD cross","span":"3y","final":13648.06,"ret":36.5,"dd":-36.7,"expo":48.4,"trades":79,"fees":5870.33,"bench":false},{"strategy":"trailing_stop_20","family":"Trailing stop","span":"3y","final":12951.81,"ret":29.5,"dd":-23.6,"expo":18.0,"trades":2,"fees":114.84,"bench":false},{"strategy":"const_mix_50","family":"Constant-mix rebalancing","span":"3y","final":11194.9,"ret":11.9,"dd":-39.9,"expo":50.0,"trades":1096,"fees":340.24,"bench":false},{"strategy":"vol_target_20","family":"Volatility targeting","span":"3y","final":11187.6,"ret":11.9,"dd":-65.2,"expo":99.6,"trades":45,"fees":99.74,"bench":false},{"strategy":"supertrend_10_3","family":"Supertrend","span":"3y","final":8527.47,"ret":-14.7,"dd":-61.6,"expo":52.0,"trades":54,"fees":3063.86,"bench":false},{"strategy":"kama_filter_10","family":"KAMA filter","span":"3y","final":5811.2,"ret":-41.9,"dd":-60.1,"expo":48.2,"trades":154,"fees":7126.44,"bench":false},{"strategy":"donchian_20_10","family":"Donchian channel breakout","span":"3y","final":17613.56,"ret":76.1,"dd":-30.9,"expo":35.7,"trades":42,"fees":3552.79,"bench":false},{"strategy":"donchian_100_50","family":"Donchian channel breakout","span":"3y","final":15937.03,"ret":59.4,"dd":-31.2,"expo":40.2,"trades":10,"fees":819.37,"bench":false},{"strategy":"sma_cross_5_20","family":"SMA cross","span":"3y","final":11989.26,"ret":19.9,"dd":-40.0,"expo":47.8,"trades":66,"fees":4311.99,"bench":false},{"strategy":"sma_cross_20_60","family":"SMA cross","span":"3y","final":13053.08,"ret":30.5,"dd":-38.5,"expo":56.7,"trades":24,"fees":1643.69,"bench":false},{"strategy":"sma100_filter","family":"SMA-100 trend filter","span":"3y","final":16954.86,"ret":69.5,"dd":-38.2,"expo":54.4,"trades":38,"fees":2848.33,"bench":false},{"strategy":"tsmom_126","family":"Time-series momentum","span":"3y","final":11395.95,"ret":14.0,"dd":-49.4,"expo":54.7,"trades":34,"fees":2616.55,"bench":false},{"strategy":"rsi_meanrev_7","family":"RSI mean reversion","span":"3y","final":5173.55,"ret":-48.3,"dd":-64.9,"expo":23.6,"trades":46,"fees":2389.21,"bench":false},{"strategy":"bollinger_rev_20_25","family":"Bollinger mean reversion","span":"3y","final":7318.87,"ret":-26.8,"dd":-40.1,"expo":15.5,"trades":17,"fees":865.08,"bench":false},{"strategy":"bollinger_rev_10_2","family":"Bollinger mean reversion","span":"3y","final":7519.58,"ret":-24.8,"dd":-59.5,"expo":19.7,"trades":56,"fees":3824.71,"bench":false},{"strategy":"supertrend_10_2","family":"Supertrend","span":"3y","final":14285.92,"ret":42.9,"dd":-48.7,"expo":47.4,"trades":64,"fees":4751.54,"bench":false},{"strategy":"supertrend_20_3","family":"Supertrend","span":"3y","final":15073.86,"ret":50.7,"dd":-42.0,"expo":50.0,"trades":34,"fees":2503.78,"bench":false},{"strategy":"vol_target_20_2pct","family":"Volatility targeting","span":"3y","final":9855.64,"ret":-1.4,"dd":-62.2,"expo":87.2,"trades":631,"fees":1518.15,"bench":false},{"strategy":"vol_target_20_6pct","family":"Volatility targeting","span":"3y","final":11162.13,"ret":11.6,"dd":-65.3,"expo":100.0,"trades":1,"fees":49.75,"bench":false},{"strategy":"trailing_stop_10","family":"Trailing stop","span":"3y","final":9551.65,"ret":-4.5,"dd":-11.1,"expo":2.3,"trades":2,"fees":97.75,"bench":false},{"strategy":"trailing_stop_30","family":"Trailing stop","span":"3y","final":20154.31,"ret":101.5,"dd":-30.4,"expo":64.1,"trades":2,"fees":151.03,"bench":false},{"strategy":"const_mix_25","family":"Constant-mix rebalancing","span":"3y","final":10734.79,"ret":7.3,"dd":-22.1,"expo":25.0,"trades":1096,"fees":215.92,"bench":false},{"strategy":"const_mix_75","family":"Constant-mix rebalancing","span":"3y","final":11341.47,"ret":13.4,"dd":-54.1,"expo":75.0,"trades":1096,"fees":309.51,"bench":false},{"strategy":"kama_filter_20","family":"KAMA filter","span":"3y","final":8422.52,"ret":-15.8,"dd":-55.0,"expo":45.5,"trades":122,"fees":6581.66,"bench":false},{"strategy":"buy_hold","family":"Buy & hold","span":"1y","final":5415.49,"ret":-45.9,"dd":-55.0,"expo":100.0,"trades":1,"fees":49.75,"bench":true},{"strategy":"sma200_filter","family":"SMA-200 trend filter","span":"1y","final":9727.48,"ret":-2.7,"dd":-19.4,"expo":23.3,"trades":2,"fees":98.63,"bench":false},{"strategy":"tsmom_252","family":"Time-series momentum","span":"1y","final":7673.2,"ret":-23.3,"dd":-23.3,"expo":10.1,"trades":6,"fees":264.06,"bench":false},{"strategy":"donchian_55_20","family":"Donchian channel breakout","span":"1y","final":9857.48,"ret":-1.4,"dd":-13.8,"expo":24.7,"trades":8,"fees":375.65,"bench":false},{"strategy":"sma_cross_10_30","family":"SMA cross","span":"1y","final":8632.92,"ret":-13.7,"dd":-18.0,"expo":43.0,"trades":12,"fees":538.77,"bench":false},{"strategy":"golden_cross_50_200","family":"Golden cross","span":"1y","final":6668.69,"ret":-33.3,"dd":-47.5,"expo":24.1,"trades":2,"fees":83.26,"bench":false},{"strategy":"rsi_meanrev_14","family":"RSI mean reversion","span":"1y","final":5476.81,"ret":-45.2,"dd":-50.7,"expo":32.1,"trades":7,"fees":310.25,"bench":false},{"strategy":"bollinger_rev_20_2","family":"Bollinger mean reversion","span":"1y","final":4881.21,"ret":-51.2,"dd":-56.1,"expo":36.2,"trades":13,"fees":501.44,"bench":false},{"strategy":"macd_cross_12_26_9","family":"MACD cross","span":"1y","final":9181.07,"ret":-8.2,"dd":-20.5,"expo":52.3,"trades":25,"fees":1186.43,"bench":false},{"strategy":"trailing_stop_20","family":"Trailing stop","span":"1y","final":8377.91,"ret":-16.2,"dd":-22.5,"expo":11.5,"trades":2,"fees":91.85,"bench":false},{"strategy":"const_mix_50","family":"Constant-mix rebalancing","span":"1y","final":7503.71,"ret":-25.0,"dd":-31.7,"expo":50.0,"trades":365,"fees":87.87,"bench":false},{"strategy":"vol_target_20","family":"Volatility targeting","span":"1y","final":5440.44,"ret":-45.6,"dd":-54.7,"expo":99.0,"trades":35,"fees":66.84,"bench":false},{"strategy":"supertrend_10_3","family":"Supertrend","span":"1y","final":9470.08,"ret":-5.3,"dd":-20.8,"expo":43.6,"trades":14,"fees":645.18,"bench":false},{"strategy":"kama_filter_10","family":"KAMA filter","span":"1y","final":7420.7,"ret":-25.8,"dd":-28.7,"expo":43.0,"trades":48,"fees":2184.15,"bench":false},{"strategy":"donchian_20_10","family":"Donchian channel breakout","span":"1y","final":9769.49,"ret":-2.3,"dd":-17.9,"expo":35.1,"trades":14,"fees":668.86,"bench":false},{"strategy":"donchian_100_50","family":"Donchian channel breakout","span":"1y","final":9740.14,"ret":-2.6,"dd":-13.1,"expo":20.8,"trades":2,"fees":98.7,"bench":false},{"strategy":"sma_cross_5_20","family":"SMA cross","span":"1y","final":9489.88,"ret":-5.1,"dd":-22.2,"expo":41.6,"trades":16,"fees":727.4,"bench":false},{"strategy":"sma_cross_20_60","family":"SMA cross","span":"1y","final":8209.0,"ret":-17.9,"dd":-24.0,"expo":47.9,"trades":8,"fees":330.34,"bench":false},{"strategy":"sma100_filter","family":"SMA-100 trend filter","span":"1y","final":10237.68,"ret":2.4,"dd":-13.1,"expo":32.6,"trades":6,"fees":291.01,"bench":false},{"strategy":"tsmom_126","family":"Time-series momentum","span":"1y","final":7544.76,"ret":-24.6,"dd":-29.0,"expo":21.6,"trades":6,"fees":283.28,"bench":false},{"strategy":"rsi_meanrev_7","family":"RSI mean reversion","span":"1y","final":4444.27,"ret":-55.6,"dd":-59.7,"expo":33.4,"trades":14,"fees":501.15,"bench":false},{"strategy":"bollinger_rev_20_25","family":"Bollinger mean reversion","span":"1y","final":7772.08,"ret":-22.3,"dd":-36.7,"expo":22.2,"trades":7,"fees":369.4,"bench":false},{"strategy":"bollinger_rev_10_2","family":"Bollinger mean reversion","span":"1y","final":4796.36,"ret":-52.0,"dd":-57.0,"expo":24.7,"trades":12,"fees":424.78,"bench":false},{"strategy":"supertrend_10_2","family":"Supertrend","span":"1y","final":10873.44,"ret":8.7,"dd":-12.8,"expo":42.5,"trades":18,"fees":919.2,"bench":false},{"strategy":"supertrend_20_3","family":"Supertrend","span":"1y","final":10281.48,"ret":2.8,"dd":-17.5,"expo":46.0,"trades":10,"fees":486.1,"bench":false},{"strategy":"vol_target_20_2pct","family":"Volatility targeting","span":"1y","final":5627.95,"ret":-43.7,"dd":-50.8,"expo":90.4,"trades":162,"fees":231.0,"bench":false},{"strategy":"vol_target_20_6pct","family":"Volatility targeting","span":"1y","final":5415.49,"ret":-45.9,"dd":-55.0,"expo":100.0,"trades":1,"fees":49.75,"bench":false},{"strategy":"trailing_stop_10","family":"Trailing stop","span":"1y","final":9626.09,"ret":-3.7,"dd":-11.0,"expo":9.3,"trades":2,"fees":98.12,"bench":false},{"strategy":"trailing_stop_30","family":"Trailing stop","span":"1y","final":6724.27,"ret":-32.8,"dd":-37.8,"expo":12.9,"trades":2,"fees":83.54,"bench":false},{"strategy":"const_mix_25","family":"Constant-mix rebalancing","span":"1y","final":8704.07,"ret":-13.0,"dd":-17.0,"expo":25.0,"trades":365,"fees":62.95,"bench":false},{"strategy":"const_mix_75","family":"Constant-mix rebalancing","span":"1y","final":6406.19,"ret":-35.9,"dd":-44.3,"expo":75.0,"trades":365,"fees":81.5,"bench":false},{"strategy":"kama_filter_20","family":"KAMA filter","span":"1y","final":7701.32,"ret":-23.0,"dd":-32.1,"expo":41.4,"trades":44,"fees":1836.79,"bench":false}];
+const SPANS = ["10y", "5y", "3y", "1y"];
+const SPAN_LABELS = {"10y": "10 years", "5y": "5 years", "3y": "3 years", "1y": "1 year"};
+const START = 10000;
+
+let state = { span: "all", family: "all", q: "", sortKey: "final", sortDir: -1 };
+
+// rank by final AUD within the current span filter (independent of sort column)
+function rankMap(span) {
+  const rows = DATA.filter(r => span === "all" || r.span === span)
+                   .slice().sort((a, b) => b.final - a.final);
+  const m = new Map();
+  rows.forEach((r, i) => m.set(r.strategy + "|" + r.span, i + 1));
+  return m;
+}
+
+const fmtAud = v => Math.round(v).toLocaleString("en-AU");
+const fmtPct = v => (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1) + "%";
+
+function pill(kind, v) {
+  if (kind === "aud") {
+    const up = v >= START;
+    return `<span class="pill ${up ? "up" : "down"}">${up ? "▲" : "▼"} ${fmtAud(v)}</span>`;
+  }
+  if (kind === "dd") {
+    if (v === 0) return `<span class="pill flat">—</span>`;
+    return `<span class="pill down">▼ ${Math.abs(v).toFixed(1)}%</span>`;
+  }
+  const cls = v > 0 ? "up" : v < 0 ? "down" : "flat";
+  const arrow = v > 0 ? "▲" : v < 0 ? "▼" : "";
+  return `<span class="pill ${cls}">${arrow ? arrow + " " : ""}${fmtPct(v)}</span>`;
+}
+
+function visibleRows() {
+  const q = state.q.trim().toLowerCase();
+  return DATA.filter(r =>
+    (state.span === "all" || r.span === state.span) &&
+    (state.family === "all" || r.family === state.family) &&
+    (!q || r.strategy.toLowerCase().includes(q) || r.family.toLowerCase().includes(q)));
+}
+
+function render() {
+  const ranks = rankMap(state.span);
+  let rows = visibleRows();
+  const total = rows.length;
+  const k = state.sortKey, dir = state.sortDir;
+  rows.sort((a, b) => {
+    let va, vb;
+    if (k === "rank") { va = ranks.get(a.strategy + "|" + a.span); vb = ranks.get(b.strategy + "|" + b.span); }
+    else if (k === "strategy") { return dir * a.strategy.localeCompare(b.strategy); }
+    else if (k === "span") { va = SPANS.indexOf(a.span); vb = SPANS.indexOf(b.span); }
+    else { va = a[k]; vb = b[k]; }
+    return dir * (va - vb);
+  });
+  const top = rows.slice(0, 10);
+
+  document.getElementById("count").textContent =
+    `Showing top ${Math.min(10, total)} of ${total} result${total === 1 ? "" : "s"}` +
+    (state.span === "all" ? " (all spans combined)" : " — " + SPAN_LABELS[state.span]) +
+    (total > 10 ? ". Switch span or search to see the rest." : ".");
+
+  document.getElementById("tbody").innerHTML = top.map(r => {
+    const rank = ranks.get(r.strategy + "|" + r.span);
+    const bench = r.bench ? `<span class="badge">benchmark</span>` : "";
+    return `<tr>
+      <td class="muted">${rank}</td>
+      <td><code>${r.strategy}</code>${bench}<br><span class="muted" style="font-size:11px">${r.family}</span></td>
+      <td>${SPAN_LABELS[r.span]}</td>
+      <td>${pill("aud", r.final)}</td>
+      <td>${pill("ret", r.ret)}</td>
+      <td>${pill("dd", r.dd)}</td>
+      <td class="muted">${r.expo.toFixed(1)}%</td>
+      <td class="muted">${r.trades.toLocaleString("en-AU")}</td>
+      <td class="muted">${fmtAud(r.fees)}</td>
+    </tr>`;
+  }).join("");
+
+  document.querySelectorAll("th").forEach(th => {
+    const on = th.dataset.key === state.sortKey;
+    th.querySelector(".arrow")?.remove();
+    if (on) th.insertAdjacentHTML("beforeend",
+      ` <span class="arrow">${state.sortDir === -1 ? "▼" : "▲"}</span>`);
+  });
+}
+
+function initControls() {
+  const spanBox = document.getElementById("spanBtns");
+  const opts = [["all", "All spans"], ...SPANS.map(s => [s, SPAN_LABELS[s]])];
+  spanBox.innerHTML = opts.map(([v, l]) =>
+    `<button class="btn${state.span === v ? " active" : ""}" data-span="${v}">${l}</button>`).join(" ");
+  spanBox.querySelectorAll("button").forEach(b => b.onclick = () => {
+    state.span = b.dataset.span;
+    spanBox.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+    render();
+  });
+
+  const fams = [...new Set(DATA.map(r => r.family))].sort();
+  const sel = document.getElementById("familySel");
+  sel.innerHTML = `<option value="all">All families</option>` +
+    fams.map(f => `<option value="${f}">${f}</option>`).join("");
+  sel.onchange = () => { state.family = sel.value; render(); };
+
+  document.getElementById("q").oninput = e => { state.q = e.target.value; render(); };
+
+  document.querySelectorAll("th").forEach(th => th.onclick = () => {
+    const k = th.dataset.key;
+    if (state.sortKey === k) state.sortDir *= -1;
+    else { state.sortKey = k; state.sortDir = (k === "strategy" || k === "span") ? 1 : -1; }
+    render();
+  });
+}
+
+initControls();
+render();
+</script>
+</body>
+</html>

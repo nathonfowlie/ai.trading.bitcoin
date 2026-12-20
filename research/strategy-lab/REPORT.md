@@ -6,10 +6,11 @@
 >
 > **Timezone:** all timestamps in this report are Australia/Sydney local time (AEDT, UTC+11 in daylight saving; AEST, UTC+10 in winter). Harness JSON keeps UTC.
 >
-> **Status:** COMPLETE — FINAL identification (walk-forward) done: winner
-> `sma100_filter` named in §12 (`st_20_4.0` documented alternative); cron job
-> paused; search space exhausted. Three campaigns + 226-config sweep (§10) +
-> invented strategies (§11) + FINAL (§12) all complete.
+> **Status:** ACTIVE — cycle 2 seeded (2026-12-20, user instruction "resume
+> research"): winner robustness + data refresh, 5 items in ledger
+> `program.cycle2`; cron resumed. Cycle 1 COMPLETE: winner `sma100_filter`
+> (§12, `st_20_4.0` documented alternative); three campaigns + 226-config
+> sweep (§10) + invented strategies (§11) + FINAL (§12).
 > **Last updated:** 2026-12-20 19:42 AEDT (FINAL walk-forward run 19:33 AEDT;
 > data 2016-12-20 .. 2026-12-20, 3,652 daily BTC-AUD bars, fetched
 > 2026-12-20 12:53 AEDT)
@@ -936,3 +937,27 @@ stated criteria. Both outputs are in `results/walkforward_final.json`.
 - **Push duty:** this tick's commit stays local — push remains blocked
   pending user approval (skill Guardrails); not attempted per the standing
   rule, regardless of the cron prompt's push-duty phrasing.
+
+## 2026-12-20 21:40 AEDT — user approved push; research resumed (cycle 2)
+
+- **Push (user-approved):** the user said "push" in chat. Pushed the 4 queued
+  commits (`1e95847`, `70b91cc`, `df2cf50`, `ac4bd1d`); origin/main =
+  `ac4bd1d`, verified (`git ls-remote` match, 0 ahead). The AGENTS.md rule 8 /
+  cron-prompt push duty is now user-approved; the skill guardrail was updated
+  from "pending decision" to approved.
+- **Research resumed (user instruction):** cycle 2 seeded in the ledger
+  (`program.cycle2`, 5 items — grids/falsifiers pre-specified before any run,
+  per discipline): (1) data refresh + campaign diff (same-day note — most
+  valuable >=1 day after the last fetch), (2) winner parameter sensitivity
+  (SMA windows {70, 85, 100, 115, 130} fixed in the ledger before any run;
+  robustness rule pre-specified), (3) cost sensitivity (0.3%/0.5%/1.0% per
+  side — labeled deviation study; the frozen 0.5% model stays canonical),
+  (4) walk-forward protocol robustness (monthly windows; train 730d — same
+  pre-specified FINAL pool), (5) combo hypothesis `sma100_filter` gate x
+  `drawdown_scaled_sizing` sizing (hypothesis-first, pre-specified falsifier:
+  REJECT if strict-tail RA < 40.3 or maxDD does not improve).
+- **Cron:** job `28754b4baed3` resumed (was paused at cycle-1 completion);
+  skill loop updated to route cycle-2 items.
+- **Cycle-2 completion:** all items done -> section 13 results; robust winner
+  -> declare complete + pause cron; fragile winner -> evidence determines the
+  next step, no silent winner switch.

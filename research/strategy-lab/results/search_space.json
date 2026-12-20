@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T07:40:00+00:00",
+  "updated_at": "2026-12-20T21:40:00+11:00",
   "spans": [
     "10y",
     "5y",
@@ -593,6 +593,71 @@
       "at least 5 invented strategies tested with OOS verdicts recorded",
       "final walk-forward run on the top 3 OOS-surviving candidates",
       "no new candidate beats the identified winner on the OOS-surviving, cross-span-consistent basis"
-    ]
+    ],
+    "cycle2": {
+      "seeded_at": "2026-12-20T21:40:00+11:00",
+      "seeded_by": "review agent on user instruction 'resume research' (chat, 2026-12-20)",
+      "goal": "Validate the cycle-1 winner (sma100_filter) robustness and refresh the data. Cycle-1 results remain canonical under the frozen dataset (snapshot preserved for reproducibility).",
+      "data_policy": "Cycle-1 frozen dataset (fetched 2026-12-20 12:53 AEDT, 3,652 bars) must be snapshotted before any refresh; all cycle-1 results stay reproducible against it. New data gets its own fetched_at version.",
+      "items": [
+        {
+          "id": "data_refresh_campaign_diff",
+          "status": "queued",
+          "hypothesis": "Rankings are stable across data refreshes; any drift is small and documented.",
+          "note": "Last fetch was the same day — a same-day refresh adds only a partial current-day bar. Most valuable >=1 day after the last fetch; if run same-day, note it and proceed. Snapshot the cycle-1 dataset first, then re-run campaign.py exactly once and diff rankings vs campaign #3."
+        },
+        {
+          "id": "winner_param_sensitivity",
+          "status": "queued",
+          "grid_prespecified": {
+            "sma_windows": [
+              70,
+              85,
+              100,
+              115,
+              130
+            ],
+            "fixed_before_any_run": true
+          },
+          "evaluation": "Each window on all 4 spans + strict 10y-tail RA, frozen protocol (0.5%/side, close fills, long-only, 10k start).",
+          "robustness_rule_prespecified": "SMA100 is robust iff (a) mean strict-tail RA of the 4 neighbours >= 0.5 * baseline RA (50.4) and (b) no neighbour has a strictly negative strict-tail RA. If violated: flag the winner parameter-fragile (evidence only; no silent switch)."
+        },
+        {
+          "id": "winner_cost_sensitivity",
+          "status": "queued",
+          "deviation_study": true,
+          "note": "LABELED DEVIATION STUDY — the frozen model (0.5%/side) remains canonical for all claims; deviations reported explicitly per mission.",
+          "fees_prespecified": [
+            0.003,
+            0.005,
+            0.01
+          ],
+          "robustness_rule_prespecified": "Winner is cost-robust iff its strict-tail RA stays positive at 1.0%/side (low trade count expected to limit sensitivity)."
+        },
+        {
+          "id": "winner_wf_protocol_robustness",
+          "status": "queued",
+          "variants_prespecified": [
+            "monthly windows: train 365d -> trade 30d",
+            "train 730d -> trade 90d"
+          ],
+          "pool": "Same pre-specified FINAL pool (sma100_filter, macd_17_21_12, st_20_4.0).",
+          "robustness_rule_prespecified": "Nomination survives iff sma100_filter remains the riskadj rule's unique plurality AND the top strict-tail RA candidate under BOTH variants; otherwise flag protocol-sensitive."
+        },
+        {
+          "id": "combo_filter_x_ddscaling",
+          "status": "queued",
+          "protocol": "custom (hypothesis-first, no lookahead, OOS tails judged)",
+          "hypothesis": "Combining sma100_filter's entry gate with drawdown_scaled_sizing's sizing (orthogonal: entry filter x position size) preserves the strict-tail RA while reducing maxDD.",
+          "falsifier_prespecified": "REJECT if combo strict-tail RA < 0.8 * 50.4 (= 40.3) or combo maxDD does not improve vs sma100_filter alone. KEEP per custom protocol (OOS RA wins >= 3/4 tails) proceeds to a cycle-2 walk-forward comparison."
+        }
+      ],
+      "completion_criteria": [
+        "all 5 cycle-2 items done with recorded verdicts",
+        "REPORT.md section 13 written with cycle-2 results",
+        "if winner robust: declare cycle 2 complete and pause cron",
+        "if winner fragile: evidence determines next step; no silent winner switch mid-cycle"
+      ]
+    }
   }
 }
