@@ -50,7 +50,13 @@ living report of performance, observations, risks and recommendations.
     stop overlays, DCA rules, invented customs) must appear in the
     headline performance sections of REPORT.md (§1/§2/§10/§11) with
     per-span numbers — final AUD, return, max DD, OOS-tail return,
-    verdict. An experiment-log entry alone is not sufficient.
+    verdict. An experiment-log entry alone is not sufficient. Headline
+    per-span tables use the §1 table format (Span | Window | Winner |
+    Final AUD | Return | Max DD | Buy & hold | B&H return | B&H max DD)
+    or an explicitly parallel format.
+11. **Span coverage.** Every evaluation run must cover all four spans —
+    10y, 5y, 3y, 1y (at minimum 1y/5y/10y). No run may skip or omit a
+    span; if one cannot be computed, the report must say so explicitly.
 
 ## The lab (quick reference)
 

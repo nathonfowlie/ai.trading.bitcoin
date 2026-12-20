@@ -379,10 +379,27 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
 
 Four strategies invented under the `custom/` protocol (hypothesis-first,
 frozen model, causal position series, full numbers in
-`results/custom/*.json`). Verdict rule pre-specified per strategy:
-**KEEP** only if it beats its named baseline on the untouched OOS tail,
-risk-adjusted, in **all four spans**; otherwise REJECT. Baselines are the
-closest existing family members — not strawmen.
+`results/custom/*.json`). Every run covers all four spans (10y / 5y / 3y /
+1y). Verdict rule pre-specified per strategy: **KEEP** only if it beats
+its named baseline on the untouched OOS tail, risk-adjusted, in **all four
+spans**; otherwise REJECT. Baselines are the closest existing family
+members — not strawmen.
+
+### Best invented strategy per span (same format as §1)
+
+| Span | Window | Winner | Final AUD | Return | Max DD | Buy & hold | B&H return | B&H max DD |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10y | 2016-12-20 → 2026-12-20 | `regime_gated_donchian` † | 306,649 | +2,966% | −55.1% | 655,780 | +6,458% | −82.3% |
+| 5y | 2021-12-20 → 2026-12-20 | `calendar_seasonality` † | 21,967 | +120% | −51.4% | 10,963 | +9.6% | −66.0% |
+| 3y | 2023-12-20 → 2026-12-20 | `regime_gated_donchian` † | 15,411 | +54% | −38.6% | 11,162 | +11.6% | −65.3% |
+| 1y | 2025-12-20 → 2026-12-20 | `regime_gated_donchian` † | 9,857 | −1% | −13.8% | 5,415 | **−45.9%** | −55.0% |
+
+† **Rejected** by the pre-specified OOS verdict rule (Verdicts below) —
+the best raw invented performer per span did not clear the bar. The two
+KEEP strategies (`momentum_trend_hybrid`, `drawdown_scaled_sizing`) beat
+their baselines OOS in all four spans but trail the campaign winners in
+absolute terms (§1). No invented strategy has yet beaten the §1 winners
+on any span.
 
 ### Verdicts
 
