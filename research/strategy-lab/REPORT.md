@@ -6,20 +6,19 @@
 >
 > **Timezone:** all timestamps in this report are Australia/Sydney local time (AEDT, UTC+11 in daylight saving; AEST, UTC+10 in winter). Harness JSON keeps UTC.
 >
-> **Status:** COMPLETE — cycle 2 finished, 5 of 5 items done (data
-> refresh + campaign #4 + ranking diff CONFIRMED · parameter sensitivity
-> ROBUST · cost sensitivity COST-ROBUST · WF-protocol robustness
-> PROTOCOL-SENSITIVE — flagged, §14.3 · combo hypothesis REJECT, §14.4).
-> Winner `sma100_filter` stands (§12; `st_20_4.0` documented alternative)
-> — no cycle-2 evidence displaces it; cycle declared complete and the
-> cron job paused per the completion criteria (§14.5). Cycle 1: three
-> campaigns + 226-config sweep (§10) + invented strategies (§11) + FINAL
-> (§12).
-> **Last updated:** 2026-12-21 03:32 AEDT (§14.4–§14.5 + custom #6 in
-> §11: cycle-2 item 5 `combo_filter_x_ddscaling` — REJECT by its
-> pre-specified falsifier; cycle-2 conclusion; campaign #4 tables
-> unchanged: 37-entry pool; data 2016-12-20 .. 2026-12-20, 3,653 daily
-> BTC-AUD bars)
+> **Status:** CYCLE 3 IN PROGRESS — seeded 2026-12-21 08:10 AEDT on the
+> user's "resume research" instruction (08:00 AEDT). Item 1 (WF-lens
+> diagnostic) DONE: verdict LENS-DISMISSIVE — the `st_20_4.0`
+> selection-frequency anomaly is explained (regime-block concentration +
+> no OOS predictive skill); cycle-2 open question (a) resolved, §15.1.
+> Item 2 (data refresh + re-validation) PENDING a fresh daily bar
+> (earliest useful fetch 2026-12-22). Winner `sma100_filter` stands
+> (§12; `st_20_4.0` documented alternative). Cycle 2 complete (§14.5):
+> 5 of 5 items done. Cycle 1: three campaigns + 226-config sweep (§10)
+> + invented strategies (§11) + FINAL (§12).
+> **Last updated:** 2026-12-21 08:10 AEDT (§15 + ledger cycle-3 seed;
+> campaign #4 tables unchanged: 37-entry pool; data 2016-12-20 ..
+> 2026-12-20, 3,653 daily BTC-AUD bars)
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
 fills · long-only · no leverage · no slippage/spread modelled · **paper
@@ -1107,6 +1106,67 @@ point in cycle 2.
 
 ---
 
+## 15. Cycle 3 — WF-lens anomaly resolved (started 2026-12-21)
+
+Cycle 3 seeded 2026-12-21 08:10 AEDT on the user's "resume research"
+instruction (08:00 AEDT; the same trigger that seeded cycle 2). Scope is
+deliberately narrow: resolve the flagged WF-lens anomaly (cycle-2 open
+question (a)) and re-validate on a fresh daily bar when one exists. The
+cycle-1 exhaustion criteria are met; cycle 3 is not an open-ended search.
+
+### 15.1 Item 1 — WF-lens diagnostic (verdict: LENS-DISMISSIVE)
+
+Question (on the record since cycle-2 item 4): why does the WF
+selection-frequency lens keep favouring `st_20_4.0` (18/36 picks)
+despite its poor cross-span consistency? Analysis of the committed
+walk-forward results — 36 quarterly windows, frozen protocol, no new
+simulation. Hypothesis + falsifier pre-specified before the run in
+`results/cycle3/wf_lens_diagnostic.json`.
+
+| Check | Result |
+| --- | --- |
+| Harness reproduction | selection = argmax(train RA) in 36/36 windows — no harness bug |
+| `st_20_4.0` pick structure | 18 picks = 3 blocks [12, 5, 1]; top-2 blocks = 94.4% of picks; lag-1 autocorrelation 0.77 |
+| OOS predictive skill | hit rate 14/36 = 0.389 vs 0.333 chance (within noise); selected mean OOS +11.98% < `st_20_4.0` own pool mean +12.33% |
+| Regime split | `st_20_4.0` took 13/22 bull windows (its 12-block spans the 2020–22 train period); `sma100_filter` took 6/14 bear windows |
+
+**Answer to open question (a):** the "18/36 plurality" is two
+consecutive trending-regime blocks, not 18 independent votes. The rule
+picks whichever candidate's train window dominated most recently; it
+shows no OOS predictive skill — its realised selected-window mean
+(+11.98%) is *below* what statically holding `st_20_4.0` would have
+returned (+12.33%) — so its preference for `st_20_4.0` is a statement
+about train-window regime, not durable quality. The lens disagreement
+with the nomination is explained and demoted: `sma100_filter` stands on
+the mission's criteria, where it beats `st_20_4.0` outright (mean sweep
+rank 15.5 vs 28.5; strict 10y-tail RA 50.42 vs 31.06, §12). The
+cycle-2 item-4 PROTOCOL-SENSITIVE flag is thereby resolved: the
+selection-frequency lens never carried independent weight under any
+protocol variant.
+
+Honest counter-evidence, on the record: in the windows where it was
+selected, `st_20_4.0`'s OOS record is not bad (mean +18.88%, beat B&H
+9/18) vs `sma100_filter`'s selected-window mean of −0.73% (beat B&H
+3/10). That is consistent with `sma100_filter`'s defensive design — the
+per-window OOS-return metric does not capture drawdown protection, and
+`st_20_4.0` is a genuine trend-capture strategy whose weakness is
+cross-span consistency (5y sweep rank 58/226), not window-level
+performance. No winner change; the diagnostic neither promotes nor
+demotes `st_20_4.0` beyond what §12 already recorded.
+
+### 15.2 Item 2 — data refresh + re-validation (PENDING)
+
+Last fetch 2026-12-20 22:00 AEDT (bars through 2026-12-20). A refresh
+only adds a new daily bar after the 2026-12-21 bar completes — earliest
+useful fetch 2026-12-22 AEDT. Pre-specified hypothesis: rankings and the
+winner's strict-tail lead are stable under one additional bar, as in the
+cycle-2 refresh. Then: snapshot per the data policy, fetch, one campaign
+re-run, recompute the pre-specified FINAL pool's strict-tail RAs and
+per-span rankings; confirm the winner holds or flag any change
+explicitly.
+
+---
+
 ## Experiment log (append-only)
 
 ### 2026-12-20 — Campaign #1 (initial baseline)
@@ -1691,3 +1751,39 @@ point in cycle 2.
   cycle-2 dedicated-script pattern, items 2–5). The combo file remains
   registered in `custom/` — any future full campaign auto-discovers it
   (ranking pool 37 → 38). §1/§2 tables unchanged.
+
+### 2026-12-21 08:10 AEDT — Cycle 3 seeded on "resume research"; item 1 WF-lens diagnostic (verdict LENS-DISMISSIVE)
+
+- **Trigger:** user instruction "resume research" (chat, 08:00 AEDT);
+  cron job `28754b4baed3` re-enabled after the cycle-2 pause. Cycle 3
+  seeded in the ledger — narrow scope: resolve the WF-lens anomaly
+  (cycle-2 open question (a)) + fresh-data re-validation once a new
+  daily bar exists. Not an open-ended search.
+- **Item 1 — WF-lens diagnostic** (analysis of the committed
+  `results/walkforward_final.json`; no new simulation; hypothesis +
+  falsifier pre-specified in `results/cycle3/wf_lens_diagnostic.json`
+  before the run):
+  - Harness reproduction: selection = argmax(train RA) in **36/36**
+    windows — no harness bug.
+  - Concentration HOLDS: `st_20_4.0`'s 18 picks = 3 blocks [12, 5, 1];
+    top-2 blocks = **94.4%** of picks; lag-1 autocorrelation 0.77 — two
+    trending-regime captures (the 12-block spans the 2020–22 train
+    period), not 18 independent votes.
+  - Skill FAILS: hit rate 14/36 = 0.389 vs 0.333 chance (within noise);
+    selected mean OOS +11.98% is **below** `st_20_4.0`'s own pool mean
+    +12.33% — the dynamic rule adds nothing over statically holding it.
+  - Pre-specified rule → **LENS-DISMISSIVE**; cycle-2 open question (a)
+    resolved; the item-4 PROTOCOL-SENSITIVE flag is explained (the
+    lens measures train-regime dominance; it never carried independent
+    weight under any protocol variant).
+  - Honest counter-evidence recorded: `st_20_4.0` selected-window OOS
+    mean +18.88% (beat B&H 9/18) vs `sma100_filter` −0.73% (3/10) —
+    consistent with sma100's defensive design (the per-window OOS-return
+    metric does not capture drawdown protection).
+- **Results:** `results/cycle3/wf_lens_diagnostic.json` · REPORT.md
+  §15.1 · ledger cycle-3 item 1 done.
+- **Winner:** `sma100_filter` stands (no change; mission criteria
+  untouched — mean sweep rank 15.5 vs 28.5, strict-tail RA 50.42 vs
+  31.06). Item 2 (data refresh) pending a fresh daily bar — earliest
+  useful fetch 2026-12-22 AEDT.
+- **Research only — not financial advice.**

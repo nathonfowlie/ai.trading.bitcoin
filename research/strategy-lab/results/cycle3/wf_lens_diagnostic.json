@@ -1,0 +1,194 @@
+{
+ "analyzed_at": "2026-12-21T08:10:00+11:00",
+ "question": "ledger cycle2 open_questions[0]: why does the WF selection-frequency lens favour st_20_4.0 despite poor cross-span consistency?",
+ "harness_reproduction": {
+  "selection_equals_argmax_train_ra_all_36_windows": true,
+  "mismatches": []
+ },
+ "selection_sequence_blocks": [
+  {
+   "candidate": "sma100_filter",
+   "n": 1
+  },
+  {
+   "candidate": "macd_17_21_12",
+   "n": 5
+  },
+  {
+   "candidate": "st_20_4.0",
+   "n": 12
+  },
+  {
+   "candidate": "sma100_filter",
+   "n": 3
+  },
+  {
+   "candidate": "st_20_4.0",
+   "n": 1
+  },
+  {
+   "candidate": "sma100_filter",
+   "n": 4
+  },
+  {
+   "candidate": "st_20_4.0",
+   "n": 5
+  },
+  {
+   "candidate": "sma100_filter",
+   "n": 2
+  },
+  {
+   "candidate": "macd_17_21_12",
+   "n": 3
+  }
+ ],
+ "st_20_4.0_analysis": {
+  "total_picks": 18,
+  "n_blocks": 3,
+  "largest_blocks": [
+   12,
+   5,
+   1
+  ],
+  "top2_blocks_share": 0.944,
+  "lag1_autocorrelation_sequence": 0.771,
+  "pick_windows": [
+   [
+    "2019-06-13",
+    "2019-09-10"
+   ],
+   [
+    "2019-09-11",
+    "2019-12-09"
+   ],
+   [
+    "2019-12-10",
+    "2020-03-08"
+   ],
+   [
+    "2020-03-09",
+    "2020-06-06"
+   ],
+   [
+    "2020-06-07",
+    "2020-09-04"
+   ],
+   [
+    "2020-09-05",
+    "2020-12-03"
+   ],
+   [
+    "2020-12-04",
+    "2021-03-03"
+   ],
+   [
+    "2021-03-04",
+    "2021-06-01"
+   ],
+   [
+    "2021-06-02",
+    "2021-08-30"
+   ],
+   [
+    "2021-08-31",
+    "2021-11-28"
+   ],
+   [
+    "2021-11-29",
+    "2022-02-26"
+   ],
+   [
+    "2022-02-27",
+    "2022-05-27"
+   ],
+   [
+    "2023-02-22",
+    "2023-05-22"
+   ],
+   [
+    "2024-05-17",
+    "2024-08-14"
+   ],
+   [
+    "2024-08-15",
+    "2024-11-12"
+   ],
+   [
+    "2024-11-13",
+    "2025-02-10"
+   ],
+   [
+    "2025-02-11",
+    "2025-05-11"
+   ],
+   [
+    "2025-05-12",
+    "2025-08-09"
+   ]
+  ],
+  "selected_window_oos": {
+   "windows_selected": 18,
+   "mean_oos_return_pct": 18.88,
+   "median_oos_return_pct": 10.85,
+   "beats_bh": 9
+  }
+ },
+ "predictive_skill": {
+  "riskadj_hits_vs_oos_best": 14,
+  "hit_rate": 0.389,
+  "chance_level_3_candidates": 0.333,
+  "selected_mean_oos_return_pct": 11.98,
+  "pool_mean_oos_return_pct": {
+   "sma100_filter": 10.26,
+   "macd_17_21_12": 7.94,
+   "st_20_4.0": 12.33
+  },
+  "per_candidate_selected_windows": {
+   "sma100_filter": {
+    "windows_selected": 10,
+    "mean_oos_return_pct": -0.73,
+    "median_oos_return_pct": 0.0,
+    "beats_bh": 3
+   },
+   "macd_17_21_12": {
+    "windows_selected": 8,
+    "mean_oos_return_pct": 12.35,
+    "median_oos_return_pct": 11.26,
+    "beats_bh": 3
+   },
+   "st_20_4.0": {
+    "windows_selected": 18,
+    "mean_oos_return_pct": 18.88,
+    "median_oos_return_pct": 10.85,
+    "beats_bh": 9
+   }
+  },
+  "oracle_final_aud": 2332916.13,
+  "riskadj_final_aud": 162575.54
+ },
+ "regime_breakdown": {
+  "bull_windows": {
+   "n": 22,
+   "riskadj_picks": {
+    "sma100_filter": 4,
+    "macd_17_21_12": 5,
+    "st_20_4.0": 13
+   }
+  },
+  "bear_windows": {
+   "n": 14,
+   "riskadj_picks": {
+    "sma100_filter": 6,
+    "macd_17_21_12": 3,
+    "st_20_4.0": 5
+   }
+  }
+ },
+ "verdict_rule": {
+  "a_concentration_holds": true,
+  "b_predictive_skill_holds": false,
+  "lens_dismissive": true,
+  "rule": "pre-specified above (docstring): lens dismissive iff concentration AND no OOS skill; otherwise escalate nomination review"
+ }
+}

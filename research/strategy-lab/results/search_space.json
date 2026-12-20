@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T03:32:00+11:00",
+  "updated_at": "2026-12-21T08:10:00+11:00",
   "spans": [
     "10y",
     "5y",
@@ -705,10 +705,40 @@
         "report_section": "REPORT.md section 14.5",
         "cron_paused": "28754b4baed3 paused 2026-12-21 03:32 AEDT (verified live)",
         "open_questions_for_any_future_cycle": [
-          "why the WF selection-frequency lens keeps favouring st_20_4.0 despite its poor cross-span consistency (item-4 flag)",
+          "RESOLVED (cycle-3 item 1, 2026-12-21): why the WF selection-frequency lens keeps favouring st_20_4.0 despite its poor cross-span consistency (item-4 flag)",
           "any user-directed direction"
         ]
       }
+    },
+    "cycle3": {
+      "seeded_at": "2026-12-21T08:10:00+11:00",
+      "seeded_by": "review agent (btc-strategy-lab) on user instruction 'resume research' (chat, 2026-12-21 08:00 AEDT); job re-enabled after cycle-2 pause",
+      "goal": "Resolve the cycle-2 open questions still on the record. Item 1: diagnose why the WF selection-frequency lens keeps favouring st_20_4.0 despite its poor cross-span consistency (the item-4 PROTOCOL-SENSITIVE flag).",
+      "scope_note": "Narrow, in-scope: analysis of the COMMITTED walk-forward results only (no new simulation, no data refresh - last fetch 2026-12-20 22:00, same calendar day, a refresh now adds at most a partial bar). The cycle-1 exhaustion criteria remain met; cycle 3 does not re-open the search.",
+      "items": [
+        {
+          "id": "wf_lens_diagnostic",
+          "status": "done",
+          "hypothesis": "st_20_4.0's 18/36 selection plurality under the riskadj rule is driven by a few autocorrelated regime blocks rather than broad-based selection skill; if so the WF selection-frequency lens is NOT independent evidence and does not displace the sma100_filter nomination, which rests on the mission's criteria (cross-span consistency + strict-tail OOS survival), not on selection frequency.",
+          "falsifier_prespecified": "Lens DISMISSIVE iff (a) st_20_4.0's picks concentrate in <=3 blocks with the top-2 blocks covering >=80% of picks AND (b) the rule shows no OOS predictive skill (hit rate not clearly above the 1/3 chance level, OR selected-candidate mean OOS not above the best static pool mean). If concentration or skill is genuinely broad, escalate the nomination review.",
+          "result": {
+            "verdict": "lens-dismissive (cycle-2 open question (a) resolved)",
+            "evaluated_at": "2026-12-21T08:10:00+11:00",
+            "results_file": "results/cycle3/wf_lens_diagnostic.json",
+            "summary": "Harness reproduces 36/36 (selection = argmax train RA, no bug). Concentration HOLDS: st_20_4.0's 18 picks = 3 blocks [12,5,1]; top-2 = 94.4% of picks; lag-1 autocorrelation 0.77 - two trending-regime captures, not 18 independent votes. Skill FAILS to hold: hit rate 14/36 = 0.389 vs 0.333 chance (within noise); selected-candidate mean OOS +11.98% is BELOW st_20_4.0's own pool mean +12.33%, i.e. the dynamic switching adds nothing over statically holding st_20_4.0. Pre-specified rule => LENS-DISMISSIVE. The WF selection-frequency count is autocorrelated and skill-free; it neither supports st_20_4.0 over sma100 nor undermines sma100. The nomination stands on the mission's criteria where sma100_filter beats st_20_4.0 outright: mean sweep rank 15.5 vs 28.5 and strict 10y-tail RA 50.42 vs 31.06. HONEST CAVEAT recorded: in the windows the rule picked, st_20_4.0 did fine (selected-window OOS mean +18.88%, beat B&H 9/18) while sma100_filter's selected-window OOS mean was -0.73% (beat B&H 3/10) - consistent with sma100 being a low-turnover drawdown-control filter whose edge lives in the strict tail and cross-span consistency, not in any single 90-day window. No winner change."
+          }
+        },
+        {
+          "id": "data_refresh_revalidation",
+          "status": "pending",
+          "note": "Last fetch 2026-12-20 22:00 AEDT (bars through 2026-12-20). A refresh only adds a new daily bar after the 2026-12-21 bar completes - earliest useful fetch 2026-12-22 AEDT (same-day rule: if run earlier, note and proceed). Then: snapshot current dataset per the cycle-2 data policy, fetch, re-run campaign.py exactly once, recompute the pre-specified FINAL pool's strict-tail RAs and per-span rankings; confirm the winner holds on the new bar or flag any change explicitly. Hypothesis (pre-specified): rankings and the winner's strict-tail lead are stable under one additional bar, as in the cycle-2 refresh."
+        }
+      ],
+      "completion_criteria": [
+        "item 1 (wf_lens_diagnostic) done - 2026-12-21",
+        "item 2 (data_refresh_revalidation) done on a fresh daily bar: winner rankings + strict-tail RA confirmed or flagged",
+        "then declare cycle 3 complete; winner stands unless fresh evidence displaces it (no silent switch); pause cron unless the user directs otherwise"
+      ]
     }
   }
 }
