@@ -46,6 +46,11 @@ living report of performance, observations, risks and recommendations.
    Australia/Sydney local time — AEDT (UTC+11) in daylight saving, AEST
    (UTC+10) in winter — never raw UTC. Harness JSON keeps UTC; the
    human-facing report is always localised.
+10. **Metrics integration.** Results of every evaluated strategy (sweeps,
+    stop overlays, DCA rules, invented customs) must appear in the
+    headline performance sections of REPORT.md (§1/§2/§10/§11) with
+    per-span numbers — final AUD, return, max DD, OOS-tail return,
+    verdict. An experiment-log entry alone is not sufficient.
 
 ## The lab (quick reference)
 

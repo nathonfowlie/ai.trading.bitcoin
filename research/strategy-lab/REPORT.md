@@ -53,6 +53,11 @@ Bottom of every span, always: **mean-reversion** (`rsi_meanrev_7` ranked
 asset, in this decade, buying dips against the trend is the worst thing you
 can do — confirmed again on refreshed data.
 
+**Invented strategies (custom #1–#4):** evaluated 2026-12-20 — two KEEP
+(`momentum_trend_hybrid`, `drawdown_scaled_sizing`, both 4/4 OOS vs
+baseline), two REJECT. Full metrics in **§11**; the KEEPs feed the final
+walk-forward identification.
+
 **Regime note:** the 1y span (Dec 2025 → Dec 2026) is a bear market —
 BTC-AUD fell **−46%**; buy & hold ended at 5,415 AUD. The winners in that
 window are the ones that **got flat and stayed in cash** (`supertrend_10_2`
@@ -367,6 +372,66 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
    campaign rebuild per span — trailing_stop results therefore differ
    between the two passes of `sweep.py` itself. Cross-tool comparisons
    should use validation numbers only.
+
+---
+
+## 11. Invented strategies (custom #1–#4, evaluated 2026-12-20)
+
+Four strategies invented under the `custom/` protocol (hypothesis-first,
+frozen model, causal position series, full numbers in
+`results/custom/*.json`). Verdict rule pre-specified per strategy:
+**KEEP** only if it beats its named baseline on the untouched OOS tail,
+risk-adjusted, in **all four spans**; otherwise REJECT. Baselines are the
+closest existing family members — not strawmen.
+
+### Verdicts
+
+| # | Strategy | Hypothesis | Baseline | OOS wins | Verdict |
+|---|----------|------------|----------|---------:|---------|
+| 1 | `regime_gated_donchian` | ATR-percentile regime gate improves Donchian breakouts in chop | `donchian_55_20` | 1/4 | **REJECT** |
+| 2 | `momentum_trend_hybrid` | 252d momentum + 100d SMA trend filter | `tsmom_252` | 4/4 | **KEEP** |
+| 3 | `drawdown_scaled_sizing` | Scale exposure down as drawdown deepens | `vol_target_20` | 4/4 | **KEEP** |
+| 4 | `calendar_seasonality` | Calendar tilt on time-series momentum | `tsmom_252` | 0/4 | **REJECT** (null) |
+
+### Full-span performance (10,000 AUD start, frozen model)
+
+| Strategy | 10y | 5y | 3y | 1y | 10y max DD |
+|----------|----:|---:|---:|---:|-----------:|
+| `regime_gated_donchian` | 306,649 (+2,966%) | 14,494 (+45%) | 15,411 (+54%) | 9,857 (−1%) | −55.1% |
+| `drawdown_scaled_sizing` | 230,563 (+2,206%) | 10,821 (+8%) | 11,795 (+18%) | 6,975 (−30%) | **−55.1%** |
+| `calendar_seasonality` | 167,359 (+1,574%) | 21,967 (+120%) | 13,019 (+30%) | 7,673 (−23%) | −66.8% |
+| `momentum_trend_hybrid` | 124,771 (+1,148%) | 20,917 (+109%) | 14,998 (+50%) | 9,056 (−9%) | −65.7% |
+| *buy & hold (reference)* | *655,780 (+6,458%)* | *10,963 (+10%)* | *11,162 (+12%)* | *5,415 (−46%)* | *−82.3%* |
+
+### OOS tail returns (untouched 30% of each span)
+
+| Strategy | 10y | 5y | 3y | 1y | Beats baseline OOS (risk-adj.) |
+|----------|----:|---:|---:|---:|:------------------------------ |
+| `regime_gated_donchian` | +54.1% | −22.1% | +8.3% | −0.2% | 1/4 |
+| `momentum_trend_hybrid` | +50.0% | −19.1% | −9.4% | −9.4% | **4/4** |
+| `drawdown_scaled_sizing` | +17.9% | −40.6% | −26.8% | −18.5% | **4/4** |
+| `calendar_seasonality` | +30.2% | −45.8% | −21.9% | −21.9% | 0/4 |
+
+### What the verdicts show
+
+1. **Leaderboard ≠ evidence, again:** `regime_gated_donchian` posted the
+   highest 10y absolute return of any custom strategy (306,649 AUD) —
+   and was rejected. Its edge was in-sample (the ATR-percentile gate
+   blocked 197 of 346 10y breakouts) and did not survive the OOS tail in
+   3 of 4 spans. This is the clearest illustration in the lab of why the
+   OOS gate exists.
+2. **Two KEEPs:** `momentum_trend_hybrid` and `drawdown_scaled_sizing`
+   beat their baselines on the OOS tail, risk-adjusted, in all four
+   spans — the first invented strategies to clear the pre-specified bar.
+3. **Best risk improvement:** `drawdown_scaled_sizing` cut the 10y max
+   drawdown from −75.0% (its `vol_target_20` baseline) to **−55.1%**
+   while roughly doubling baseline-era returns — the standout risk
+   finding of the invention phase so far.
+4. **`calendar_seasonality` is null:** no OOS advantage in any span
+   (0/4) — rejected exactly as pre-specified.
+5. The two KEEPs feed the **final identification phase**: they join the
+   sweep survivors (`sma100_filter`, `macd_17_21_12`, `st_20_4.0`) for
+   the walk-forward protocol before any "most performant" claim.
 
 ---
 
