@@ -1,6 +1,6 @@
 {
   "meta": {
-    "run_at": "2026-12-20T06:11:23+00:00",
+    "run_at": "2026-12-20T06:20:59+00:00",
     "data_source": "Yahoo Finance chart API (BTC-AUD, range=10y, interval=1d)",
     "data_fetched_at": "2026-12-20T01:53:48.153673+00:00",
     "data_range": [

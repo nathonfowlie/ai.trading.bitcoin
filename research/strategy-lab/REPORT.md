@@ -4,8 +4,8 @@
 > every campaign run. Newest analysis at the top of each section; the
 > experiment log (bottom) is append-only.
 >
-> **Status:** ACTIVE — first full campaign complete
-> **Last updated:** 2026-12-20 (campaign run `2026-12-20T06:11:23+00:00`,
+> **Status:** ACTIVE — two campaigns complete (baseline + stability re-run)
+> **Last updated:** 2026-12-20 (campaign run `2026-12-20T06:20:59+00:00`,
 > data 2016-12-20 .. 2026-12-20, 3,652 daily BTC-AUD bars, fetched 2026-12-20)
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
@@ -298,3 +298,17 @@ For the bot's paper configuration, ranked by strength of evidence:
   rejected (last everywhere). DCA cadence rejected as a return lever.
   Stops validated as regime-dependent insurance only.
 - **Custom strategies invented:** none yet (queue in §9).
+
+### 2026-12-20 — Campaign #2 (stability re-run)
+
+- **Run:** `2026-12-20T06:20:59+00:00` · `campaign.py --validate` ·
+  same frozen data (2016-12-20..2026-12-20, fetched 2026-12-20T01:53Z).
+- **Diff vs #1:** none. Same data range; same per-span winners to the cent
+  (10y `supertrend_20_3` 1,303,013 · 5y `donchian_100_50` 23,486 ·
+  3y `trailing_stop_30` 20,154 · 1y `supertrend_10_2` 10,873); same
+  consistency-matrix ranks (sma100_filter 2.8, donchian_100_50 3.5,
+  supertrend_20_3 4.2); same OOS guard counts (10y 6/13, 5y 4/13,
+  3y 4/13, 1y 3/13).
+- **Verdict:** harness is deterministic; rankings are not an artifact of
+  run order. §1–§9 unchanged. No new observations.
+- **Custom strategies invented:** none (queue in §9 stands).
