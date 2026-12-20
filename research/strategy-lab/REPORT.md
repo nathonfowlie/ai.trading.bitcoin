@@ -6,15 +6,16 @@
 >
 > **Timezone:** all timestamps in this report are Australia/Sydney local time (AEDT, UTC+11 in daylight saving; AEST, UTC+10 in winter). Harness JSON keeps UTC.
 >
-> **Status:** ACTIVE — cycle 2 in progress: item 1 of 5 done (data refresh +
-> campaign #4 + ranking diff, 2026-12-20 22:01 AEDT run); next item
-> `winner_param_sensitivity`. Cycle 1 COMPLETE: winner `sma100_filter`
+> **Status:** ACTIVE — cycle 2 in progress: 3 of 5 items done (data
+> refresh + campaign #4 + ranking diff · parameter sensitivity ROBUST ·
+> cost sensitivity COST-ROBUST, §14); next item
+> `winner_wf_protocol_robustness`. Cycle 1 COMPLETE: winner `sma100_filter`
 > (§12, `st_20_4.0` documented alternative); three campaigns + 226-config
 > sweep (§10) + invented strategies (§11) + FINAL (§12).
-> **Last updated:** 2026-12-21 02:28 AEDT (§13 added: after-tax results — Australian
-> CGT at the 47% top bracket, no discount, per owner direction; campaign #4
-> tables unchanged: 37-entry pool incl. the 5 customs; data 2016-12-20 ..
-> 2026-12-20, 3,653 daily BTC-AUD bars)
+> **Last updated:** 2026-12-21 03:05 AEDT (§14.2 added: cycle-2 item 3
+> cost sensitivity — labelled deviation study, the frozen 0.5% model stays
+> canonical; campaign #4 tables unchanged: 37-entry pool incl. the 5
+> customs; data 2016-12-20 .. 2026-12-20, 3,653 daily BTC-AUD bars)
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
 fills · long-only · no leverage · no slippage/spread modelled · **paper
@@ -816,10 +817,10 @@ remain canonical on the cycle-1 frozen dataset (snapshot preserved);
 cycle-2 items run on the refreshed dataset (fetched 2026-12-20 22:00
 AEDT, 3,653 bars) and say so per item.
 
-Item status: 2/5 done — item 1 (data refresh + campaign diff, see the
-2026-12-21 01:25 log entry) and item 2 (parameter sensitivity, §14.1);
-items 3–5 queued (cost sensitivity · WF-protocol robustness · combo
-hypothesis).
+Item status: 3/5 done — item 1 (data refresh + campaign diff, see the
+2026-12-21 01:25 log entry), item 2 (parameter sensitivity, §14.1) and
+item 3 (cost sensitivity, §14.2); items 4–5 queued (WF-protocol
+robustness · combo hypothesis).
 
 ### 14.1 Item 2 — winner parameter sensitivity: verdict **ROBUST**
 
@@ -876,6 +877,51 @@ neighbour has a strictly negative strict-tail RA.
 - Exposure is stable across the grid (10y: 53–54%), so the verdict is not
   an exposure artefact; trade counts fall monotonically with window
   (162 → 90), fee drag with them.
+
+### 14.2 Item 3 — winner cost sensitivity: verdict **COST-ROBUST**
+**(labelled deviation study)**
+
+**Pre-specified fees** (fixed before any run): 0.3% / 0.5% / 1.0% per
+side. This is a **labelled deviation study**: the frozen model
+(0.5%/side) remains canonical for every claim in this report; the fee
+deviations below change nothing else. Runner:
+`cycle2_cost_sensitivity.py`; results:
+`results/cycle2/winner_cost_sensitivity.json`. Refreshed data (3,653
+bars, fetched 2026-12-20 22:00 AEDT); all four spans at every fee level;
+close fills, long-only, 10,000 AUD start.
+
+Table format parallel to §14.1 (per-span Final AUD / Return / Max DD);
+the last column is the strict 10y-tail OOS RA.
+
+| Fee/side | 10y Final AUD | 10y Ret | 10y Max DD | 5y Final AUD | 5y Ret | 5y Max DD | 3y Final AUD | 3y Ret | 3y Max DD | 1y Final AUD | 1y Ret | 1y Max DD | Strict-tail RA |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.3% | 1,336,974 | +13,269.7% | −64.7% | 24,848 | +148.5% | −36.2% | 18,294 | +82.9% | −36.2% | 10,361 | +3.6% | −13.0% | 65.43 |
+| **0.5% (frozen)** | **1,060,145** | **+10,501.5%** | **−66.1%** | **22,038** | **+120.4%** | **−38.3%** | **16,955** | **+69.5%** | **−38.3%** | **10,238** | **+2.4%** | **−13.1%** | **51.00** |
+| 1.0% | 593,553 | +5,835.5% | −69.3% | 16,326 | +63.3% | −43.0% | 14,021 | +40.2% | −43.0% | 9,935 | −0.7% | −13.6% | 19.18 |
+| Buy & hold 0.5% (ref) | 647,259 | +6,372.6% | −82.3% | 10,821 | +8.2% | −66.0% | 11,017 | +10.2% | −65.3% | 5,345 | −46.6% | −55.0% | −22.13 |
+
+**Pre-specified rule:** the winner is cost-robust iff its strict-tail RA
+stays positive at 1.0%/side.
+
+- Strict-tail RA by fee: 0.3% → **65.43** · 0.5% → **51.00** · 1.0% →
+  **19.18**. Positive at every fee level including the 2× stress fee —
+  rule **passes**.
+- Trade counts are identical at every fee (116 over 10y, 38 on the
+  tail): the position series is fee-independent by construction, so fees
+  act as pure drag, not a behaviour change. 10y fee drag scales roughly
+  linearly: 182,077 / 255,575 / 336,077 AUD.
+- The margin over buy & hold on the strict tail survives the stress: B&H
+  tail RA is −21.91 / −22.13 / −22.68 at the three fees (a single entry
+  fee, no trading), while the winner stays +19.2 even at 1.0%/side.
+- At 1.0%/side the 1y span turns slightly negative (−0.7% vs +2.4% at
+  the frozen fee) — the low-trade-count bear span is the most
+  fee-sensitive; the pre-specified rule judges the strict 10y tail, which
+  remains positive.
+- **Consistency check:** the 0.5% row reproduces item 2's window-100
+  numbers to the cent on all four spans and the tail (harness wiring
+  verified before publishing).
+- **Verdict: COST-ROBUST.** No winner change; the frozen 0.5%/side model
+  remains canonical.
 
 ---
 
@@ -1366,3 +1412,29 @@ neighbour has a strictly negative strict-tail RA.
   22:01); §1/§2 tables remain current — no regeneration needed.
 - Cycle-2 progress: 2/5 items done. Next queued: `winner_cost_sensitivity`
   (labelled deviation study; the frozen 0.5% model stays canonical).
+
+### 2026-12-21 03:05 AEDT — Cycle 2 item 3: winner cost sensitivity (verdict COST-ROBUST)
+
+- **Ledger step:** cycle-2 item 3 `winner_cost_sensitivity` (first queued
+  item; labelled deviation study — the frozen 0.5%/side model stays
+  canonical for every claim).
+- **Run:** `cycle2_cost_sensitivity.py` — pre-specified fees
+  {0.3%, 0.5%, 1.0%}/side fixed before the run; refreshed data (3,653
+  bars, fetched 2026-12-20 22:00 AEDT); all four spans per fee level +
+  strict 10y tail; buy & hold at every fee as reference. Results:
+  `results/cycle2/winner_cost_sensitivity.json`; headline table: §14.2.
+- **Pre-specified rule:** cost-robust iff strict-tail RA stays positive
+  at 1.0%/side. Tail RA by fee: 65.43 / 51.00 / 19.18 → **COST-ROBUST**.
+  Trade counts fee-invariant (116 over 10y, 38 on the tail) — fees are
+  pure drag, not a behaviour change; B&H tail RA ≈ −22 at every fee, so
+  the winner's strict-tail margin survives the 2× fee stress. The 1y span
+  turns −0.7% at 1.0%/side (the low-trade-count bear span is the most
+  fee-sensitive); recorded, rule judged on the strict 10y tail.
+- **Consistency check:** the 0.5% row reproduces item-2 window-100 to the
+  cent on all four spans and the tail — harness wiring verified before
+  publishing.
+- **Tables:** `campaign.json` unchanged this tick (no campaign re-run);
+  §1/§2 tables remain current — no regeneration needed.
+- Cycle-2 progress: 3/5 items done. Next queued:
+  `winner_wf_protocol_robustness` (monthly-window and train-730d
+  variants on the same pre-specified FINAL pool).

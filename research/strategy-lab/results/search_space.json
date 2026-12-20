@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T02:55:00+11:00",
+  "updated_at": "2026-12-21T03:05:00+11:00",
   "spans": [
     "10y",
     "5y",
@@ -637,7 +637,7 @@
         },
         {
           "id": "winner_cost_sensitivity",
-          "status": "queued",
+          "status": "done",
           "deviation_study": true,
           "note": "LABELED DEVIATION STUDY — the frozen model (0.5%/side) remains canonical for all claims; deviations reported explicitly per mission.",
           "fees_prespecified": [
@@ -645,7 +645,13 @@
             0.005,
             0.01
           ],
-          "robustness_rule_prespecified": "Winner is cost-robust iff its strict-tail RA stays positive at 1.0%/side (low trade count expected to limit sensitivity)."
+          "robustness_rule_prespecified": "Winner is cost-robust iff its strict-tail RA stays positive at 1.0%/side (low trade count expected to limit sensitivity).",
+          "result": {
+            "verdict": "cost-robust",
+            "evaluated_at": "2026-12-21T03:05:00+11:00",
+            "results_file": "results/cycle2/winner_cost_sensitivity.json",
+            "summary": "Pre-specified fees {0.3%, 0.5%, 1.0%}/side on refreshed data (3,653 bars, fetched 2026-12-20 22:00 AEDT). Winner sma100_filter strict-tail RA by fee: 65.43 (0.3%) / 51.00 (0.5%) / 19.18 (1.0%) - positive at every fee level incl. the 2x stress fee; pre-specified rule PASSES -> COST-ROBUST. Trade counts fee-invariant (116 over 10y, 38 on the tail): fees act as pure drag, not a behaviour change; 10y final AUD 1,336,974 / 1,060,145 / 593,553; 10y fee drag 182,077 / 255,575 / 336,077 AUD. B&H strict-tail RA stays ~ -22 at every fee (single entry fee), so the winner's strict-tail margin survives the stress. Consistency check: the 0.5% row reproduces item-2 window-100 to the cent on all spans + tail. Note: the 1y span turns -0.7% at 1.0%/side (vs +2.4% frozen) - the low-trade-count bear span is the most fee-sensitive; the rule judges the strict 10y tail. No winner change; frozen model remains canonical."
+          }
         },
         {
           "id": "winner_wf_protocol_robustness",
