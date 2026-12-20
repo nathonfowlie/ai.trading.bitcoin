@@ -513,3 +513,6 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
   a strict alpha test; the 3y-tail win leans on 8.8% exposure (mostly
   cash); selection across the 5-item queue is still in play — the walk-
   forward phase is the arbiter, not this verdict. Ledger queue: 2/5 done.
+- **Push duty (AGENTS.md rule 8):** commit `15426d6` is local; `git push
+  origin main` was blocked by the cron approval policy at 2026-12-20T06:55Z
+  — push awaits user approval (not retried per policy).
