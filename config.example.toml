@@ -33,30 +33,31 @@ min_request_interval_s = 0.25  # simple rate limit between requests
 # sample_path = "bot/data/sample_feed.json"  # default: bundled fixture
 
 [strategy]
+# donchian  = Donchian channel breakout (THE DEFAULT): buy a close above the
+#             prior entry_window-day high, sell the full balance on a close
+#             below the prior exit_window-day low (long-only, cash otherwise)
+# dca       = buy a fixed AUD amount on a schedule (optionally value-averaged)
 # sma_cross = short/long simple-moving-average crossover (the demo strategy)
-# dca       = buy a fixed AUD amount on a schedule
-# donchian  = Donchian channel breakout: buy a close above the prior
-#             entry_window-day high, sell the full balance on a close below
-#             the prior exit_window-day low (long-only, cash otherwise)
-type = "sma_cross"
+type = "donchian"
 
 [strategy.params]
-fast = 5                    # short SMA window (ticks)
-slow = 20                   # long SMA window (ticks)
-order_size_aud = 250.0      # AUD to buy on a golden cross (sell = full balance)
+entry_window = 55           # buy when the close breaks above the prior N-day high
+exit_window = 20            # sell the full balance below the prior M-day low
+order_size_aud = 250.0      # AUD to buy on a breakout
 
 # --- dca alternative (comment the [strategy] block above and use this) ------
 # type = "dca"
 # [strategy.params]
 # amount_aud = 100.0        # AUD per buy
 # interval_seconds = 3600   # seconds between buys
+# mode = "fixed"            # or "value_avg" — spend more when cheap (w = 1/price)
 
-# --- donchian alternative (comment the [strategy] block above and use this) --
-# type = "donchian"
+# --- sma_cross alternative (comment the [strategy] block above and use this) --
+# type = "sma_cross"
 # [strategy.params]
-# entry_window = 55         # buy when the close breaks above the prior N-day high
-# exit_window = 20          # sell the full balance below the prior M-day low
-# order_size_aud = 250.0    # AUD to buy on a breakout
+# fast = 5                  # short SMA window (ticks)
+# slow = 20                 # long SMA window (ticks)
+# order_size_aud = 250.0    # AUD to buy on a golden cross (sell = full balance)
 
 [risk]
 # Conservative defaults.  Every rejection is journaled with its reason.

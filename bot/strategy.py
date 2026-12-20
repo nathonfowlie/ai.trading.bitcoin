@@ -2,14 +2,17 @@
 
 Three built-ins:
 
-* :class:`DcaStrategy` — buy a fixed AUD amount on a time schedule.
+* :class:`DcaStrategy` — buy on a schedule: a fixed AUD amount (``fixed``,
+  the default) or value-averaged (``value_avg``: weight ``1/price`` — spend
+  more AUD when price is low).
 * :class:`SmaCrossStrategy` — short/long simple-moving-average crossover
   (the demo strategy): buy on a golden cross, sell everything on a death
   cross.
-* :class:`DonchianChannelStrategy` — Donchian channel breakout: buy a close
-  above the prior N-day high, sell on a close below the prior M-day low
-  (long-only, cash otherwise).  The best-performing family of the
-  cross-strategy experiment over the last year, mostly by staying flat.
+* :class:`DonchianChannelStrategy` — Donchian channel breakout (the default
+  strategy): buy a close above the prior N-day high, sell on a close below
+  the prior M-day low (long-only, cash otherwise).  The best-performing
+  family of the cross-strategy experiment over the last year, mostly by
+  staying flat.
 
 Strategies are pure functions of (market tick, portfolio view, current time):
 they never touch the network, the clock or the broker directly, which keeps
@@ -61,32 +64,93 @@ class Strategy(Protocol):
 
 
 class DcaStrategy:
-    """Buy a fixed AUD amount every ``interval_seconds``.
+    """Buy on a schedule: a fixed AUD amount, or value-averaged.
 
     The first tick after start (re)buys immediately; subsequent buys happen
     once the interval has elapsed.  ``now`` is injected by the engine.
+
+    ``mode`` selects the allocation rule:
+
+    * ``"fixed"`` (default) — every buy is ``amount_aud``.
+    * ``"value_avg"`` — each buy is scaled by the current price's weight
+      relative to the mean weight since the first buy, ``w = 1/price``::
+
+          spend = amount_aud * w / mean(w)
+
+      so more AUD is spent when price is low and less when high (the
+      DCA-variant experiment's winner: it beat fixed DCA in 11 of 11
+      start-date windows over ten years).  The first buy is exactly
+      ``amount_aud`` (the mean of one weight is that weight) and a constant
+      price reproduces fixed mode exactly.
+
+    The strategy only scales ``amount_aud`` — fees stay with the paper
+    engine, and the risk caps still apply to every buy.
     """
 
     name = "dca"
 
-    def __init__(self, amount_aud: float = 100.0, interval_seconds: float = 3600.0) -> None:
+    def __init__(
+        self,
+        amount_aud: float = 100.0,
+        interval_seconds: float = 3600.0,
+        mode: str = "fixed",
+    ) -> None:
         if amount_aud <= 0:
             raise ValueError("dca amount_aud must be positive")
         if interval_seconds <= 0:
             raise ValueError("dca interval_seconds must be positive")
+        if mode not in ("fixed", "value_avg"):
+            raise ValueError("dca mode must be 'fixed' or 'value_avg'")
         self.amount_aud = float(amount_aud)
         self.interval_seconds = float(interval_seconds)
+        self.mode = mode
         self._last_buy: datetime | None = None
+        # value_avg state: running sum of weights (1/price) and buy-tick count.
+        self._weight_sum: float = 0.0
+        self._buy_count: int = 0
 
     def on_tick(self, market, portfolio: PortfolioView, now: datetime) -> list[Order]:
         if self._last_buy is not None and (now - self._last_buy).total_seconds() < self.interval_seconds:
             return []
         self._last_buy = now
+        if self.mode == "fixed":
+            return [
+                Order(
+                    side="buy",
+                    amount_aud=self.amount_aud,
+                    reason=f"DCA: buy {self.amount_aud:.2f} AUD (interval {self.interval_seconds:.0f}s)",
+                    strategy=self.name,
+                )
+            ]
+        return self._value_avg_buy(market)
+
+    def _value_avg_buy(self, market) -> list[Order]:
+        """One value-averaged buy: spend scaled by ``w / mean(w)``, ``w = 1/price``."""
+        price = float(market.last_price)
+        if price <= 0:
+            log.debug("value_avg DCA: non-positive price %.2f; skipping buy", price)
+            return []
+        weight = 1.0 / price
+        self._weight_sum += weight
+        self._buy_count += 1  # the current tick counts towards the mean
+        mean_weight = self._weight_sum / self._buy_count
+        ratio = weight / mean_weight
+        spend = round(self.amount_aud * ratio, 2)
+        if spend <= 0.0:
+            log.debug(
+                "value_avg DCA: buy rounds to 0.00 AUD (weight %.6g vs mean %.6g); skipping",
+                weight,
+                mean_weight,
+            )
+            return []
         return [
             Order(
                 side="buy",
-                amount_aud=self.amount_aud,
-                reason=f"DCA: buy {self.amount_aud:.2f} AUD (interval {self.interval_seconds:.0f}s)",
+                amount_aud=spend,
+                reason=(
+                    f"DCA (value_avg): buy {spend:.2f} AUD at {price:.2f} "
+                    f"(weight {ratio:.2f}x mean)"
+                ),
                 strategy=self.name,
             )
         ]
@@ -292,6 +356,7 @@ def build_strategy(config) -> Strategy:
         return DcaStrategy(
             amount_aud=float(params.get("amount_aud", 100.0)),
             interval_seconds=float(params.get("interval_seconds", 3600.0)),
+            mode=str(params.get("mode", "fixed")),
         )
     if strategy_type == "sma_cross":
         return SmaCrossStrategy(

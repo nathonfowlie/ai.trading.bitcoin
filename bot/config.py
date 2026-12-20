@@ -32,7 +32,7 @@ class FeedConfig:
 
 @dataclass
 class StrategyConfig:
-    type: str = "sma_cross"  # dca | sma_cross | donchian
+    type: str = "donchian"  # donchian | dca | sma_cross
     params: dict = field(default_factory=dict)
 
 
@@ -154,7 +154,7 @@ def _parse_strategy(data: dict) -> StrategyConfig:
     params = _require("strategy", data, "params", dict, "strategy")
     cfg.params = dict(params) if params else {}
     allowed = {
-        "dca": {"amount_aud", "interval_seconds"},
+        "dca": {"amount_aud", "interval_seconds", "mode"},
         "sma_cross": {"fast", "slow", "order_size_aud"},
         "donchian": {"entry_window", "exit_window", "order_size_aud"},
     }
