@@ -11,10 +11,10 @@
 > `winner_param_sensitivity`. Cycle 1 COMPLETE: winner `sma100_filter`
 > (§12, `st_20_4.0` documented alternative); three campaigns + 226-config
 > sweep (§10) + invented strategies (§11) + FINAL (§12).
-> **Last updated:** 2026-12-21 01:25 AEDT (campaign #4 tables: 37-entry
-> pool incl. the 5 customs; data 2016-12-20 .. 2026-12-20, 3,653 daily
-> BTC-AUD bars, fetched 2026-12-20 22:00 AEDT; cycle-1 dataset snapshotted
-> to `results/snapshots/cycle1/`)
+> **Last updated:** 2026-12-21 02:28 AEDT (§13 added: after-tax results — Australian
+> CGT at the 47% top bracket, no discount, per owner direction; campaign #4
+> tables unchanged: 37-entry pool incl. the 5 customs; data 2016-12-20 ..
+> 2026-12-20, 3,653 daily BTC-AUD bars)
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
 fills · long-only · no leverage · no slippage/spread modelled · **paper
@@ -65,6 +65,15 @@ with `python make_dashboard.py` whenever `results/campaign.json` changes.
 
 Buy & hold's other ranks: #19 of 37 over 5 years, #24 over 3 years, #33
 over 1 year — it only reaches an overall top 10 through the 10-year window.
+
+**After tax (added 2026-12-21, §13):** Australian CGT at the top
+bracket (47%, no discount — owner direction) flips the 10-year leaderboard:
+buy & hold takes #1 overall at 349,268 AUD after tax, ahead of the best
+trader (220,829). Pre-tax the best trader was 2.01× buy & hold; after tax
+buy & hold is 1.58× the best trader — it pays tax once instead of every
+year. In the 5y/3y/1y windows the trend strategies still lead after tax
+(buy & hold's own raw return is too weak there). Model, assumptions and
+per-span tables: §13.
 
 ---
 
@@ -684,6 +693,119 @@ stated criteria. Both outputs are in `results/walkforward_final.json`.
 
 ---
 
+## 13. After-tax results — Australian CGT at the top bracket (added 2026-12-21)
+
+**Why this section exists.** The tables above are pre-tax. Australia taxes
+realised capital gains every financial year, and tax paid mid-way stops
+compounding — which flatters high-turnover strategies. The owner's direction
+(2026-12-21): assume the **top tax bracket** and **no CGT discount**.
+
+### 13.1 The tax model (every assumption stated, so it can be checked)
+
+- **Rate: 47% flat** — 45% top marginal rate + 2% Medicare levy.
+- **No CGT discount**, per owner direction. *Disclosure:* the 50% discount
+  for assets held more than 12 months remains law until 1 July 2027; the
+  Treasury Laws Amendment (Tax Reform No. 1) Act 2026 then replaces it with
+  cost-base indexation plus a 30% minimum tax, with a deemed sale on
+  30 June 2027 (first return affected: 2027–28; no crypto carve-out).
+  Applying 0% across 2016–2026 is therefore conservative — it overstates
+  tax on any position held over 12 months.
+- **Taxable event: each sale.** Buys are not taxable; unrealised gains are
+  not taxed until the position is sold (or the deemed exit below).
+- **Cost base: FIFO** (the ATO's default treatment). Buy fees join the cost
+  base; sell fees reduce proceeds.
+- **Australian financial years** (1 July – 30 June) are the tax buckets.
+  Capital losses net against gains and **carry forward indefinitely** —
+  they cannot offset salary.
+- **Tax is actually paid out of cash** at each financial year-end; if cash
+  is short, BTC is sold to raise it, and that sale's own gain is taxed in
+  the same year (solved to a fixed point). At window end the remaining
+  position is **deemed sold** at the final close, so strategies ending in
+  BTC compare fairly with strategies ending in cash.
+- **No Bitcoin network fees:** trades happen on an exchange (the Independent
+  Reserve model used throughout this lab), where on-chain fees do not apply.
+  A network fee only arises on withdrawal — 0.0001 BTC (~7 AUD at the
+  2026-12-20 feed price) — which this lab never does.
+- Record-keeping aid, **not tax advice**.
+
+### 13.2 The 10-year leaderboard flips
+
+| # | Strategy | Final, pre-tax (AUD) | Final, after tax (AUD) | Tax paid (AUD) | Trades |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | **buy_hold** (benchmark) | 647,259 | 349,268 | 297,991 | 1 |
+| 2 | supertrend_20_3 | 1,303,013 | 220,829 | 209,144 | 104 |
+| 3 | sma100_filter | 1,060,145 | 218,298 | 185,408 | 116 |
+| 4 | donchian_100_50 | 860,179 | 176,419 | 180,083 | 26 |
+| 5 | vol_target_20_6pct | 540,570 | 173,246 | 143,544 | 172 |
+| 6 | asymmetric_trend_exit | 710,742 | 151,193 | 125,209 | 74 |
+| 7 | sma_cross_10_30 | 707,796 | 142,306 | 157,230 | 128 |
+| 8 | donchian_55_20 | 689,207 | 136,779 | 146,945 | 66 |
+| 9 | vol_target_20 | 398,749 | 107,270 | 85,823 | 782 |
+| 10 | tsmom_126 | 351,992 | 97,478 | 113,061 | 114 |
+
+- **Buy & hold: #7 pre-tax → #1 after tax** (647,259 →
+  349,268 AUD). It trades once, so it pays tax once, at the
+  deemed exit — nothing is withdrawn along the way, so the full 10 years
+  compound.
+- **supertrend_20_3: #1 pre-tax → #2 after tax** (1,303,013 →
+  220,829). Its 104 trades meant tax in 8 of 10 financial
+  years; every withdrawal shrinks the base that compounds.
+- **The gap flips sign:** pre-tax the best trader beat buy & hold 2.01×;
+  after tax, buy & hold beats the best trader 1.58×.
+- **Turnover is the tax-efficiency variable.** donchian_100_50 (26 trades)
+  keeps 176,419 of its
+  860,179 pre-tax value; vol_target_20 (782 trades) keeps
+  107,270 of 398,749. More round
+  trips = more taxable events = more capital handed to the ATO before it can
+  compound.
+
+### 13.3 Shorter windows — trading still wins after tax
+
+In the 5y/3y/1y windows buy & hold's own raw return is weak (+8.2% /
++11.6% / −45.9%), so even after tax the trend strategies lead.
+
+| Span | After-tax winner | Winner, after tax (AUD) | Buy & hold, after tax (AUD) | Buy & hold rank (pre-tax → after tax) |
+| --- | --- | ---: | ---: | --- |
+| 5y | asymmetric_trend_exit | 18,053 | 10,461 | #19 → #15 |
+| 3y | trailing_stop_30 | 15,382 | 10,565 | #24 → #16 |
+| 1y | supertrend_10_2 | 10,463 | 5,345 | #33 → #33 |
+
+In the 1-year bear span most of the pool realises losses, so tax is zero
+for most entries (losses carry forward) and the after-tax ranking collapses
+onto the pre-tax one.
+
+### 13.4 Tax-efficiency levers (what the agent can act on)
+
+1. **Deferral is worth more than rate shopping.** Every financial year with
+   a taxable sale is a year the ATO takes 47 cents of each dollar before it
+   can compound. Fewer realisations = more compounding.
+2. **Loss harvesting works:** realised losses offset future gains
+   indefinitely — in the 1-year bear span that made tax exactly zero for
+   most of the pool.
+3. **Buy & hold is structurally the most tax-efficient strategy in the
+   study:** one taxable event, taxed once.
+4. **Forward-looking flag:** from 1 July 2027 the indexation + 30% minimum
+   tax regime applies, with a deemed sale on 30 June 2027 — that changes
+   the calculus for long-held positions and is not modelled here (the
+   dataset ends 2026-12-20).
+
+### 13.5 Verification
+
+- The overlay was proved **equivalent to the canonical engine at 0% tax**:
+  runs across all four spans reproduce `results/campaign.json` to the cent.
+- Buy & hold 10y was **hand-computed**: 647,259 − 0.47 × (647,259 × 0.995
+  − 10,000) = 349,268.33 AUD — matches the engine to the cent.
+- An **audit found and fixed a double-counting bug** before these numbers
+  were published: the "fully realised" figure subtracted the in-window tax
+  a second time (it had already left cash at each settlement). Fixed in
+  `tax_engine.py` (2026-12-21); all 148 runs recomputed; the largest unpaid
+  liability across the pool is 0.03 AUD.
+- Files: `tax_engine.py` (overlay) · `tax_campaign.py` (runner — never
+  touches `campaign.json`) · `results/campaign_tax.json` (all 148 taxed
+  runs, machine-readable).
+
+---
+
 ## Experiment log (append-only)
 
 ### 2026-12-20 — Campaign #1 (initial baseline)
@@ -1111,3 +1233,32 @@ stated criteria. Both outputs are in `results/walkforward_final.json`.
 - **Ledger:** cycle-2 item `data_refresh_campaign_diff` → done (result
   recorded). Next item: `winner_param_sensitivity` (SMA windows
   {70, 85, 100, 115, 130}; grid fixed before the run).
+
+### 2026-12-21 02:28 AEDT — Tax overlay: after-tax campaign (owner direction: top bracket, no CGT discount)
+
+- **Request (owner, 2026-12-21):** consider tax when looking at net
+  returns — "Australia doesn't do CGT discount anymore, and assume top tax
+  bracket."
+- **Built:** `tax_engine.py` (FIFO cost base, Australian financial-year
+  buckets, indefinite loss carry-forward, tax paid from cash at each
+  year-end with forced-sale gross-up, deemed exit at window end) +
+  `tax_campaign.py` (runner; writes only `results/campaign_tax.json`, never
+  `campaign.json`). 148 taxed runs = 37 entries × 4 spans; rate 47%
+  (45% + 2% Medicare levy), 0% discount per direction.
+- **Disclosure recorded in §13.1:** the 50% CGT discount for 12-month+
+  assets remains law until 1 July 2027 (Treasury Laws Amendment (Tax Reform
+  No. 1) Act 2026 replaces it with indexation + a 30% minimum tax from
+  then); applying 0% across the window is conservative.
+- **Verification:** rate-0 equivalence with the canonical engine reproduces
+  `campaign.json` to the cent; buy & hold 10y hand-computed to the cent
+  (349,268.33 AUD).
+- **Bug found in audit and fixed before publishing:** the "fully realised"
+  metric double-counted the in-window tax (already out of cash), showing
+  impossible negative after-tax values for flat-ending strategies. Fixed in
+  `tax_engine.py`; all runs recomputed.
+- **Headline result (§13):** tax flips the 10-year leaderboard — buy & hold
+  #7 pre-tax → #1 after tax (349,268 vs 220,829 for the best
+  trader). In the 5y/3y/1y windows the trend strategies still lead after
+  tax. The 1-year bear span realises losses for most of the pool → zero tax.
+- **No change to the pre-tax tables, rankings or the FINAL winner** — the
+  tax overlay is an additional lens, not a re-run of the campaign.
