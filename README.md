@@ -14,7 +14,7 @@ Given a config file, the bot:
 2. **Runs a rule-based strategy** that emits orders. Two built-ins:
    - `sma_cross` (the demo strategy): short/long simple-moving-average crossover — buy on a golden cross, sell the full balance on a death cross.
    - `dca`: buy a fixed AUD amount on a schedule.
-3. **Checks every order against risk limits** (max order size, max total position, max daily realised loss, max open orders). Anything over a limit is rejected and journaled with its reason; hitting the daily loss limit halts trading for the rest of the Australia/Sydney day.
+3. **Checks every order against risk limits** (max order size, max total position, max daily realised loss, max open orders). `max_order_size_aud` and the position cap apply to **buys only** — a position-closing sell is never blocked by order size, so the bot can always exit a position that grew past the cap (sells remain subject to the other limits, including a tripped daily-loss halt, which rejects everything). Anything over a limit is rejected and journaled with its reason; hitting the daily loss limit halts trading for the rest of the Australia/Sydney day.
 4. **Fills orders in a paper broker** at the current market price with a configurable fee model (default 0.5% taker — Independent Reserve's base tier), tracking cash AUD and BTC holdings with **FIFO cost basis** (fees included in acquisition cost, netted off proceeds). Portfolio state persists to JSON with atomic writes.
 5. **Journals every event** to an append-only JSONL log (orders, fills, rejections, halts, config loads, feed switches) and **exports ATO-ready records**: `trades.csv`, `trades.json` and a FIFO realised-gains summary (`summary.json`) with timestamps in both UTC and Australia/Sydney time, grouped by Australian financial year.
 
@@ -76,7 +76,7 @@ python -m pytest
 | `[strategy]` | `type` | `sma_cross` | `sma_cross` or `dca` |
 | `[strategy.params]` | `fast`, `slow`, `order_size_aud` | 5 / 20 / 250 | SMA windows and buy size (sma_cross) |
 | | `amount_aud`, `interval_seconds` | 100 / 3600 | Buy size and schedule (dca) |
-| `[risk]` | `max_order_size_aud` | 500 | Largest single order |
+| `[risk]` | `max_order_size_aud` | 500 | Largest single **buy** — exposure-increasing orders only; closing sells are exempt so the bot can always exit |
 | | `max_total_position_aud` | 5000 | Largest total BTC position value |
 | | `max_daily_realised_loss_aud` | 500 | Realised loss halts trading for the (Sydney) day |
 | | `max_open_orders` | 10 | Open-order cap (v1 fills instantly, so this is 0 in practice) |

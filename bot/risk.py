@@ -2,7 +2,11 @@
 
 Every order is checked against four conservative limits (all configurable):
 
-* ``max_order_size_aud``       — largest single order (default 500 AUD)
+* ``max_order_size_aud``       — largest single **buy** (default 500 AUD).
+  Caps exposure-increasing orders only: a position-closing sell whose
+  notional exceeds the cap is never blocked by it (the bot must always be
+  able to exit a position that grew past the cap), though such sells stay
+  subject to every other limit below.
 * ``max_total_position_aud``   — largest total BTC position value (default 5000 AUD)
 * ``max_daily_realised_loss_aud`` — realised loss that halts trading for the
   rest of the (Australia/Sydney) day (default 500 AUD)
@@ -94,7 +98,7 @@ class RiskManager:
         1. sanity (positive notional at current price)
         2. daily-loss halt (sticky for the Sydney day)
         3. open-order cap
-        4. max single order size
+        4. max single order size (buys only — exits are never size-blocked)
         5. max total position value (buys only)
         """
         limits = self.limits
@@ -131,8 +135,10 @@ class RiskManager:
                 f"open order cap reached ({state.open_orders} >= {limits.max_open_orders})",
             )
 
-        # 4. Max single order size -------------------------------------------
-        if notional > limits.max_order_size_aud:
+        # 4. Max single order size (buys grow exposure; closing sells must
+        #    never be size-blocked — the bot has to be able to exit a
+        #    position that grew past the cap). -------------------------------
+        if order.side == "buy" and notional > limits.max_order_size_aud:
             return RiskDecision(
                 False,
                 f"order size {notional:.2f} AUD exceeds max order size "

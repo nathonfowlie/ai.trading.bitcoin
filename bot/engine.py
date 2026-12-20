@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import logging
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 
 from . import __version__
 from .config import Config
@@ -183,9 +183,21 @@ class BotEngine:
         )
 
     def run_once(self) -> dict:
-        """Run a single tick end to end.  Returns a summary dict."""
-        now = self.now_fn()
+        """Run a single tick end to end.  Returns a summary dict.
+
+        The *logic clock* (strategy scheduling and daily-loss risk state) is
+        the feed's market timestamp when the feed provides one, falling back
+        to :attr:`now_fn` (wall time) otherwise.  This is what makes
+        backtests replay correctly on feed time: a year of daily candles
+        compresses into seconds of wall time, and scheduling/state keyed on
+        wall time would collapse it into a single day.  Journal ``ts_utc``
+        stays real wall time — the events really happened then.
+        """
+        wall_now = self.now_fn()
         market = self._get_market()
+        now = getattr(market, "timestamp", None) or wall_now
+        if getattr(now, "tzinfo", None) is None:  # defensive: naive feed timestamps
+            now = now.replace(tzinfo=timezone.utc)
         self.journal.log(EVENT_TICK, **market.as_dict())
 
         intents = self.strategy.on_tick(market, self.broker, now)
