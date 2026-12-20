@@ -4,10 +4,12 @@
 > every campaign run. Newest analysis at the top of each section; the
 > experiment log (bottom) is append-only.
 >
-> **Status:** ACTIVE — three campaigns complete (baseline + stability re-run
-> + weekly re-run)
-> **Last updated:** 2026-12-20 (campaign run `2026-12-20T06:23:13+00:00`,
-> data 2016-12-20 .. 2026-12-20, 3,652 daily BTC-AUD bars, fetched 2026-12-20)
+> **Status:** ACTIVE — three campaigns + systematic parameter sweep (226
+> configs, §10) complete
+> **Last updated:** 2026-12-20 (sweep validation
+> `2026-12-20T06:29:14+00:00`; campaign runs `06:11:23 / 06:20:59 /
+> 06:23:13`; data 2016-12-20 .. 2026-12-20, 3,652 daily BTC-AUD bars,
+> fetched 2026-12-20)
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
 fills · long-only · no leverage · no slippage/spread modelled · **paper
@@ -219,7 +221,7 @@ top-ranked across *all* spans, not just one) is the stronger signal.
   Yahoo Finance. Nothing here generalises to other markets, other decades,
   or intraday timeframes.
 - **Multiple comparisons.** 32 strategies × 4 spans + 150 stop variants +
-  32 DCA configs = ~314 scored configurations. The §5 guard quantifies how
+  32 DCA configs + 226 sweep configs (§10) ≈ 540 scored configurations. The §5 guard quantifies how
   much of any leaderboard is selection luck. Treat single-span wins as
   hypotheses, cross-span consistency as evidence.
 - **Idealised execution.** Same-day close fills, no slippage/spread/latency,
@@ -247,7 +249,8 @@ For the bot's paper configuration, ranked by strength of evidence:
    top-3/4 in three or four spans, trade rarely (fee-light), and were flat
    through the bear year's worst weeks. `donchian_100_50` additionally has
    the best 5y result (+134.9%) and the shallowest 10y drawdown of the
-   leaders (−48.6%).
+   leaders (−48.6%). The §10 sweep reinforces `sma100_filter`: it is the
+   best OOS survivor on the strict 10y tail (+69.5%, max DD −38.3%).
 2. **Keep `donchian_55_20` (current default) as the secondary.** Solid
    mid-table everywhere (rank 4–7), but dominated by the wider channel on
    risk-adjusted terms.
@@ -268,19 +271,98 @@ For the bot's paper configuration, ranked by strength of evidence:
 
 ## 9. Next experiments (queue for the agent)
 
+- [x] Exhaustive parameter sweep (226 configs × 12 families, §10) — done
+      2026-12-20; OOS survivors feed the walk-forward item below.
 - [ ] Refresh data when a new fetch lands; re-run campaign; diff rankings.
-- [ ] Walk-forward the two leaders (`sma100_filter`, `donchian_100_50`)
+- [ ] Walk-forward the OOS survivors (`sma100_filter`, `donchian_100_50`,
+      plus sweep picks `macd_17_21_12`, `st_20_4.0` — §10)
       with the `../strategies-experiment/walkforward.py` protocol (train
       365d → trade next 90d) across the full 10y — the strictest available
       test before any default-strategy change.
-- [ ] Invent 2–3 custom strategies (hypothesis-first, `custom/` protocol):
-      candidates = regime-switching (vol-of-vol gate on donchian),
-      AUD-weakness hedge (BTC-AUD vs BTC-USD divergence), and a
-      drawdown-scaled position size (vol_target with deeper de-risking).
+- [ ] Invent 2–3 custom strategies (hypothesis-first, `custom/` protocol).
+      Pre-hypothesised candidates now live in the sweep ledger
+      (`results/search_space.json` → `program.custom_queue`):
+      `regime_gated_donchian`, `momentum_trend_hybrid`,
+      `drawdown_scaled_sizing`, `calendar_seasonality` — plus the earlier
+      AUD-weakness-hedge idea. Reconcile the lists before building.
 - [ ] Fee-tier sensitivity sweep (0.1% / 0.25% / 0.5%) for the top 5 —
       does the ranking survive at a realistic tier?
 - [ ] Test `trailing_stop_30`'s 3y win against a re-entrant variant (its 2
       trades make it statistically meaningless as-is).
+
+## 10. Systematic parameter sweep (226 configs — added after campaign #3)
+
+Tool: `sweep.py` (commit `695cf32`). Pre-specified grids for 12 families —
+226 configs, each evaluated over all four spans; the grids were fixed before
+any sweep result existed. Resumable ledger: `results/search_space.json`
+(program phases + custom-strategy queue); raw outputs: `results/sweep/`.
+Selecting the best of 226 is still a multiple-comparisons problem (§5, §7) —
+the honest numbers are the `--validate` pass, not the leaderboard.
+
+### In-sample full-span leaders (selection-biased — hypotheses only)
+
+| Span | Config | Final AUD | Return | Max DD | Trades | Campaign registry winner |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| 10y | `st_14_4.0` | 1,579,509 | +15,695% | −60.7% | 94 | `supertrend_20_3` 1,303,013 |
+| 5y | `sma_cross_3_100` | 25,363 | +153.6% | −37.6% | 38 | `donchian_100_50` 23,486 |
+| 3y | `macd_17_35_12` | 22,128 | +121.3% | −21.1% | 43 | `trailing_stop_30` 20,154 |
+| 1y | `rsi_21_20` | 11,907 | +19.1% | −10.0% | 3 | `supertrend_10_2` 10,873 |
+
+The grid reaches beyond the frozen 32-strategy registry (`st_14_4.0` is not
+a campaign strategy). These figures span the full window **including the
+validation tail** — in-sample, never quote as evidence. Note the 1y leader
+is a mean-reversion config with 3 trades: the bear year rewards sitting in
+cash and `rsi_21_20` happened to sit still — its family fails the OOS test
+below, so this is luck, not signal.
+
+### OOS validation (`sweep.py --validate`, run 2026-12-20T06:29:14Z)
+
+Per family and span: rank configs on the 70% head only, take the winner,
+score it on the untouched 30% tail against buy & hold on the same tail.
+
+**Strict test — 10y tail (B&H +11.6%): 6/12 families beat it**
+
+| Family winner | OOS return | OOS max DD | Verdict |
+| --- | ---: | ---: | --- |
+| `sma100_filter` (trend_filter) | **+69.5%** | −38.3% | beat — best survivor |
+| `macd_17_21_12` (macd) | +55.8% | −27.6% | beat — best DD-adjusted |
+| `st_20_4.0` (supertrend) | +51.6% | −41.1% | beat |
+| `donchian_30_20` (donchian) | +24.4% | −40.4% | beat |
+| `sma_cross_3_30` (sma_cross) | +20.1% | −39.4% | beat |
+| `mix_90` (constant_mix) | +12.7% | −61.2% | beat — marginal (+1.1pp) |
+| `vt_40_6` (vol_target) | +11.6% | −65.3% | miss — ≈ B&H, worse DD |
+| `tsmom_21` (tsmom) | +0.9% | −48.6% | miss |
+| `trail_5` (trailing_stop) | +0.0% | 0.0% | miss — flat all tail |
+| `kama_40` (kama) | −11.1% | −52.5% | miss |
+| `boll_20_3.0` (bollinger) | −12.5% | −32.2% | miss |
+| `rsi_7_20` (rsi) | −35.3% | −55.0% | miss |
+
+**Bear tails (5y/3y/1y; B&H −54.7 / −42.3 / −33.3%):** excluding
+trailing_stop, 9/11, 9/11 and 11/11 families "beat" B&H — but on those
+tails, beating a −33% to −55% benchmark mostly means *losing less or
+sitting in cash*. That is capital preservation, not alpha; do not count it
+as evidence. The trailing_stop family's bear-tail "wins" are vacuous:
+verified **zero exposure days in every tail** (`oos_final_aud` exactly
+10,000.0) — flat beats any drawdown by definition.
+
+**Read:**
+1. `sma100_filter` is the convergent leader of the whole program so far:
+   consistency-rank #1 in the campaign (§1, avg rank 2.8) **and** the best
+   strict-tail OOS survivor here (+69.5%, DD −38.3%). Two independent
+   selection procedures pick it.
+2. Trend-following families (trend_filter, macd, supertrend, donchian,
+   slow sma_cross) dominate the strict tail; mean reversion (rsi,
+   bollinger) fails it again; fast variants and tight trailing stops add
+   nothing.
+3. Leaderboard ≠ evidence, concretely: the 10y full-span best is
+   `st_14_4.0`, but the 10y-tail validation winner is `st_20_4.0` —
+   different ranking windows pick different configs, and only the latter
+   carries an OOS number.
+4. Method note: the sweep's full-span figures build positions once from
+   the 10y start (full-history convention), while `--validate` and the
+   campaign rebuild per span — trailing_stop results therefore differ
+   between the two passes of `sweep.py` itself. Cross-tool comparisons
+   should use validation numbers only.
 
 ---
 
@@ -333,3 +415,32 @@ For the bot's paper configuration, ranked by strength of evidence:
 - **Verdict:** stability confirmed on a third consecutive run — no
   code, data or registry drift. §1–§9 unchanged. No new observations.
 - **Custom strategies invented:** none (queue in §9 stands).
+
+### 2026-12-20 — Sweep S1 (systematic parameter sweep + OOS validation)
+
+- **Run:** family sweeps 06:27:26–06:27:39Z, validation
+  `2026-12-20T06:29:14+00:00` · `sweep.py` · same frozen data
+  (2016-12-20..2026-12-20, 3,652 bars). Provenance: the tool and its
+  results landed in the repo **untracked during the campaign-#3 review
+  window** (a second writer session; authorship not attributable from
+  this side). Verified functional before acceptance — re-ran the donchian
+  family (resume path, identical results) — then committed as `695cf32`.
+  Report integration (§10 + this entry) completed after that commit.
+- **Tested:** 226 pre-specified configs × 12 families × 4 spans (grids
+  fixed before any result existed; the §5/§7 selection-bias caveat applies
+  in full). Artifacts: `results/sweep/*.json`, ledger
+  `results/search_space.json` (phases + custom queue), validation
+  `results/sweep/validation.json`.
+- **Results:** in-sample full-span leaders (hypotheses only): `st_14_4.0`
+  10y 1,579,509 AUD · `sma_cross_3_100` 5y 25,363 · `macd_17_35_12` 3y
+  22,128 · `rsi_21_20` 1y 11,907. OOS strict 10y tail: 6/12 families beat
+  B&H — `sma100_filter` +69.5%, `macd_17_21_12` +55.8%, `st_20_4.0`
+  +51.6%; mean reversion fails again. Bear-tail "wins" are mostly capital
+  preservation, not alpha; trailing_stop's four are vacuous (verified
+  flat: 0 exposure days, `oos_final_aud` = 10,000.0 exactly). Full
+  tables: §10.
+- **Verdict:** `sma100_filter` converges as program leader (campaign
+  consistency rank 2.8 + best strict-tail OOS). No default change
+  proposed — walk-forward on the survivors is the next gate (§9).
+- **Custom strategies invented:** none — four candidates pre-hypothesised
+  in the ledger queue (`program.custom_queue`).
