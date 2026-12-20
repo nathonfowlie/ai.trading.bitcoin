@@ -6,18 +6,20 @@
 >
 > **Timezone:** all timestamps in this report are Australia/Sydney local time (AEDT, UTC+11 in daylight saving; AEST, UTC+10 in winter). Harness JSON keeps UTC.
 >
-> **Status:** ACTIVE — cycle 2 in progress: 4 of 5 items done (data
-> refresh + campaign #4 + ranking diff · parameter sensitivity ROBUST ·
-> cost sensitivity COST-ROBUST · WF-protocol robustness PROTOCOL-SENSITIVE
-> — flagged, §14.3); next item `combo_filter_x_ddscaling`. Cycle 1
-> COMPLETE: winner `sma100_filter` (§12, `st_20_4.0` documented
-> alternative); three campaigns + 226-config sweep (§10) + invented
-> strategies (§11) + FINAL (§12).
-> **Last updated:** 2026-12-21 03:22 AEDT (§14.3 added: cycle-2 item 4
-> WF-protocol robustness — nomination flagged protocol-sensitive on the
-> selection-frequency lens; mission-criteria basis unchanged; campaign #4
-> tables unchanged: 37-entry pool incl. the 5 customs; data 2016-12-20 ..
-> 2026-12-20, 3,653 daily BTC-AUD bars)
+> **Status:** COMPLETE — cycle 2 finished, 5 of 5 items done (data
+> refresh + campaign #4 + ranking diff CONFIRMED · parameter sensitivity
+> ROBUST · cost sensitivity COST-ROBUST · WF-protocol robustness
+> PROTOCOL-SENSITIVE — flagged, §14.3 · combo hypothesis REJECT, §14.4).
+> Winner `sma100_filter` stands (§12; `st_20_4.0` documented alternative)
+> — no cycle-2 evidence displaces it; cycle declared complete and the
+> cron job paused per the completion criteria (§14.5). Cycle 1: three
+> campaigns + 226-config sweep (§10) + invented strategies (§11) + FINAL
+> (§12).
+> **Last updated:** 2026-12-21 03:32 AEDT (§14.4–§14.5 + custom #6 in
+> §11: cycle-2 item 5 `combo_filter_x_ddscaling` — REJECT by its
+> pre-specified falsifier; cycle-2 conclusion; campaign #4 tables
+> unchanged: 37-entry pool; data 2016-12-20 .. 2026-12-20, 3,653 daily
+> BTC-AUD bars)
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
 fills · long-only · no leverage · no slippage/spread modelled · **paper
@@ -491,15 +493,16 @@ verified **zero exposure days in every tail** (`oos_final_aud` exactly
 
 ---
 
-## 11. Invented strategies (custom #1–#5, evaluated 2026-12-20)
+## 11. Invented strategies (custom #1–#6; #1–#5 evaluated 2026-12-20, #6 cycle-2 2026-12-21)
 
-Five strategies invented under the `custom/` protocol (hypothesis-first,
+Six strategies invented under the `custom/` protocol (hypothesis-first,
 frozen model, causal position series, full numbers in
-`results/custom/*.json`). Every run covers all four spans (10y / 5y / 3y /
-1y). Verdict rule pre-specified per strategy: **KEEP** only if it beats
-its named baseline on the untouched OOS tail, risk-adjusted, in **all four
-spans**; otherwise REJECT. Baselines are the closest existing family
-members — not strawmen.
+`results/custom/*.json` and — for #6 — `results/cycle2/`). Every run
+covers all four spans (10y / 5y / 3y / 1y). Verdict rule pre-specified
+per strategy: **KEEP** only if it beats its named baseline on the
+untouched OOS tail, risk-adjusted, in **all four spans**; otherwise
+REJECT. Baselines are the closest existing family members — not
+strawmen.
 
 ### Best invented strategy per span (same format as §1)
 
@@ -526,6 +529,7 @@ on any span.
 | 3 | `drawdown_scaled_sizing` | Scale exposure down as drawdown deepens | `vol_target_20` | 4/4 | **KEEP** |
 | 4 | `calendar_seasonality` | Calendar tilt on time-series momentum | `tsmom_252` | 0/4 | **REJECT** (null) |
 | 5 | `asymmetric_trend_exit` | Fast 20d-high entry + slow SMA100 exit (hysteresis) | `donchian_55_20` | 2/4 | **REJECT** |
+| 6 | `combo_filter_x_ddscaling` | sma100 entry gate × DD-scaled vol-target sizing (cycle-2 item 5) | `sma100_filter` | 2/4 | **REJECT** |
 
 ### Full-span performance (10,000 AUD start, frozen model)
 
@@ -577,6 +581,50 @@ on any span.
    sweep survivors (`sma100_filter`, `macd_17_21_12`, `st_20_4.0`) for
    the walk-forward protocol before any "most performant" claim. The
    invented-strategies queue is now exhausted (5/5 with OOS verdicts).
+
+### Custom #6 — `combo_filter_x_ddscaling` (cycle-2 item 5, evaluated 2026-12-21): **REJECT**
+
+Hypothesis (pre-specified in the ledger and the module docstring before
+any run): the two cycle-1 KEEPs act on different knobs — `sma100_filter`
+decides WHETHER to be exposed, `drawdown_scaled_sizing` decides HOW MUCH
+— so combining them (trend gate × DD-scaled vol-target size) should
+preserve the strict-tail RA while cutting maxDD. Falsifier
+(pre-specified): **REJECT** if strict-tail RA < 40.3 (= 0.8 × 50.4) or
+the 10y full-span maxDD does not improve vs `sma100_filter` alone (the
+DD-span interpretation was fixed before the run, in the module
+docstring). Full-span table (refreshed data, 3,653 bars; buy & hold
+reference = campaign #4):
+
+| Span | Window | Strategy | Final AUD | Return | Max DD | Buy & hold | B&H return | B&H max DD |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10y | 2016-12-20 → 2026-12-20 | `combo_filter_x_ddscaling` | 354,140 | +3,441% | −37.1% | 647,259 | +6,373% | −82.3% |
+| 5y | 2021-12-20 → 2026-12-20 | `combo_filter_x_ddscaling` | 16,814 | +68.1% | −37.0% | 10,821 | +8.2% | −66.0% |
+| 3y | 2023-12-20 → 2026-12-20 | `combo_filter_x_ddscaling` | 14,831 | +48.3% | −37.0% | 11,017 | +10.2% | −65.3% |
+| 1y | 2025-12-20 → 2026-12-20 | `combo_filter_x_ddscaling` | 10,024 | +0.2% | −8.5% | 5,345 | −46.5% | −55.0% |
+
+OOS tails (untouched 30% of each span) vs the `sma100_filter` baseline:
+
+| Span | Combo tail return | Combo tail RA | Baseline tail RA | Win | Combo tail exposure |
+| --- | ---: | ---: | ---: | :---: | ---: |
+| 10y (strict, split 2023-12-21) | +48.7% | 30.15 | 51.00 | no | 46.1% |
+| 5y | −10.3% | −23.62 | −23.48 | no (marginal loss) | 29.0% |
+| 3y | +0.2% | −4.03 | −4.19 | yes (marginal, +0.16) | 21.5% |
+| 1y | −0.8% | −5.04 | −6.94 | yes (marginal, +1.90) | 37.1% |
+
+**Verdict: REJECT.** The falsifier's RA clause fails (30.15 < 40.3; also
+below the 40.8 recomputed-baseline floor); the maxDD clause passes
+(−37.1% vs −66.1% on the 10y full span — a real, large improvement) but
+the rule is a conjunction, so the hypothesis is falsified as written:
+the combo did **not** preserve the strict-tail RA. The OOS 3/4 rule also
+fails (2/4, and both wins are marginal bear-tail RA deltas — capital
+preservation, not alpha), so no cycle-2 walk-forward comparison follows.
+Honest reading: the sizing leg delivered exactly its design goal (shallower
+DDs on every span) but gave up upside everywhere — 10y +3,441% vs baseline
++10,501% — with 1,985 trades vs 116 (continuous sizing re-trades
+constantly; the fee model punishes that). `sma100_filter` alone remains
+the stronger strategy on the program's strict alpha test. The custom file
+stays registered in `custom/` (auto-discovered by any future full
+campaign; no campaign re-run this tick).
 
 ---
 
@@ -988,6 +1036,74 @@ split 2023-12-21):
   the cent (e.g. `sma100_filter` 1,060,144.59 / 22,038.35 / 16,954.86 /
   10,237.68 AUD); item 4 adds no new strategy, so the §1/§2 headline
   tables are unchanged.
+
+### 14.4 Item 5 — combo hypothesis (`combo_filter_x_ddscaling`): verdict **REJECT**
+
+The last cycle-2 item: combine the cycle-1 winner's entry gate with the
+DD-scaled sizing leg (custom #6, hypothesis + falsifier pre-specified in
+the ledger and in `custom/combo_filter_x_ddscaling.py` before any run).
+Runner: `cycle2_combo_filter.py`; results:
+`results/cycle2/combo_filter_x_ddscaling.json`; headline numbers: §11
+custom #6. Refreshed data (3,653 bars, fetched 2026-12-20 22:00 AEDT);
+frozen protocol (0.5%/side, close fills, long-only, 10k start).
+
+**Pre-specified falsifier (quoted from the ledger):** REJECT if combo
+strict-tail RA < 0.8 × 50.4 (= 40.3) or combo maxDD does not improve vs
+`sma100_filter` alone. KEEP per the custom protocol (OOS RA wins ≥ 3/4
+tails) would have proceeded to a cycle-2 walk-forward comparison. The
+maxDD comparison span (10y full) was fixed before the run, in the module
+docstring.
+
+| Test | Combo | Threshold / baseline | Result |
+| --- | ---: | --- | --- |
+| Strict 10y-tail RA | 30.15 | ≥ 40.3 (literal) / ≥ 40.8 (recomputed) | **FAIL** (both floors) |
+| 10y full-span maxDD | −37.1% | improve vs −66.1% (`sma100_filter`) | pass |
+| OOS tail RA wins vs baseline | 2/4 (marginal bear-tail deltas) | ≥ 3/4 for KEEP | **FAIL** |
+
+- **Verdict: REJECT**, applied as written. The DD half of the hypothesis
+  was true — the combo cut the 10y full maxDD from −66.1% to −37.1% and
+  shallowed every span — but the RA half failed badly: strict-tail RA
+  30.15 vs the winner's 51.00, and the combo trailed `sma100_filter` on
+  final AUD in all four spans (10y 354,140 vs 1,060,145; 5y 16,814 vs
+  22,038; 3y 14,831 vs 16,955; 1y 10,024 vs 10,238). "Preserves the
+  strict-tail RA while reducing maxDD" is falsified: the sizing leg buys
+  shallower drawdowns with upside, at 1,985 trades vs 116 (continuous
+  sizing re-trades constantly; fees are pure drag).
+- **Wiring check:** the `sma100_filter` row reproduces item-2 window-100
+  to the cent on all four spans and the strict tail — harness fidelity
+  confirmed before publishing.
+- **No winner impact.** The only cycle-2 challenger was rejected by its
+  own pre-specified falsifier; `sma100_filter` stands unchallenged.
+
+### 14.5 Cycle-2 conclusion — declared complete; cron paused
+
+All five cycle-2 items are done with recorded verdicts:
+
+| # | Item | Verdict |
+| --- | --- | --- |
+| 1 | Data refresh + campaign #4 + ranking diff | CONFIRMED (rankings stable; one-bar drift) |
+| 2 | Winner parameter sensitivity ({70, 85, 100, 115, 130}) | ROBUST |
+| 3 | Winner cost sensitivity ({0.3%, 0.5%, 1.0%}/side; labelled deviation) | COST-ROBUST |
+| 4 | Winner WF-protocol robustness (monthly; train-730d) | PROTOCOL-SENSITIVE (flagged) |
+| 5 | Combo hypothesis (sma100 gate × DD-scaled sizing) | REJECT |
+
+**Winner: `sma100_filter` stands** (cycle-1 FINAL, §12; documented
+alternative `st_20_4.0`, §12.4). No cycle-2 evidence displaces it: the
+parameter grid and the 2× fee stress both hold, and the sole challenger
+was rejected by its own falsifier. The item-4 flag stays on the record:
+the walk-forward selection-frequency lens does not independently support
+the nomination under any protocol variant tested — the nomination rests
+on the mission's primary criteria (cross-span consistency + OOS
+survival), which the winner wins outright. That is a documented caveat,
+not a fragile verdict on the winner itself.
+
+Per the ledger's completion criteria ("if winner robust: declare cycle 2
+complete and pause cron"), cycle 2 is **complete** and cron job
+`28754b4baed3` is paused. If research resumes (cycle 3), the open
+questions on the record are: (a) why the WF selection-frequency lens
+keeps favouring `st_20_4.0` despite its poor cross-span consistency;
+(b) any user-directed direction. No silent winner switch occurred at any
+point in cycle 2.
 
 ---
 
@@ -1541,3 +1657,37 @@ split 2023-12-21):
 - Cycle-2 progress: 4/5 items done. Next queued: `combo_filter_x_ddscaling`
   (custom protocol: sma100_filter gate × DD-scaled sizing; falsifier
   pre-specified in the ledger).
+
+### 2026-12-21 03:32 AEDT — Cycle 2 item 5: combo hypothesis (verdict REJECT) — cycle 2 complete; cron paused
+
+- **Ledger step:** cycle-2 item 5 `combo_filter_x_ddscaling` (last queued
+  item; hypothesis + falsifier pre-specified in the ledger AND in the
+  custom module docstring before the run; the maxDD comparison span —
+  10y full — fixed in the docstring before the run too).
+- **Run:** `custom/combo_filter_x_ddscaling.py` (custom #6: sma100 entry
+  gate × DD-scaled vol-target sizing; causal, no lookahead) evaluated by
+  `cycle2_combo_filter.py` on refreshed data (3,653 bars, fetched
+  2026-12-20 22:00 AEDT), frozen protocol, all four spans + strict 10y
+  tail + per-span OOS 70/30 tails vs the `sma100_filter` baseline.
+  Results: `results/cycle2/combo_filter_x_ddscaling.json`; headline
+  numbers: §11 custom #6 + §14.4.
+- **Pre-specified falsifier result:** REJECT if strict-tail RA < 40.3 or
+  10y full maxDD does not improve vs `sma100_filter` alone. Outcome:
+  RA 30.15 **fails** both the literal (40.3) and recomputed (40.8)
+  floors; maxDD improves (−37.1% vs −66.1%); OOS tail wins 2/4 (marginal
+  bear-tail deltas) < the 3/4 KEEP bar → **REJECT**, no walk-forward
+  step. The hypothesis "preserves strict-tail RA while reducing maxDD"
+  is falsified as written — the sizing leg cut drawdowns on every span
+  but gave up upside everywhere (10y +3,441% vs baseline +10,501%;
+  1,985 trades vs 116).
+- **Wiring check:** the `sma100_filter` row reproduces item-2 window-100
+  to the cent on all four spans and the strict tail.
+- **Cycle-2 completion (§14.5):** all 5 items done — CONFIRMED / ROBUST
+  / COST-ROBUST / PROTOCOL-SENSITIVE (flagged) / REJECT. Winner
+  `sma100_filter` stands; no evidence displaced it; the item-4
+  protocol-lens flag stays on the record. Cron job `28754b4baed3`
+  paused (verified live: `[paused]`).
+- **Tables:** `campaign.json` unchanged this tick (no campaign re-run;
+  cycle-2 dedicated-script pattern, items 2–5). The combo file remains
+  registered in `custom/` — any future full campaign auto-discovers it
+  (ranking pool 37 → 38). §1/§2 tables unchanged.

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T03:20:00+11:00",
+  "updated_at": "2026-12-21T03:32:00+11:00",
   "spans": [
     "10y",
     "5y",
@@ -671,10 +671,17 @@
         },
         {
           "id": "combo_filter_x_ddscaling",
-          "status": "queued",
+          "status": "done",
           "protocol": "custom (hypothesis-first, no lookahead, OOS tails judged)",
           "hypothesis": "Combining sma100_filter's entry gate with drawdown_scaled_sizing's sizing (orthogonal: entry filter x position size) preserves the strict-tail RA while reducing maxDD.",
-          "falsifier_prespecified": "REJECT if combo strict-tail RA < 0.8 * 50.4 (= 40.3) or combo maxDD does not improve vs sma100_filter alone. KEEP per custom protocol (OOS RA wins >= 3/4 tails) proceeds to a cycle-2 walk-forward comparison."
+          "falsifier_prespecified": "REJECT if combo strict-tail RA < 0.8 * 50.4 (= 40.3) or combo maxDD does not improve vs sma100_filter alone. KEEP per custom protocol (OOS RA wins >= 3/4 tails) proceeds to a cycle-2 walk-forward comparison.",
+          "result": {
+            "verdict": "reject",
+            "evaluated_at": "2026-12-21T03:32:00+11:00",
+            "results_file": "results/cycle2/combo_filter_x_ddscaling.json",
+            "oos_risk_adjusted_wins_vs_baseline": "2/4",
+            "summary": "Custom #6 (sma100 entry gate x DD-scaled vol-target sizing; hypothesis + falsifier pre-specified in the ledger and custom module docstring before the run; maxDD comparison span = 10y full, fixed pre-run). REJECT by the pre-specified falsifier: strict-tail RA 30.15 fails both floors (literal 40.3 = 0.8 x 50.4; recomputed 40.8 vs baseline RA 51.00); the maxDD clause passes (10y full -37.1% vs -66.1%, shallower on every span) but the rule is a conjunction. OOS 3/4 rule also fails (2/4, marginal bear-tail RA deltas - capital preservation, not alpha), so no cycle-2 walk-forward step. The hypothesis 'preserves strict-tail RA while reducing maxDD' is falsified as written: the sizing leg cut drawdowns but gave up upside everywhere (10y +3,441% vs baseline +10,501%; 1,985 trades vs 116; combo trails sma100_filter on final AUD in all four spans). Wiring check: the sma100_filter row reproduces item-2 window-100 to the cent. No winner impact. Headline: REPORT.md section 11 custom #6 + section 14.4."
+          }
         }
       ],
       "completion_criteria": [
@@ -682,7 +689,26 @@
         "REPORT.md section 14 written with cycle-2 results (renumbered 2026-12-21: section 13 was taken by the after-tax overlay added earlier the same day)",
         "if winner robust: declare cycle 2 complete and pause cron",
         "if winner fragile: evidence determines next step; no silent winner switch mid-cycle"
-      ]
+      ],
+      "completion": {
+        "status": "complete",
+        "completed_at": "2026-12-21T03:32:00+11:00",
+        "verdicts": {
+          "data_refresh_campaign_diff": "confirmed",
+          "winner_param_sensitivity": "robust",
+          "winner_cost_sensitivity": "cost-robust",
+          "winner_wf_protocol_robustness": "protocol-sensitive (flagged)",
+          "combo_filter_x_ddscaling": "reject"
+        },
+        "winner": "sma100_filter (unchanged; no cycle-2 evidence displaced it)",
+        "documented_alternative": "st_20_4.0",
+        "report_section": "REPORT.md section 14.5",
+        "cron_paused": "28754b4baed3 paused 2026-12-21 03:32 AEDT (verified live)",
+        "open_questions_for_any_future_cycle": [
+          "why the WF selection-frequency lens keeps favouring st_20_4.0 despite its poor cross-span consistency (item-4 flag)",
+          "any user-directed direction"
+        ]
+      }
     }
   }
 }
