@@ -482,8 +482,16 @@
         "note": "5/5 done - regime_gated_donchian REJECT, momentum_trend_hybrid KEEP, drawdown_scaled_sizing KEEP, calendar_seasonality REJECT (null, 0/4 OOS), asymmetric_trend_exit REJECT (2/4 OOS; best raw 10y invented performer, 710,742 AUD) (2026-12-20). Exhaustion criterion '>=5 invented strategies with OOS verdicts' met. hypothesis-first, custom/ protocol, OOS-judged"
       },
       "final_identification": {
-        "status": "pending",
+        "status": "done",
         "note": "walk-forward the pre-specified candidate pool below (top 3 by the selection rule), name the single most performant strategy in a FINAL section of REPORT.md, commit, then pause the cron job",
+        "result": {
+          "winner": "sma100_filter",
+          "documented_alternative": "st_20_4.0",
+          "evaluated_at": "2026-12-20T08:33:30+00:00",
+          "results_file": "results/walkforward_final.json",
+          "report_section": "REPORT.md section 12",
+          "summary": "Walk-forward (36 quarterly windows, 2017-12-20..2026-11-02, frozen protocol) on the pre-specified top 3 by strict 10y-tail RA. Nominated sma100_filter under the mission's FINAL criteria (cross-span consistency + OOS survival): campaign consistency rank #1 (top-3 in every span), best strict 10y-tail RA 50.4, flat (0.0%) through the 2025-11..2026-02 crash (B&H -42.8%), beats B&H on final AUD in all four campaign spans. Judgment call flagged in section 12.4: the mechanical WF-CLEAR selection-frequency gate favoured st_20_4.0 (18/36 picks - exactly 50%, and best static WF-span +1,435%), but st_20_4.0 is the least cross-span consistent (5y sweep rank 58/226) with the worst strict-tail RA (31.1); documented as the alternative, not the winner. riskadj WF meta 162,576 AUD (+1,526%) vs B&H +403%. Cron job paused per FINAL-phase protocol."
+        },
         "candidate_pool_prespecification": {
           "added_by": "review agent (btc-strategy-lab), 2026-12-20 ~19:30 +11:00, BEFORE the FINAL run — pool fixed on record so the top-3 narrowing cannot be post-hoc",
           "pool": [

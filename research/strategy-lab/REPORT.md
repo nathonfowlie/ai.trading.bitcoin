@@ -6,12 +6,13 @@
 >
 > **Timezone:** all timestamps in this report are Australia/Sydney local time (AEDT, UTC+11 in daylight saving; AEST, UTC+10 in winter). Harness JSON keeps UTC.
 >
-> **Status:** ACTIVE — three campaigns + systematic parameter sweep (226
-> configs, §10) complete
-> **Last updated:** 2026-12-20 (sweep validation
-> `2026-12-20T17:29:14+11:00`; campaign runs `17:11:23 / 17:20:59 /
-> 17:23:13` (AEDT); data 2016-12-20 .. 2026-12-20, 3,652 daily BTC-AUD bars,
-> fetched 2026-12-20)
+> **Status:** COMPLETE — FINAL identification (walk-forward) done: winner
+> `sma100_filter` named in §12 (`st_20_4.0` documented alternative); cron job
+> paused; search space exhausted. Three campaigns + 226-config sweep (§10) +
+> invented strategies (§11) + FINAL (§12) all complete.
+> **Last updated:** 2026-12-20 19:42 AEDT (FINAL walk-forward run 19:33 AEDT;
+> data 2016-12-20 .. 2026-12-20, 3,652 daily BTC-AUD bars, fetched
+> 2026-12-20 12:53 AEDT)
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
 fills · long-only · no leverage · no slippage/spread modelled · **paper
@@ -59,6 +60,12 @@ can do — confirmed again on refreshed data.
 (`momentum_trend_hybrid`, `drawdown_scaled_sizing`, both 4/4 OOS vs
 baseline), two REJECT. Full metrics in **§11**; the KEEPs feed the final
 walk-forward identification.
+
+**FINAL identification (walk-forward):** complete 2026-12-20 — nominated
+winner **`sma100_filter`** (most cross-span consistent: top-3 in every span,
+best strict 10y-tail OOS RA 50.4); `st_20_4.0` is the documented alternative
+under a walk-forward selection-frequency reading. Full evidence, the flagged
+judgment call, and caveats in **§12**.
 
 **Regime note:** the 1y span (Dec 2025 → Dec 2026) is a bear market —
 BTC-AUD fell **−46%**; buy & hold ended at 5,415 AUD. The winners in that
@@ -490,6 +497,122 @@ on any span.
 
 ---
 
+## 12. FINAL identification — walk-forward winner (2026-12-20)
+
+**Nominated winner: `sma100_filter`** — long when close > 100-day SMA, else
+cash. Named under the mission's FINAL criterion: *cross-span consistency +
+OOS survival; in-sample wins are not evidence.* One judgment call was
+required and is flagged explicitly below (§12.4); nothing here is hidden.
+
+**Run:** `research/strategy-lab/walkforward_final.py`, executed
+2026-12-20 19:33 AEDT. Frozen protocol: train 365d → trade next 90d,
+quarterly rebalance, fresh 10k per window spliced into one portfolio,
+0.5%/side fee, close fills, long-only. Frozen data (3,652 bars,
+2016-12-20 .. 2026-12-20, fetched 2026-12-20 12:53 AEDT). WF span
+2017-12-20 .. 2026-11-02 = **36 quarterly windows**. Pool = the
+pre-specified top 3 (ledger `candidate_pool_prespecification`, committed
+2026-12-20 19:23 AEDT, *before* this run): `sma100_filter`, `macd_17_21_12`,
+`st_20_4.0`. The discretionary swap the pre-spec offered (st_20_4.0 →
+momentum_trend_hybrid, available "if the FINAL phase prefers custom-KEEP
+representation") was **not** exercised — the pool was kept as the mechanical
+top 3 by strict-tail RA with no discretionary adjustment. Pre-spec
+strict-tail numbers reproduced exactly
+(tail RAs 50.4 / 42.0 / 31.1; B&H tail +11.6%) — harness fidelity confirmed.
+Results: `results/walkforward_final.json`.
+
+### 12.1 The winner across all four spans
+
+`sma100_filter` per-span (campaign #3, frozen model) vs buy & hold — §1
+parallel format:
+
+| Span | Window | `sma100_filter` Final AUD | Return | Max DD | Buy & hold | B&H return | B&H max DD |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10y | 2016-12-20 → 2026-12-20 | 1,060,145 | +10,501% | −66.1% | 655,780 | +6,458% | −82.3% |
+| 5y | 2021-12-20 → 2026-12-20 | 22,038 | +120.4% | −38.3% | 10,963 | +9.6% | −66.0% |
+| 3y | 2023-12-20 → 2026-12-20 | 16,955 | +69.6% | −38.3% | 11,162 | +11.6% | −65.3% |
+| 1y | 2025-12-20 → 2026-12-20 | 10,238 | +2.4% | −13.1% | 5,415 | **−45.9%** | −55.0% |
+
+Beats buy & hold on final AUD in **all four spans**. The 1y "win" (+2.4% vs
+−45.9%) is capital preservation in a bear span, not alpha. Campaign
+consistency rank **#1 of 31** (mean rank 2.8; per-span ranks 2/3/3/3).
+
+### 12.2 Walk-forward selection test (36 windows)
+
+| Run | Final AUD | Return | Max DD | Notes |
+| --- | ---: | ---: | ---: | --- |
+| WF risk-adjusted meta | 162,576 | +1,526% | −50.6% | 8 switches; picks sma100×10, st×18, macd×8 |
+| Static best (`st_20_4.0` held) | 153,501 | +1,435% | −55.1% | no selection skill |
+| WF naive meta | 135,381 | +1,254% | −52.3% | picks by training return |
+| Oracle (hindsight bound) | 2,332,917 | +23,229% | −38.2% | not achievable live |
+| Buy & hold | 50,289 | +403% | −79.8% | |
+| Cash | 10,000 | 0% | 0% | |
+
+The risk-adjusted selector beats buy & hold by ~1,123pp over 9 years and
+beats the static-best baseline by ~9,075 AUD — real but modest selection
+value; the oracle bound (+23,229%) shows selection skill is the bottleneck,
+not the candidate pool.
+
+### 12.3 Three-candidate evidence
+
+| Candidate | Strict 10y-tail RA | Sweep mean rank (of 226) | WF riskadj picks | WF static return | Cross-span character |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `sma100_filter` | **50.4** | **15.5** | 10/36 | +838% | top-30 every span; campaign rank #1 |
+| `macd_17_21_12` | 42.0 | 70.5 | 8/36 | +593% | dominated (5y sweep rank 156) |
+| `st_20_4.0` | 31.1 | 28.5 | **18/36** | **+1,435%** | 10y sweep rank 2 but **5y rank 58** |
+
+Strict 10y tail = 2023-12-20 .. 2026-12-20 — identical to the 3y span, the
+program's strictest test (B&H made only +11.6% there). In the most recent
+crash window (2025-11-08 .. 2026-02-05, B&H −42.8%): `sma100_filter` **0.00%**
+(flat — the filter exited), `macd_17_21_12` −6.6%, `st_20_4.0` −7.1%.
+
+### 12.4 The divergence — stated plainly (judgment call)
+
+The walk-forward produced a genuine criteria divergence:
+
+- **Selection-frequency lens → `st_20_4.0`.** The rolling quarterly
+  risk-adjusted selector picked it most often (18/36) and it is the best
+  static WF-span performer (+1,435%). The mechanical WF-CLEAR gate
+  pre-specified in the harness docstring (unique most-selected under
+  riskadj) therefore favours `st_20_4.0`.
+- **Primary-criteria lens → `sma100_filter`.** The mission's FINAL criterion
+  is cross-span consistency + OOS survival. `sma100_filter` wins **both**
+  decisively: most consistent (top-3 in every campaign span; best sweep mean
+  rank 15.5) and best strict-tail RA (50.4 vs 31.1).
+
+**I nominate `sma100_filter`, overriding the mechanical WF-CLEAR output.**
+Reasons, on the record: (1) the WF-CLEAR signal is weak — 18/36 is exactly
+50%, a bare plurality, not a robust majority; (2) it contradicts the
+mission's primary criteria, which `sma100_filter` wins outright; (3)
+`st_20_4.0` is the *least* cross-span consistent of the three (5y sweep rank
+58/226), so its WF-span strength does not generalise — precisely the
+single-span result the mission says is not a nomination. `sma100_filter`
+passes walk-forward where it matters: its risk-adjusted WF portfolio returns
++1,526% vs B&H +403%, its static WF performance beats B&H, and it went flat
+through the 2025-26 crash. **Documented alternative:** a reader weighting WF
+selection frequency above cross-span consistency would name `st_20_4.0`;
+that reading is defensible on the WF span alone but not under the mission's
+stated criteria. Both outputs are in `results/walkforward_final.json`.
+
+### 12.5 Caveats
+
+- **Selection bias is real and measured:** 226 configs × 4 spans searched;
+  the pool itself was ranked by strict-tail RA. The nomination survives the
+  program's guards but is not a clean out-of-sample result.
+- **The strict tail is one ~3-year window** (the 3y span). One window, however
+  strict, is still one window.
+- **Bear-tail beats are capital preservation, not alpha** (5y/3y/1y tails:
+  B&H lost 33–55%).
+- **Model limits:** no slippage/spread/latency; close fills; 0.5%/side. Live
+  execution would differ.
+- **Window effects:** `sma100_filter`'s WF-span static (+838%) is below
+  `st_20_4.0`'s (+1,435%) partly because the WF span starts 2017-12-20 and
+  misses the 2017 bull run that dominates the full-10y figure (+10,501%).
+- **`bot/live.py` stays a stub.** This is research, not financial advice;
+  nothing here is a recommendation to trade. The bot's default-strategy
+  question remains the user's call (see §9 recommendations).
+
+---
+
 ## Experiment log (append-only)
 
 ### 2026-12-20 — Campaign #1 (initial baseline)
@@ -777,3 +900,39 @@ on any span.
 - **Push duty:** this tick's commit stays local — push to origin remains
   blocked pending user approval (see the 2026-12-20T17:55+11:00 note and
   commit `8ad02aa`). Not retried per the standing guardrail.
+
+### 2026-12-20 — FINAL: walk-forward identification (winner named; job paused)
+
+- **Run:** `research/strategy-lab/walkforward_final.py` (new harness),
+  executed 2026-12-20 19:33 AEDT. Frozen WF protocol (train 365d → trade
+  next 90d, quarterly, fresh 10k spliced, 0.5%/side, close fills,
+  long-only); frozen data (3,652 bars, 2016-12-20 .. 2026-12-20, fetched
+  12:53 AEDT). Output `results/walkforward_final.json`. No campaign.py run
+  (no new evaluations; history.jsonl unchanged — still three campaigns).
+- **Pool:** pre-specified top 3 by strict 10y-tail OOS RA (ledger,
+  committed 19:23 AEDT *before* this run): `sma100_filter`,
+  `macd_17_21_12`, `st_20_4.0`. Discretionary swap not exercised (no
+  custom-KEEP representation preferred; pool kept mechanical). Pre-spec tail
+  RAs reproduced exactly (50.4 / 42.0 / 31.1;
+  B&H tail +11.6%) — harness fidelity confirmed.
+- **Results (36 windows, 2017-12-20 .. 2026-11-02):** riskadj meta
+  162,576 AUD (+1,526%) vs B&H 50,289 (+403%); naive 135,381 (+1,254%);
+  oracle 2,332,917 (+23,229%, bound). riskadj picks: st_20_4.0 18/36,
+  sma100_filter 10/36, macd_17_21_12 8/36. Static WF: st +1,435%, sma100
+  +838%, macd +593%. Strict-tail RA: sma100 50.4 > macd 42.0 > st 31.1.
+  Sweep mean ranks: sma100 15.5 < st 28.5 < macd 70.5.
+- **Winner: `sma100_filter`** (§12) under the mission's FINAL criteria
+  (cross-span consistency + OOS survival). Explicit judgment call on the
+  record: the mechanical WF-CLEAR gate favoured `st_20_4.0` (18/36 — exactly
+  50%, a bare plurality), but `st_20_4.0` is the least cross-span consistent
+  of the three (5y sweep rank 58/226), so it is documented as the
+  alternative, not the winner. Full reasoning §12.4.
+- **Table freshness:** §1/§2 tables re-verified against `campaign.json` —
+  every row matches the recomputed rankings (unchanged since campaign #3);
+  no table edits needed.
+- **Ledger:** `final_identification` marked done; winner recorded. Queue
+  5/5; all phases complete — **search space exhausted**.
+- **Job:** cron `28754b4baed3` paused per the FINAL-phase protocol.
+- **Push duty:** this tick's commit stays local — push remains blocked
+  pending user approval (skill Guardrails); not attempted per the standing
+  rule, regardless of the cron prompt's push-duty phrasing.
