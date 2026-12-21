@@ -97,10 +97,18 @@ def main():
         return t
 
     tldr_block = block(i_tldr, i_score)
+    if tldr_block.startswith("## "):
+        tldr_block = "###" + tldr_block[2:]  # demote the carried-over H2 under §3
     census_block = block(i_census, i_s1)
     s1_block = block(i_s1 + 1, s_idx[2])
-    model_block = lines[i_model]
-    scope_block = lines[i_scope]
+    def para(i):  # anchor line + continuation lines until a blank line
+        j = i
+        while j < len(lines) and lines[j].strip():
+            j += 1
+        return "\n".join(lines[i:j])
+
+    model_block = para(i_model)
+    scope_block = para(i_scope)
     tz_line = lines[i_tz]
 
     # ---------------------------------------------------------------- tables
@@ -152,7 +160,7 @@ def main():
 
     # ---------------------------------------------------------------- log
     DROP = [r"user approved push", r"presentation:", r"verification \+ consistency",
-            r"table freshness", r"arithmetic", r"after-tax toggle", r"dashboard opens",
+            r"table[-\s]?freshness", r"arithmetic", r"after-tax toggle", r"dashboard opens",
             r"visual overhaul", r"dashboard retired", r"loop health check"]
     KEEP = [
         (r"campaign #1", "7d7cd72"), (r"campaign #2", "9143e3b"),
@@ -162,13 +170,13 @@ def main():
         (r"custom #3", "415a478"), (r"custom #4", "005f5a9"),
         (r"custom #5", "a058331"),
         (r"final:", "a1ef05a"), (r"tax overlay", "f22a2c3"),
-        (r"param sensitivity", "5547d6e"), (r"cost sensitivity", "10e627f"),
+        (r"param(?:eter)? sensitivity", "5547d6e"), (r"cost sensitivity", "10e627f"),
         (r"wf-protocol", "728dd98"), (r"combo", "69a5581"),
         (r"wf-lens", "53d059b"),
         (r"follow-up", "1d55fbb"), (r"gate check", "d785e67"),
         (r"gate recheck", "d891b76"),
         (r"weekday gate", "b231078"), (r"vol-regime", "5a4603f"),
-        (r"re-entry", "a2f7dc5"), (r"weekly confirmation", "de14a2f"),
+        (r"re-entry", "a2f7dc5"), (r"weekly(?: trend)? confirmation", "de14a2f"),
         (r"intraday", "ccf964f"),
     ]
     entries = []  # (date, time, title)
@@ -237,7 +245,7 @@ def main():
 
 - **Winner: `sma100_filter`** — long when close > 100-day SMA, else cash. 10y 1,060,145 AUD (+10,501%, maxDD −66.1%); strict 10y-tail RA 50.42; consistency rank #2 of 37 (mean 3.25; per-span 2/4/4/3; #1 is the OOS-rejected `asymmetric_trend_exit`, 2.75). No winner switch at any point (cycles 2–4).
 - **Cycles 2–4 complete.** 17 pre-specified items: 4 🟢 confirmed/robust · 1 🟢 cost-robust · 2 🟡 flagged · 1 ⚪ pending (data-refresh gate) · 9 🔴 rejected. Full census in §4.
-- **Data gate:** cycle-3 item 2 ⚪ pending — earliest useful daily fetch **2026-12-22 AEDT**. Gate rechecked 2026-12-21 23:58 AEDT (`d891b76`): feed's 2026-12-20 close recovered at **71,785.67** vs the frozen dataset's mid-day partial 71,709.30 (+0.11%) — reconcile against 71,785.67 at refresh time.
+- **Data gate:** cycle-3 item 2 ⚪ pending — the 2026-12-21 daily bar completes **2026-12-22 11:00 AEDT** (UTC day boundary); that is the earliest useful fetch, and pre-gate ticks stay silent. 6th recheck 2026-12-22 03:30 AEDT (`7b9df5a`): 12-21 bar still in progress at 69,574.66 — not met. Feed's 2026-12-20 close corroborated at **71,785.67** vs the frozen dataset's mid-day partial 71,709.30 (+0.11%) — reconcile against 71,785.67 at refresh.
 - **Dataset:** 3,653 daily BTC-AUD bars, 2016-12-20 → 2026-12-20 (fetched 2026-12-20 22:00 AEDT). Intraday: 5,707 × 15-min bars, 2026-10-23 → 2026-12-21 (`data/btc-aud-15m.json`, rolling 60-day merge — Yahoo caps 15m history; not usable under the frozen daily-close model without a separate labelled harness).
 - **Metrics persisted:** `results/metrics.json` (rebuilt any time by `build_metrics.py` from committed inputs; prints a drift report vs the previous snapshot). `results/history.jsonl` schema v2 adds dataset fingerprint + winner risk/turnover detail (additive; v1 rows unchanged).
 - **Last updated:** @@NOW@@ @@LABEL@@
@@ -370,7 +378,7 @@ Supporting tables, verbatim. Selection-bias note: ~540 scored configurations (32
 
 @@SPAN_1Y@@
 
-### 7.2 Systematic sweep (226 configs × 12 families; `sweep.py`, commit `695cf32`)
+### 7.2 Systematic sweep (226 configs × 12 families; `sweep.py`, commit `21cfae6`)
 
 In-sample full-span leaders (selection-biased — hypotheses only; the 5y pool #1 is the OOS-rejected `asymmetric_trend_exit`, a leaderboard fact not evidence; the 1y leader `rsi_21_20` has 3 trades and its family fails the OOS test):
 
@@ -461,7 +469,7 @@ Verification: the overlay is equivalent to the canonical engine at 0% tax; B&H 1
 
 ## 11. Open items
 
-- [ ] **Data-refresh gate (cycle-3 item 2):** earliest useful fetch **2026-12-22 AEDT** — fetch daily + 15-min intraday, snapshot the dataset per the cycle-2 data policy, re-run `campaign.py` exactly once, recompute the pre-specified FINAL pool's strict-tail RAs and per-span rankings; confirm the winner holds on the new bar or flag any change explicitly. Reconcile 2026-12-20 against the finalised **71,785.67** (+0.11% vs the frozen partial 71,709.30) and log the revision.
+- [ ] **Data-refresh gate (cycle-3 item 2):** earliest useful fetch **2026-12-22 11:00 AEDT** (the 2026-12-21 UTC bar completes then) — fetch daily + 15-min intraday, snapshot the dataset per the cycle-2 data policy, re-run `campaign.py` exactly once, recompute the pre-specified FINAL pool's strict-tail RAs and per-span rankings; confirm the winner holds on the new bar or flag any change explicitly. Reconcile 2026-12-20 against the finalised **71,785.67** (+0.11% vs the frozen partial 71,709.30) and log the revision.
 - [ ] Fee-tier sensitivity sweep (0.1% / 0.25% / 0.5%) for the top 5.
 - [ ] Test `trailing_stop_30`'s 3y win against a re-entrant variant.
 - [x] Exhaustive parameter sweep (226 configs × 12 families) — done 2026-12-20 (§7.2).
