@@ -14,36 +14,47 @@
 - no slippage/spread modelled
 - **paper trading only — nothing in this repo can place a real order.**
 
-**Scope:** 32 signal strategies (14 canonical families + 18 pre-specified
-grid sub-strategies), 6 stop-loss overlays × signal families, 8 DCA
-allocation rules, buy & hold + cash benchmarks — each across the trailing
-**10y / 5y / 3y / 1y** spans.
+**Scope:**
+
+- 32 signal strategies (14 canonical families + 18 pre-specified grid sub-strategies)
+- 6 stop-loss overlays × signal families
+- 8 DCA allocation rules
+- buy & hold + cash benchmarks
+
+Each is tested across the trailing **10y / 5y / 3y / 1y** spans.
 
 ## 2. Status board
 
-- **Winner: `sma100_filter`** — long when close > 100-day SMA, else cash. 10y 1,060,145 AUD (+10,501%, maxDD −66.1%); strict 10y-tail RA 50.42; consistency rank #2 of 37 (mean 3.25; per-span 2/4/4/3; #1 is the OOS-rejected `asymmetric_trend_exit`, 2.75). No winner switch at any point (cycles 2–4).
-- **Cycles 2–4 complete.** 17 pre-specified items: 4 🟢 confirmed/robust · 1 🟢 cost-robust · 2 🟡 flagged · 1 ⚪ pending (data-refresh gate) · 9 🔴 rejected. Full census in §4.
-- **Data gate:** cycle-3 item 2 ⚪ pending — the 2026-12-21 daily bar completes **2026-12-22 11:00 AEDT** (UTC day boundary); that is the earliest useful fetch, and pre-gate ticks stay silent. 6th recheck 2026-12-22 03:30 AEDT (`7b9df5a`): 12-21 bar still in progress at 69,574.66 — not met. Feed's 2026-12-20 close corroborated at **71,785.67** vs the frozen dataset's mid-day partial 71,709.30 (+0.11%) — reconcile against 71,785.67 at refresh.
-- **Dataset:** 3,653 daily BTC-AUD bars, 2016-12-20 → 2026-12-20 (fetched 2026-12-20 22:00 AEDT). Intraday: 5,707 × 15-min bars, 2026-10-23 → 2026-12-21 (`data/btc-aud-15m.json`, rolling 60-day merge — Yahoo caps 15m history; not usable under the frozen daily-close model without a separate labelled harness).
-- **Metrics persisted:** `results/metrics.json` (rebuilt any time by `build_metrics.py` from committed inputs; prints a drift report vs the previous snapshot). `results/history.jsonl` schema v2 adds dataset fingerprint + winner risk/turnover detail (additive; v1 rows unchanged).
-- **Last updated:** 2026-12-22 08:23 AEDT
+- **Winner: `sma100_filter`** — go long when the close is above the 100-day SMA, otherwise hold cash. Over 10 years it turned 10,000 AUD into 1,060,145 (+10,501%), with a worst drawdown of −66.1%. Its risk-adjusted return on the strict 10-year tail test is 50.42. It ranks #2 of 37 on consistency (average rank 3.25; per-span ranks 2/4/4/3). The only strategy that ranks higher is `asymmetric_trend_exit` (2.75), which failed the out-of-sample gate (§7.3). There has been no winner switch at any point in cycles 2–4.
+- **Cycles 2–4 are complete.** They covered 17 pre-specified items: four confirmed and robust, one robust to costs, two flagged, one pending the data-refresh gate, and nine rejected. The full census is in §4.
+- **Data gate:** cycle-3 item 2 is ⚪ pending. The 2026-12-21 daily bar completes at **2026-12-22 11:00 AEDT** (the UTC day boundary), so that is the earliest useful fetch; until then, ticks stay silent. The 6th recheck (2026-12-22 03:30 AEDT, `7b9df5a`) found the 12-21 bar still in progress at 69,574.66 — not met. The feed's 2026-12-20 close is **71,785.67**, which corroborates the frozen dataset's mid-day partial of 71,709.30 (+0.11%). At refresh, reconcile against 71,785.67.
+- **Dataset:** 3,653 daily BTC-AUD bars, 2016-12-20 → 2026-12-20 (fetched 2026-12-20 22:00 AEDT). There is also an intraday set: 5,707 × 15-minute bars, 2026-10-23 → 2026-12-21 (`data/btc-aud-15m.json`, a rolling 60-day merge — Yahoo caps 15-minute history). The intraday set is not usable under the frozen daily-close model without a separate labelled harness.
+- **Metrics persisted:** `results/metrics.json` can be rebuilt at any time by `build_metrics.py` from committed inputs; it prints a drift report against the previous snapshot. `results/history.jsonl` is at schema v2, which adds a dataset fingerprint and winner risk/turnover detail. The change is additive; v1 rows are unchanged.
+- **Last updated:** 2026-12-22 09:22 AEDT
 
 ## 3. Headline results
 
 ### TLDR — the top 10 results overall
 
-The ten best paper-trading results in the whole study: every strategy
-ranked in every window together by after-tax final AUD from the 10,000 start; membership is the pre-tax top 10.
-**Buy & hold is in the ranking pool** — now 37 entries: campaign #4
-auto-discovered the 5 invented strategies (§7.3) — and takes the #1 spot after tax (pre-tax #7).
-The 10-year window compounds for longest, so it fills the whole overall
-list — the per-window top 10s are in §7.1, the most consistent performers
-in §4.
+The ten best paper-trading results in the study. Every strategy is
+ranked in every window together, by after-tax final AUD from the
+10,000 start. Table membership is the pre-tax top 10.
 
-Legend: 🟢 ▲ = gain · 🔴 ▼ = loss vs the 10,000 start. The final-value
-column shows pre-tax / after-tax (realised CGT, §8); the return column
-is pre-tax. Worst fall from peak is always a loss figure, so it stays
-unmarked.
+The ranking pool now has 37 entries. Campaign #4 auto-discovered the
+five invented strategies (§7.3). **Buy & hold is in the pool** — and it
+takes the #1 spot after tax (it was #7 pre-tax).
+
+The 10-year window compounds for the longest, so it fills the whole
+overall list. The per-window top 10s are in §7.1; the most consistent
+performers are in §4.
+
+Legend:
+- 🟢 ▲ = gain vs the 10,000 start
+- 🔴 ▼ = loss vs the 10,000 start
+
+The final-value column shows pre-tax / after-tax (realised CGT, §8);
+the return column is pre-tax. Worst fall from peak is always a loss
+figure, so it stays unmarked.
 
 | # | Strategy | Span | Final value (AUD) | Return | Worst fall from peak | Trades |
 | --- | --- | --- | --- | --- | ---: | ---: |
@@ -58,17 +69,18 @@ unmarked.
 | 9 | `vol_target_20` | 10 years | 🟢 ▲ 398,749 / 🟢 ▲ 107,270 | 🟢 ▲ +3,887% | −75.0% | 782 |
 | 10 | `sma_cross_20_60` | 10 years | 🟢 ▲ 362,357 / 🟢 ▲ 97,407 | 🟢 ▲ +3,524% | −67.2% | 70 |
 
-Buy & hold's other ranks: #19 of 37 over 5 years, #24 over 3 years, #33
-over 1 year — it only reaches an overall top 10 through the 10-year window.
+Buy & hold's other ranks: #19 of 37 over 5 years, #24 over 3 years,
+#33 over 1 year. It only reaches an overall top 10 through the
+10-year window.
 
-**After tax (added 2026-12-21, §8):** Australian CGT at the top
-bracket (47%, no discount — owner direction) flips the 10-year leaderboard:
-buy & hold takes #1 overall at 349,268 AUD after tax, ahead of the best
-trader (220,829). Pre-tax the best trader was 2.01× buy & hold; after tax
-buy & hold is 1.58× the best trader — it pays tax once instead of every
-year. In the 5y/3y/1y windows the trend strategies still lead after tax
-(buy & hold's own raw return is too weak there). Model, assumptions and
-per-span tables: §8.
+**After tax (added 2026-12-21, §8):** Australian CGT at the top bracket
+(47%, no discount — owner direction) flips the 10-year leaderboard.
+Buy & hold takes #1 overall at 349,268 AUD after tax, ahead of the best
+trader (220,829). Pre-tax, the best trader was 2.01× buy & hold; after
+tax, buy & hold is 1.58× the best trader, because it pays tax once
+instead of every year. In the 5y/3y/1y windows the trend strategies
+still lead after tax; buy & hold's own raw return is too weak there.
+Model, assumptions and per-span tables: §8.
 
 ## 4. Consistency & verdicts
 
@@ -82,19 +94,20 @@ Best strategy per span (final AUD from 10,000 start) vs buy & hold:
 | 3y | 2023-12-20 → 2026-12-20 | `trailing_stop_30`* | 🟢 ▲ 20,154 | 🟢 ▲ +101.5% | −30.4% | 🟢 ▲ 11,017 | 🟢 ▲ +10.2% | −65.3% |
 | 1y | 2025-12-20 → 2026-12-20 | `supertrend_10_2` | 🟢 ▲ 10,873 | 🟢 ▲ +8.7% | −12.8% | 🔴 ▼ 5,345 | 🔴 ▼ **−46.5%** | −55.0% |
 
-\* `trailing_stop_30` made only **2 trades** in the 3y span and is
-window-state dependent — treat its 3y win as low-evidence (see §7.6, OOS guard).
+\* `trailing_stop_30` made only **2 trades** in the 3y span, and its
+result depends on the window state. Treat its 3y win as low-evidence
+(see §7.6, OOS guard).
 
 † `asymmetric_trend_exit` is an invented strategy with an **OOS REJECT
-verdict** (2/4 tails, §7.3) — its 5y campaign win is an in-sample
+verdict** (2/4 tails, §7.3). Its 5y campaign win is an in-sample
 leaderboard fact, not evidence. The mission's criteria require OOS
 survival, so the most consistent surviving candidate remains
 `sma100_filter` (§5).
 
-**The most consistent performers across all four spans** (rank by final AUD
-in each span; lower is better; pool = all 37 entries of campaign #4 —
-31 signal strategies + 5 invented strategies + buy & hold — re-verified
-2026-12-21):
+**The most consistent performers across all four spans.** Rank is by
+final AUD in each span; lower is better. The pool is all 37 entries of
+campaign #4: 31 signal strategies + 5 invented strategies + buy & hold.
+Re-verified 2026-12-21.
 
 | Strategy | 10y | 5y | 3y | 1y | Avg rank | Character |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -104,39 +117,46 @@ in each span; lower is better; pool = all 37 entries of campaign #4 —
 | `supertrend_20_3` | 1 | 13 | 7 | 2 | **5.75** | ATR trend filter; huge 10y, weak 5y |
 | `donchian_55_20` | 6 | 9 | 10 | 5 | **7.50** | the bot's current default strategy |
 
-† Tops the campaign-consistency table but **fails the OOS gate** (2/4
-tails, §7.3) — the mission's criteria require OOS survival, so this does
-not displace `sma100_filter`. Leaderboard ≠ evidence.
+† This tops the campaign-consistency table but **fails the OOS gate**
+(2/4 tails, §7.3). The mission's criteria require OOS survival, so this
+does not displace `sma100_filter`. The leaderboard is not evidence.
 
-Buy & hold, for comparison, ranks 7 / 19 / 24 / 33 across 10y / 5y / 3y / 1y
-(average 20.75): a fine long-run hold, an inconsistent one.
+Buy & hold, for comparison, ranks 7 / 19 / 24 / 33 across 10y / 5y /
+3y / 1y (average 20.75). It is a fine long-run hold, but an inconsistent
+one.
 
-Bottom of every span, always: **mean-reversion** (`rsi_meanrev_7` ranked
-36th–37th of 37 in all four spans; `bollinger_rev_*` similar). On this
-asset, in this decade, buying dips against the trend is the worst thing you
-can do — confirmed again on refreshed data.
+Bottom of every span, always: **mean-reversion**. `rsi_meanrev_7`
+ranked 36th–37th of 37 in all four spans, and `bollinger_rev_*` is
+similar. On this asset, in this decade, buying dips against the trend
+is the worst thing you can do. Refreshed data confirmed this again.
 
-**Invented strategies (custom #1–#5):** evaluated 2026-12-20 — two KEEP
-(`momentum_trend_hybrid`, `drawdown_scaled_sizing`, both 4/4 OOS vs
-baseline), three REJECT. Full metrics in **§7.3**; the KEEPs feed the final
-walk-forward identification. All five now rank inside the campaign #4 pool
-(§3/§7.1 tables, tagged *(custom)*).
+**Invented strategies (custom #1–#5):** evaluated 2026-12-20. Two are
+KEEP (`momentum_trend_hybrid`, `drawdown_scaled_sizing`, both 4/4 OOS
+vs baseline) and three are REJECT. Full metrics are in **§7.3**; the
+KEEPS feed the final walk-forward identification. All five now rank
+inside the campaign #4 pool (§3/§7.1 tables, tagged *(custom)*).
 
-**FINAL identification (walk-forward):** complete 2026-12-20 — nominated
-winner **`sma100_filter`** (most cross-span consistent: top-3 in every span,
-best strict 10y-tail OOS RA 50.4); `st_20_4.0` is the documented alternative
-under a walk-forward selection-frequency reading. Full evidence, the flagged
-judgment call, and caveats in **§5**.
+**FINAL identification (walk-forward):** complete 2026-12-20. The
+nominated winner is **`sma100_filter`**: the most cross-span consistent,
+top-3 in every span, with the best strict 10y-tail OOS RA (50.4).
+`st_20_4.0` is the documented alternative under a walk-forward
+selection-frequency reading. Full evidence, the flagged judgment call,
+and caveats are in **§5**.
 
-**Regime note:** the 1y span (Dec 2025 → Dec 2026) is a bear market —
-BTC-AUD fell **−46%**; buy & hold ended at 5,345 AUD. The winners in that
-window are the ones that **got flat and stayed in cash** (`supertrend_10_2`
-+8.7% with only −12.8% max DD). This matches the earlier reviewed finding
-(`../strategy-report.md`: donchian "mostly by staying flat") — capital
-preservation is what works in drawdown years.
+**Regime note:** the 1y span (Dec 2025 → Dec 2026) is a bear market.
+BTC-AUD fell **−46%**, and buy & hold ended at 5,345 AUD. The winners
+in that window are the ones that **got flat and stayed in cash**
+(`supertrend_10_2`: +8.7% with only −12.8% max DD). This matches the
+earlier reviewed finding (`../strategy-report.md`: donchian "mostly by
+staying flat"). Capital preservation is what works in drawdown years.
 
-**Verdict census** (search-space ledger `result.verdict` + §7.3/§6 records;
-🟢 keep/robust · 🟡 flagged/sensitive/diagnostic · 🔴 reject · ⚪ pending):
+**Verdict census**, from the search-space ledger `result.verdict` plus
+§7.3/§6 records:
+
+- 🟢 keep/robust
+- 🟡 flagged/sensitive/diagnostic
+- 🔴 reject
+- ⚪ pending
 
 | Phase | Verdicts |
 | --- | --- |
@@ -170,11 +190,11 @@ preservation is what works in drawdown years.
 | C4-3 `reentry_recovery` | Re-entry rules recover skipped winners for free | 🔴 REJECT | 30 skipped baseline entries net +473.74%; give-up 271,679 AUD |
 | C4-4 `weekly_confirmation` | Weekly trend gate improves consistency | 🔴 REJECT | 0/4 tail wins, both variants; deferred entries were net winners |
 
-**No winner switch occurred at any point.** The phase-level census above is the search-space ledger's own `result.verdict` record; this table adds the item-level detail.
+**No winner switch occurred at any point.** The phase-level census above records the search-space ledger's own `result.verdict` values. The item-level table below adds detail.
 
 ## 5. Winner evidence
 
-**`sma100_filter`** — long when close > 100-day SMA, else cash. Identified by walk-forward over 36 quarterly windows (2017-12-20 → 2026-11-02; train 365d → trade next 90d; fresh 10,000 AUD per window), executed 2026-12-20 19:33 AEDT on 3,652 bars (fetched 12:53 AEDT). The candidate pool was committed to the ledger at 19:23 AEDT — **before** the run — so the top-3 narrowing cannot be post-hoc; the discretionary swap clause was not exercised. (The campaign/tax dataset carries one more bar: 3,653, fetched 22:00 AEDT — both fingerprints are real; cite both.)
+**`sma100_filter`** — go long when the close is above the 100-day SMA, otherwise hold cash. It was identified by walk-forward over 36 quarterly windows (2017-12-20 → 2026-11-02): each window trains on 365 days, trades the next 90, and starts fresh with 10,000 AUD. The run executed on 2026-12-20 19:33 AEDT, on 3,652 bars (fetched 12:53 AEDT). The candidate pool was committed to the ledger at 19:23 AEDT, **before** the run, so the top-3 narrowing cannot be post-hoc. The discretionary swap clause was not exercised. Note: the campaign and tax dataset carries one more bar (3,653, fetched 22:00 AEDT). Both fingerprints are real; cite both.
 
 Per-span results vs buy & hold:
 
@@ -204,15 +224,15 @@ Pre-specified candidate pool (strict-tail RAs, fixed before the run):
 | `macd_17_21_12` | 42.0 | 70.5 | 8/36 | +593% | dominated (5y sweep rank 156) |
 | `st_20_4.0` | 31.1 | 28.5 | **18/36** | **+1,435%** | 10y sweep rank 2 but **5y rank 58** |
 
-Robustness: parameter sensitivity ROBUST (§6 cycle-2 table below), cost-robust to 1.0%/side, WF-protocol-sensitive (flagged — the monthly/train-730d protocol shifts the pick; the strict-tail lens does not). `st_20_4.0` is the documented alternative (WF selection-frequency lens would name it; §6 cycle-3).
+Robustness checks are in cycle 2 (§6). Parameter sensitivity is **ROBUST**, and the winner stays cost-robust up to 1.0% fees per side. It is sensitive to the walk-forward protocol, which is flagged: a monthly rebalance or a 730-day training window shifts the pick. The strict-tail lens does not shift it. `st_20_4.0` is the documented alternative — a selection-frequency reading of the walk-forward would name it (§6, cycle 3).
 
 ## 6. Research cycles 2–4
 
-Pre-specified items only; no re-tuning; falsifiers fixed before runs. Verdicts in §4.
+Every item in cycles 2–4 was pre-specified: no re-tuning, and each falsifier was fixed before its run. Verdicts are collected in §4.
 
 ### Cycle 2 — winner robustness (complete)
 
-Parameter sensitivity (windows {70, 85, 100, 115, 130}) — **ROBUST**:
+Parameter sensitivity: the SMA window was varied over {70, 85, 100, 115, 130}. Verdict: **ROBUST**.
 
 | Window | 10y Final AUD | 10y Ret | 10y Max DD | 5y Final AUD | 5y Ret | 5y Max DD | 3y Final AUD | 3y Ret | 3y Max DD | 1y Final AUD | 1y Ret | 1y Max DD | Strict-tail RA |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -223,7 +243,7 @@ Parameter sensitivity (windows {70, 85, 100, 115, 130}) — **ROBUST**:
 | 130 | 1,164,966 | +11,549.7% | −68.9% | 22,815 | +128.2% | −39.1% | 14,521 | +45.2% | −39.1% | 8,985 | −10.2% | −16.2% | 26.15 |
 | Buy & hold (ref) | 647,259 | +6,372.6% | −82.3% | 10,821 | +8.2% | −66.0% | 11,017 | +10.2% | −65.3% | 5,345 | −46.6% | −55.0% | −22.13 |
 
-Cost sensitivity (0.3% / 0.5% / 1.0% per side; the 0.3%/1.0% tiers are a **labelled deviation** from the frozen 0.5%) — **COST-ROBUST**:
+Cost sensitivity: fees were varied over 0.3% / 0.5% / 1.0% per side. The 0.3% and 1.0% tiers are a **labelled deviation** from the frozen 0.5%. Verdict: **COST-ROBUST**.
 
 | Fee/side | 10y Final AUD | 10y Ret | 10y Max DD | 5y Final AUD | 5y Ret | 5y Max DD | 3y Final AUD | 3y Ret | 3y Max DD | 1y Final AUD | 1y Ret | 1y Max DD | Strict-tail RA |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -232,7 +252,7 @@ Cost sensitivity (0.3% / 0.5% / 1.0% per side; the 0.3%/1.0% tiers are a **label
 | 1.0% | 593,553 | +5,835.5% | −69.3% | 16,326 | +63.3% | −43.0% | 14,021 | +40.2% | −43.0% | 9,935 | −0.7% | −13.6% | 19.18 |
 | Buy & hold 0.5% (ref) | 647,259 | +6,372.6% | −82.3% | 10,821 | +8.2% | −66.0% | 11,017 | +10.2% | −65.3% | 5,345 | −46.6% | −55.0% | −22.13 |
 
-WF-protocol robustness (monthly rebalance; train-730d) — **PROTOCOL-SENSITIVE (flagged)**:
+Walk-forward protocol robustness: monthly rebalance with a 730-day training window. Verdict: **PROTOCOL-SENSITIVE (flagged)**.
 
 | Variant | Windows | WF span | riskadj meta Final AUD | Return | Max DD | B&H Final AUD | B&H ret | B&H max DD | riskadj picks (sma / macd / st) | Unique plurality? |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
@@ -247,7 +267,7 @@ WF-protocol robustness (monthly rebalance; train-730d) — **PROTOCOL-SENSITIVE 
 | `st_20_4.0` | +52.1% | −41.1% | 31.57 | 53.1% |
 | Buy & hold | +10.5% | −65.3% | −22.13 | — |
 
-Combo hypothesis `combo_filter_x_ddscaling` (custom #6) — **REJECT**. Full span:
+The combo hypothesis `combo_filter_x_ddscaling` (custom #6) was rejected. Full-span results:
 
 | Span | Window | Strategy | Final AUD | Return | Max DD | Buy & hold | B&H return | B&H max DD |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -256,7 +276,7 @@ Combo hypothesis `combo_filter_x_ddscaling` (custom #6) — **REJECT**. Full spa
 | 3y | 2023-12-20 → 2026-12-20 | `combo_filter_x_ddscaling` | 14,831 | +48.3% | −37.0% | 11,017 | +10.2% | −65.3% |
 | 1y | 2025-12-20 → 2026-12-20 | `combo_filter_x_ddscaling` | 10,024 | +0.2% | −8.5% | 5,345 | −46.5% | −55.0% |
 
-Strict-tail OOS:
+Out-of-sample tail results:
 
 | Span | Combo tail return | Combo tail RA | Baseline tail RA | Win | Combo tail exposure |
 | --- | ---: | ---: | ---: | :---: | ---: |
@@ -265,7 +285,7 @@ Strict-tail OOS:
 | 3y | +0.2% | −4.03 | −4.19 | yes (marginal, +0.16) | 21.5% |
 | 1y | −0.8% | −5.04 | −6.94 | yes (marginal, +1.90) | 37.1% |
 
-Falsifier check (RA < 40.3 = 0.8 × 50.4 → reject; maxDD must improve vs −66.1%):
+Falsifier check: reject if the tail RA is below 40.3 (0.8 × 50.4); the max DD must improve on −66.1%:
 
 | Test | Combo | Threshold / baseline | Result |
 | --- | ---: | --- | --- |
@@ -285,7 +305,7 @@ Cycle-2 conclusion:
 
 ### Cycle 3 — WF lens + data gate
 
-WF selection-frequency diagnostic — **LENS-DISMISSIVE** (no bug: the harness reproduces argmax-train-RA in 36/36 windows; `st_20_4.0` picks cluster in 3 blocks [12, 5, 1], top-2 blocks 94.4%, lag-1 autocorrelation 0.77; OOS hit rate 14/36 = 0.389 vs 0.333 chance; selected mean OOS +11.98% < own pool mean +12.33%):
+The walk-forward selection-frequency diagnostic is **LENS-DISMISSIVE**: there is no harness bug. The harness reproduces argmax(train RA) in 36/36 windows. The `st_20_4.0` picks cluster into 3 blocks [12, 5, 1]; the top two blocks are 94.4% of picks, with lag-1 autocorrelation 0.77. The out-of-sample hit rate is 14/36 = 0.389, against 0.333 by chance (within noise). The selected mean OOS return (+11.98%) is below `st_20_4.0`'s own pool mean (+12.33%). Details:
 
 | Check | Result |
 | --- | --- |
@@ -294,11 +314,11 @@ WF selection-frequency diagnostic — **LENS-DISMISSIVE** (no bug: the harness r
 | OOS predictive skill | hit rate 14/36 = 0.389 vs 0.333 chance (within noise); selected mean OOS +11.98% < `st_20_4.0` own pool mean +12.33% |
 | Regime split | `st_20_4.0` took 13/22 bull windows (its 12-block spans the 2020–22 train period); `sma100_filter` took 6/14 bear windows |
 
-Data-refresh revalidation — ⚪ **PENDING**; gate: earliest useful fetch 2026-12-22 AEDT (§11).
+The data-refresh revalidation is ⚪ **PENDING**. The gate: the earliest useful fetch is 2026-12-22 AEDT (§11).
 
 ### Cycle 4 — new hypotheses (complete; none promoted)
 
-Item 1 weekday bar-shape gate — 🟡 KEEP-FLAGGED (3/4 tail wins) → **NOT PROMOTED** after the clean head/tail follow-up (`1d55fbb`):
+Item 1, weekday bar-shape gate: 🟡 KEEP-FLAGGED (3/4 tail wins), then **NOT PROMOTED** after the clean head/tail follow-up (`1d55fbb`). Results:
 
 | Span | Strategy | Final AUD | Return | Max DD | Trades | Fees (AUD) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -315,7 +335,7 @@ Item 1 weekday bar-shape gate — 🟡 KEEP-FLAGGED (3/4 tail wins) → **NOT PR
 | 1y | h4a_weekday_gate | 10,284.81 | +2.9% | −13.1% | 4 | 194 |
 | 1y | h4b_gap2pct_proxy | 9,522.71 | −4.8% | −13.1% | 4 | 193 |
 
-Item 2 vol-regime sizing — 🔴 REJECT (trade-count guard 1.2 × 116 = 139.2; variants ran 895/846/503 trades; upside give-up 463,472.69 AUD):
+Item 2, vol-regime sizing: 🔴 REJECT. The trade-count guard was 1.2 × 116 = 139.2; the variants ran 895, 846 and 503 trades. Upside give-up: 463,472.69 AUD.
 
 | Span | Strategy | Final AUD | Return | Max DD | Trades | Fees (AUD) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -336,7 +356,7 @@ Item 2 vol-regime sizing — 🔴 REJECT (trade-count guard 1.2 × 116 = 139.2; 
 | 1y | invvol_clip | 10,231.59 | +2.3% | −13.2% | 12 | 304 |
 | 1y | volofvol_gate | 10,325.07 | +3.2% | −11.5% | 34 | 353 |
 
-Item 3 re-entry/recovery — 🔴 REJECT. Re-entry gates are tail-shaping devices, not free alpha: the 30 skipped baseline entries were net winners (+473.74%; give-up 271,679 AUD → 788,465 vs 1,060,145); `newhigh20` raised strict-tail RA (85.72 vs 51.00) but gave up 297,578 AUD full-span:
+Item 3, re-entry/recovery: 🔴 REJECT. Re-entry gates are tail-shaping devices, not free alpha. The 30 skipped baseline entries were net winners (+473.74%; give-up 271,679 AUD: 788,465 vs 1,060,145). `newhigh20` raised the strict-tail RA (85.72 vs 51.00) but gave up 297,578 AUD over the full span.
 
 | Span | Strategy | Final AUD | Return | Max DD | Trades | Fees (AUD) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -357,7 +377,7 @@ Item 3 re-entry/recovery — 🔴 REJECT. Re-entry gates are tail-shaping device
 | 1y | price_2pct | 10,000.00 | 0.0% | 0.0% | 0 | 0 |
 | 1y | newhigh20 | 9,997.35 | −0.0% | −13.1% | 6 | 288 |
 
-Item 4 weekly trend confirmation — 🔴 REJECT (0/4 both variants; ~45% of the 10y final given up; the deferred baseline entries were net winners — 37 skipped, mean +8.52%; 33 skipped, mean +9.70%):
+Item 4, weekly trend confirmation: 🔴 REJECT (0/4 tail wins in both variants; ~45% of the 10-year final given up). The deferred baseline entries were net winners: 37 skipped, mean +8.52%; 33 skipped, mean +9.70%.
 
 | Variant | 10y ret | 5y ret | 3y ret | 1y ret | 10y max DD | 10y final AUD | 10y trades | 10y fees | Strict-tail RA (Δ) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -367,7 +387,7 @@ Item 4 weekly trend confirmation — 🔴 REJECT (0/4 both variants; ~45% of the
 
 ## 7. Evidence base
 
-Supporting tables, verbatim. Selection-bias note: ~540 scored configurations (32 strategies × 4 spans + 150 stop variants + 32 DCA configs + 226 sweep configs) — single-span wins are hypotheses; only cross-span, OOS-surviving results are evidence.
+Supporting tables, carried over verbatim. Selection-bias note: the study scored ~540 configurations (32 strategies × 4 spans, 150 stop variants, 32 DCA configs, 226 sweep configs). A single-span win is a hypothesis. Only cross-span, OOS-surviving results count as evidence.
 
 ### 7.1 Per-span top 10 (campaign #4, 37-entry pool)
 
@@ -430,7 +450,7 @@ Ordered by after-tax gain (realised CGT, §8); membership = pre-tax top 10; each
 
 ### 7.2 Systematic sweep (226 configs × 12 families; `sweep.py`, commit `21cfae6`)
 
-In-sample full-span leaders (selection-biased — hypotheses only; the 5y pool #1 is the OOS-rejected `asymmetric_trend_exit`, a leaderboard fact not evidence; the 1y leader `rsi_21_20` has 3 trades and its family fails the OOS test):
+In-sample full-span leaders. These are selection-biased: hypotheses only. The 5-year pool #1 is the OOS-rejected `asymmetric_trend_exit` — a leaderboard fact, not evidence. The 1-year leader `rsi_21_20` has only 3 trades, and its family fails the OOS test.
 
 | Span | Config | Final AUD | Return | Max DD | Trades | Campaign registry winner (non-custom) |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -439,7 +459,7 @@ In-sample full-span leaders (selection-biased — hypotheses only; the 5y pool #
 | 3y | `macd_17_35_12` | 22,128 | +121.3% | −21.1% | 43 | `trailing_stop_30` 20,154 |
 | 1y | `rsi_21_20` | 11,907 | +19.1% | −10.0% | 3 | `supertrend_10_2` 10,873 |
 
-OOS validation (rank on the 70% head, score on the untouched 30% tail; strict test — 10y tail, B&H +11.6%: **6/12 families beat it**; best survivor `sma100_filter` +69.5% / maxDD −38.3%; bear-tail "wins" are mostly capital preservation, and `trailing_stop`'s are vacuous — zero exposure days, `oos_final_aud` exactly 10,000.0):
+Out-of-sample validation: rank each family on the 70% head, then score it on the untouched 30% tail. The strict test is the 10-year tail, where buy & hold returned +11.6%. Six of twelve families beat it. The best survivor is `sma100_filter` (+69.5%, max DD −38.3%). Bear-tail "wins" are mostly capital preservation. The `trailing_stop` ones are vacuous: zero exposure days, and `oos_final_aud` is exactly 10,000.0.
 
 | Family winner | OOS return | OOS max DD | Verdict |
 | --- | ---: | ---: | --- |
@@ -499,7 +519,7 @@ Best custom per span:
 | 3y | 2023-12-20 → 2026-12-20 | `asymmetric_trend_exit` † | 19,927 | +99% | −28.4% | 11,017 | +10.2% | −65.3% |
 | 1y | 2025-12-20 → 2026-12-20 | `asymmetric_trend_exit` † | 9,997 | −0% | −13.1% | 5,345 | **−46.5%** | −55.0% |
 
-Read: leaderboard ≠ evidence — `regime_gated_donchian` posted the highest 10y absolute return of any custom (306,649 AUD) and was rejected; its ATR-percentile gate blocked 197 of 346 breakouts. `asymmetric_trend_exit` is the sharpest near-miss (widest 10y-tail win, best raw 10y figure 710,742 AUD) yet rejected 2/4 < 3/4. The two KEEPs (`momentum_trend_hybrid`, `drawdown_scaled_sizing`) feed the final identification phase. `drawdown_scaled_sizing` registry values (campaign #4: 229,604 / 10,776 / 11,746 / 6,946) govern; its own custom run quoted 230,563-era figures.
+Takeaway: the leaderboard is not evidence. `regime_gated_donchian` posted the highest 10-year absolute return of any custom strategy (306,649 AUD) and was still rejected: its ATR-percentile gate blocked 197 of 346 breakouts. `asymmetric_trend_exit` is the sharpest near-miss — the widest 10-year-tail win and the best raw 10-year figure (710,742 AUD) — but it was rejected 2/4 against a 3/4 bar. The two KEEPs (`momentum_trend_hybrid`, `drawdown_scaled_sizing`) feed the final identification phase. For `drawdown_scaled_sizing`, the campaign #4 registry values govern (229,604 / 10,776 / 11,746 / 6,946); its own custom run quoted 230,563-era figures.
 
 ### 7.4 DCA allocation rules
 
@@ -514,14 +534,14 @@ Read: leaderboard ≠ evidence — `regime_gated_donchian` posted the highest 10
 | dip_sma200 | 51,349 | 11,836 | 6,593 | 7,115 |
 | trend_filter | 31,148 | 9,454 | 6,048 | 6,295 |
 
-Bull regimes favour early deployment; bear/range favour buying weakness (1y: every DCA variant beat lump sum by 9.5–18.4pp). `trend_filter` is the worst DCA rule in every span. Cadence barely matters (1y finals within 1.6%, 10y within 6.3%) — **the allocation rule matters, the cadence does not**.
+Bull regimes favour early deployment; bear and range regimes favour buying weakness. In the 1-year span, every DCA variant beat lump sum by 9.5–18.4pp. `trend_filter` is the worst DCA rule in every span. Cadence barely matters: 1-year finals are within 1.6% and 10-year finals within 6.3%. **The allocation rule matters; the cadence does not.**
 
 ### 7.5 Stop-loss overlays (180 variants: 6 stops × 30 signal families)
 
-- **10y:** only 14/180 beat base on final AUD; 12/180 improved max DD. `supertrend_20_3` + fixed 15/20% is *identical* to no-stop; its fixed 10% costs 14.7% (1,110,997 vs 1,303,013). Fixed stops on `sma100_filter` never trip (all three identical to base, 1,060,145); trailing variants range +3.4% (25%) to −41.9% (15%).
-- **5y:** 38/180 beat base; best signal overlays `tsmom_252__fixed10` (25,044 vs 23,324 base; DD −49.1 vs −52.8) and `donchian_100_50__fixed10` (23,932; DD −29.9 vs −31.2).
+- **10y:** only 14 of 180 variants beat the base on final AUD, and 12 of 180 improved max DD. `supertrend_20_3` with a fixed 15% or 20% stop is *identical* to no stop; its fixed 10% stop costs 14.7% (1,110,997 vs 1,303,013). Fixed stops on `sma100_filter` never trip — all three are identical to the base (1,060,145). Trailing variants range from +3.4% (25%) to −41.9% (15%).
+- **5y:** 38 of 180 beat the base. The best signal overlays are `tsmom_252__fixed10` (25,044 vs 23,324 base; DD −49.1 vs −52.8) and `donchian_100_50__fixed10` (23,932; DD −29.9 vs −31.2).
 - **3y/1y:** 46–48/180 beat base.
-- **Verdict:** a 10% fixed stop is cheap insurance on *momentum* strategies in range-bound regimes; redundant-to-harmful on ATR-based trend filters. Only one stop turned a losing family positive: 1y `sma200_filter__trail15` −2.7% → +1.2%.
+- **Verdict:** a 10% fixed stop is cheap insurance on *momentum* strategies in range-bound regimes, and redundant-to-harmful on ATR-based trend filters. Exactly one stop turned a losing family positive: 1-year `sma200_filter__trail15`, −2.7% → +1.2%.
 
 ### 7.6 Out-of-sample selection guard (70/30 per span)
 
@@ -534,11 +554,13 @@ Best in-sample per family scored on the untouched 30% tail:
 | 3y | 4 / 12 |
 | 1y | 3 / 12 |
 
-Leaderboards from a fixed grid are partly luck; only OOS-surviving picks are evidence.
+Leaderboards from a fixed grid are partly luck. Only OOS-surviving picks are evidence.
 
 ## 8. After-tax results
 
-Basis: AU CGT **47% flat** (45% top marginal + 2% Medicare levy); **no CGT discount**, per owner direction — disclosure: the 50% discount for >12-month assets remains law until 1 July 2027, then the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 replaces it with cost-base indexation + a 30% minimum tax, with a **deemed sale on 30 June 2027** (first return affected 2027–28; no crypto carve-out) — applying 0% across 2016–2026 is conservative. Taxable event: each sale; cost base **FIFO** (ATO default); buy fees join cost base, sell fees reduce proceeds; **Australian financial years** (1 Jul – 30 Jun); losses net and carry forward indefinitely; tax paid out of cash at each FY-end (if short, BTC is sold and that gain taxed the same year, solved to a fixed point); position **deemed sold** at window end; **no Bitcoin network fees** (0.0001 BTC ≈ 7 AUD would only arise on withdrawal, which this lab never does). A record-keeping aid, **not tax advice**.
+Basis: Australian CGT at **47% flat** (45% top marginal rate + 2% Medicare levy), with **no CGT discount**, per owner direction. Disclosure: the 50% discount for assets held over 12 months remains law until 1 July 2027. The Treasury Laws Amendment (Tax Reform No. 1) Act 2026 then replaces it with cost-base indexation plus a 30% minimum tax, including a **deemed sale on 30 June 2027** (first return affected 2027–28; no crypto carve-out). Applying 0% across 2016–2026 is therefore conservative.
+
+Mechanics: each sale is a taxable event. The cost base is **FIFO** (ATO default). Buy fees join the cost base; sell fees reduce proceeds. Gains fall in **Australian financial years** (1 Jul – 30 Jun). Losses net and carry forward indefinitely. Tax is paid out of cash at each FY-end; if cash is short, BTC is sold and that gain is taxed the same year, solved to a fixed point. The position is **deemed sold** at window end. There are **no Bitcoin network fees** (0.0001 BTC ≈ 7 AUD would only arise on withdrawal, which this lab never does). This is a record-keeping aid, **not tax advice**.
 
 10y leaderboard flip (pre-tax → after tax):
 
@@ -555,9 +577,9 @@ Basis: AU CGT **47% flat** (45% top marginal + 2% Medicare levy); **no CGT disco
 | 9 | vol_target_20 | 398,749 | 107,270 | 85,823 | 782 |
 | 10 | tsmom_126 | 351,992 | 97,478 | 113,061 | 114 |
 
-- **Buy & hold: #7 pre-tax → #1 after tax** (349,268 vs best trader 220,829). **`supertrend_20_3`: #1 pre-tax → #2 after tax** (tax paid in 8 of 10 FYs).
-- **Gap flips sign:** pre-tax the best trader beat B&H 2.01×; after tax B&H beats the best trader 1.58×.
-- **Turnover is the tax-efficiency variable:** `donchian_100_50` (26 trades) keeps 176,419 of 860,179; `vol_target_20` (782 trades) keeps 107,270 of 398,749.
+- Buy & hold moves from #7 pre-tax to #1 after tax: 349,268 vs 220,829 for the best trader. `supertrend_20_3` moves from #1 pre-tax to #2 after tax; it paid tax in 8 of 10 financial years.
+- The gap flips sign. Pre-tax, the best trader beat buy & hold by 2.01×. After tax, buy & hold beats the best trader by 1.58×.
+- Turnover is the tax-efficiency variable. `donchian_100_50` (26 trades) keeps 176,419 of its 860,179 pre-tax final. `vol_target_20` (782 trades) keeps 107,270 of 398,749.
 
 Shorter windows (B&H raw returns: 5y +8.2%, 3y +11.6%, 1y −45.9%):
 
@@ -567,31 +589,36 @@ Shorter windows (B&H raw returns: 5y +8.2%, 3y +11.6%, 1y −45.9%):
 | 3y | trailing_stop_30 | 15,382 | 10,565 | #24 → #16 |
 | 1y | supertrend_10_2 | 10,463 | 5,345 | #33 → #33 |
 
-Verification: the overlay is equivalent to the canonical engine at 0% tax; B&H 10y hand-computed `647,259 − 0.47 × (647,259 × 0.995 − 10,000) = 349,268.33 AUD`; a double-counting bug in `tax_engine.py` was found and fixed 2026-12-21 and **148 runs recomputed** (largest unpaid liability 0.03 AUD). Deferral beats rate shopping; loss harvesting works; buy & hold is structurally the most tax-efficient. The 2027 indexation + 30% minimum-tax regime with deemed sale is **not modelled**.
+Verification: at 0% tax the overlay is equivalent to the canonical engine. The buy & hold 10-year figure hand-computes as `647,259 − 0.47 × (647,259 × 0.995 − 10,000) = 349,268.33 AUD`. A double-counting bug in `tax_engine.py` was found and fixed on 2026-12-21, and **148 runs were recomputed** (largest unpaid liability: 0.03 AUD). Findings: deferral beats rate shopping; loss harvesting works; buy & hold is structurally the most tax-efficient. The 2027 regime (indexation + 30% minimum tax + deemed sale) is **not modelled**.
 
 ## 9. Risks & caveats
 
-- **One asset, one pair, one decade.** A single BTC-AUD series; no regime outside it is represented.
-- **Multiple comparisons.** ≈540 scored configurations; the 10y full-span leaderboard is selection-biased by construction. Only cross-span-consistent, OOS-surviving results are treated as evidence here.
-- **Idealised execution.** Same-day close fills, no slippage/spread, no intraday risk modelling; the 15-min intraday set exists but cannot feed the frozen daily-close model without a separate labelled harness.
-- **WF-lens caveat.** The selection-frequency lens is dismissive of a harness bug (36/36 reproduction) but a frequency reading would name `st_20_4.0`, not the winner (§5); the strict-tail RA lens does not.
-- **The strict tail is one ~3-year window** (2023-12-20 → 2026-12-20); bear-tail "beats" of a −33% to −55% benchmark are mostly capital preservation, not alpha.
-- **Fee-tier sensitivity** beyond the tested 0.3–1.0%/side is unmodelled; the winner is cost-robust within it.
-- **Survivorship of the idea space.** Families that failed were dropped from the pool; the pool itself was pre-specified, but the space around it was not exhaustively enumerated.
-- **Research only — not financial advice.** `bot/live.py` stays a stub; nothing here can place a real order. The default-strategy question is the owner's call.
+- **One asset, one pair, one decade.** Everything comes from a single BTC-AUD series. No regime outside it is represented.
+- **Multiple comparisons.** The study scored ≈540 configurations, so the 10-year full-span leaderboard is selection-biased by construction. Only cross-span-consistent, OOS-surviving results are treated as evidence here.
+- **Idealised execution.** Fills happen at the same-day close, with no slippage or spread and no intraday risk modelling. The 15-minute intraday set exists, but it cannot feed the frozen daily-close model without a separate labelled harness.
+- **Walk-forward lens caveat.** The selection-frequency diagnostic rules out a harness bug (36/36 reproduction), but a frequency reading would name `st_20_4.0` instead of the winner (§5). The strict-tail RA lens does not.
+- **The strict tail is one ~3-year window** (2023-12-20 → 2026-12-20). Beating a −33% to −55% benchmark in a bear tail is mostly capital preservation, not alpha.
+- **Fee-tier sensitivity.** Beyond the tested 0.3–1.0% per side, sensitivity is unmodelled. The winner is cost-robust within the tested range.
+- **Survivorship of the idea space.** Failed families were dropped from the pool. The pool was pre-specified, but the space around it was not exhaustively enumerated.
+- **Research only — not financial advice.** `bot/live.py` stays a stub, so nothing here can place a real order. The default-strategy question is the owner's call.
 
 ## 10. Recommendation
 
-1. **Primary signal: `sma100_filter` or `donchian_100_50`** — `donchian_100_50` best 5y (+134.9%), shallowest leader 10y DD (−48.6%); the sweep reinforces `sma100_filter` (+69.5% strict-tail, maxDD −38.3%).
+1. **Primary signal: `sma100_filter` or `donchian_100_50`.** `donchian_100_50` has the best 5-year result (+134.9%) and the shallowest 10-year drawdown of the leaders (−48.6%). The sweep reinforces `sma100_filter` (+69.5% strict-tail, max DD −38.3%).
 2. **Keep `donchian_55_20` (current default) as the secondary.**
-3. **Bear-regime posture:** prefer configurations that can sit in cash — flat-when-broken rules preserved 108% of capital in 1y vs buy & hold 54%.
+3. **Bear-regime posture:** prefer configurations that can sit in cash. Flat-when-broken rules preserved 108% of capital in the 1-year span, vs 54% for buy & hold.
 4. **DCA block: use `value_avg`, drop the trend filter.**
 5. **Stops: 10% fixed on momentum is cheap insurance; don't add stops to ATR-based filters.**
-6. **Do not promote any single-span winner to the live/paper default** — require cross-span consistency + a walk-forward pass. (No single-span winner was promoted in cycles 2–4; the weekday gate was flagged then NOT PROMOTED.)
+6. **Do not promote any single-span winner to the live/paper default.** Require cross-span consistency and a walk-forward pass first. No single-span winner was promoted in cycles 2–4; the weekday gate was flagged, then NOT PROMOTED.
 
 ## 11. Open items
 
-- [ ] **Data-refresh gate (cycle-3 item 2):** earliest useful fetch **2026-12-22 11:00 AEDT** (the 2026-12-21 UTC bar completes then) — fetch daily + 15-min intraday, snapshot the dataset per the cycle-2 data policy, re-run `campaign.py` exactly once, recompute the pre-specified FINAL pool's strict-tail RAs and per-span rankings; confirm the winner holds on the new bar or flag any change explicitly. Reconcile 2026-12-20 against the finalised **71,785.67** (+0.11% vs the frozen partial 71,709.30) and log the revision.
+- [ ] **Data-refresh gate (cycle-3 item 2).** The earliest useful fetch is **2026-12-22 11:00 AEDT**, when the 2026-12-21 UTC bar completes. When the gate opens:
+  - fetch daily and 15-minute intraday data, and snapshot the dataset per the cycle-2 data policy;
+  - re-run `campaign.py` exactly once;
+  - recompute the pre-specified FINAL pool's strict-tail RAs and per-span rankings;
+  - confirm the winner holds on the new bar, or flag any change explicitly;
+  - reconcile 2026-12-20 against the finalised **71,785.67** (+0.11% vs the frozen partial 71,709.30), and log the revision.
 - [ ] Fee-tier sensitivity sweep (0.1% / 0.25% / 0.5%) for the top 5.
 - [ ] Test `trailing_stop_30`'s 3y win against a re-entrant variant.
 - [x] Exhaustive parameter sweep (226 configs × 12 families) — done 2026-12-20 (§7.2).
@@ -600,7 +627,7 @@ Verification: the overlay is equivalent to the canonical engine at 0% tax; B&H 1
 
 ## 12. Experiment log
 
-One line per research run: date (AEDT) — what — verdict — commit. Process entries (tooling, dashboards, health checks) are omitted from the restructure; they remain in git history, and the full narrative record is the pre-restructure report (`git show d891b76:research/strategy-lab/REPORT.md`). **Future ticks: append exactly one line here.**
+One line per research run: date (AEDT), what ran, verdict, commit. Process entries (tooling, dashboards, health checks) were omitted during the restructure; they remain in git history. The full narrative record is the pre-restructure report (`git show d891b76:research/strategy-lab/REPORT.md`). **Future ticks: append exactly one line here.**
 
 - 2026-12-20 — Campaign #1 (initial baseline) — `7d7cd72`
 - 2026-12-20 — Campaign #2 (stability re-run) — `9143e3b`
@@ -629,4 +656,4 @@ One line per research run: date (AEDT) — what — verdict — commit. Process 
 - **2026-12-21 23:58** — cycle-3 item-2 gate rechecked (still not met); 12-20 feed close recovered — `d891b76`
 - **2026-12-22 01:50** — cycle-3 item-2 gate rechecked (still not met); metrics/report tooling landed (refs #1, #3) — `d891b76`
 - **2026-12-22 03:30** — cycle-3 item-2 gate rechecked (6th; still not met); pre-gate cadence recorded — `d891b76`
-- **2026-12-22 08:23 AEDT** — Report restructured to the 12-section layout (issue #3); metrics persisted to `results/metrics.json` — see git log
+- **2026-12-22 09:22 AEDT** — Report restructured to the 12-section layout (issue #3); metrics persisted to `results/metrics.json` — see git log
