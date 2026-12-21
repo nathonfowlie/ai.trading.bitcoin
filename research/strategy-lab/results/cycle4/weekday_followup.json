@@ -1,0 +1,219 @@
+{
+  "item": "weekday_bar_shape / followup clean head-tail",
+  "model": {
+    "fee_per_side": 0.005,
+    "start_aud": 10000.0,
+    "fill": "same-day close",
+    "long_only": true
+  },
+  "data": {
+    "range": [
+      "2016-12-20",
+      "2026-12-20"
+    ],
+    "bars": 3653,
+    "fetched_at": "2026-12-20T11:00:50.589112+00:00"
+  },
+  "prespecified": {
+    "head": "indices [0, 2557) = first 70% of 10y span (2016-12-20..2023-12-20); untouched tail [2557, 3653) from 2023-12-21",
+    "head_rule": "weekday weak iff pooled mean daily close-to-close return over head bars only is negative",
+    "promotion_rule": "PROMOTE iff head weak set == {Tue, Thu, Fri, Sat} AND head-gate strict 10y-tail RA > baseline strict-tail RA on the same tail"
+  },
+  "head_weekday_mean_pct": {
+    "Mon": 0.4317,
+    "Tue": 0.261,
+    "Wed": 0.3502,
+    "Thu": 0.0118,
+    "Fri": 0.2188,
+    "Sat": 0.2739,
+    "Sun": 0.0809
+  },
+  "head_n_per_weekday": {
+    "Mon": 365,
+    "Tue": 365,
+    "Wed": 366,
+    "Thu": 365,
+    "Fri": 365,
+    "Sat": 365,
+    "Sun": 365
+  },
+  "head_weak_weekdays": [],
+  "full_sample_weak_weekdays": [
+    "Tue",
+    "Thu",
+    "Fri",
+    "Sat"
+  ],
+  "condition_a_same_set": false,
+  "variants": {
+    "sma100_filter": {
+      "spans": {
+        "10y": {
+          "final_aud": 1060144.59,
+          "return_pct": 10501.45,
+          "max_dd_pct": -66.1,
+          "exposure_pct": 54.4,
+          "trades": 116,
+          "fees_aud": 255574.77
+        },
+        "5y": {
+          "final_aud": 22038.35,
+          "return_pct": 120.38,
+          "max_dd_pct": -38.25,
+          "exposure_pct": 49.6,
+          "trades": 60,
+          "fees_aud": 4631.41
+        },
+        "3y": {
+          "final_aud": 16954.86,
+          "return_pct": 69.55,
+          "max_dd_pct": -38.25,
+          "exposure_pct": 54.3,
+          "trades": 38,
+          "fees_aud": 2848.33
+        },
+        "1y": {
+          "final_aud": 10237.68,
+          "return_pct": 2.38,
+          "max_dd_pct": -13.14,
+          "exposure_pct": 32.5,
+          "trades": 6,
+          "fees_aud": 291.01
+        }
+      },
+      "oos_tails": {
+        "10y": {
+          "split_date": "2023-12-21",
+          "return_pct": 70.12,
+          "max_dd_pct": -38.25,
+          "risk_adjusted": 51.0,
+          "exposure_pct": 54.3,
+          "trades": 38
+        },
+        "5y": {
+          "split_date": "2025-06-20",
+          "return_pct": -8.56,
+          "max_dd_pct": -29.83,
+          "risk_adjusted": -23.48,
+          "exposure_pct": 38.4,
+          "trades": 20
+        },
+        "3y": {
+          "split_date": "2026-01-25",
+          "return_pct": 2.38,
+          "max_dd_pct": -13.14,
+          "risk_adjusted": -4.19,
+          "exposure_pct": 36.1,
+          "trades": 6
+        },
+        "1y": {
+          "split_date": "2026-09-02",
+          "return_pct": -0.37,
+          "max_dd_pct": -13.14,
+          "risk_adjusted": -6.94,
+          "exposure_pct": 60.9,
+          "trades": 2
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-21",
+        "return_pct": 70.12,
+        "max_dd_pct": -38.25,
+        "risk_adjusted": 51.0,
+        "exposure_pct": 54.3,
+        "trades": 38,
+        "final_aud": 17011.78
+      }
+    },
+    "h4a_head_gate": {
+      "spans": {
+        "10y": {
+          "final_aud": 1060144.59,
+          "return_pct": 10501.45,
+          "max_dd_pct": -66.1,
+          "exposure_pct": 54.4,
+          "trades": 116,
+          "fees_aud": 255574.77
+        },
+        "5y": {
+          "final_aud": 22038.35,
+          "return_pct": 120.38,
+          "max_dd_pct": -38.25,
+          "exposure_pct": 49.6,
+          "trades": 60,
+          "fees_aud": 4631.41
+        },
+        "3y": {
+          "final_aud": 16954.86,
+          "return_pct": 69.55,
+          "max_dd_pct": -38.25,
+          "exposure_pct": 54.3,
+          "trades": 38,
+          "fees_aud": 2848.33
+        },
+        "1y": {
+          "final_aud": 10237.68,
+          "return_pct": 2.38,
+          "max_dd_pct": -13.14,
+          "exposure_pct": 32.5,
+          "trades": 6,
+          "fees_aud": 291.01
+        }
+      },
+      "oos_tails": {
+        "10y": {
+          "split_date": "2023-12-21",
+          "return_pct": 70.12,
+          "max_dd_pct": -38.25,
+          "risk_adjusted": 51.0,
+          "exposure_pct": 54.3,
+          "trades": 38
+        },
+        "5y": {
+          "split_date": "2025-06-20",
+          "return_pct": -8.56,
+          "max_dd_pct": -29.83,
+          "risk_adjusted": -23.48,
+          "exposure_pct": 38.4,
+          "trades": 20
+        },
+        "3y": {
+          "split_date": "2026-01-25",
+          "return_pct": 2.38,
+          "max_dd_pct": -13.14,
+          "risk_adjusted": -4.19,
+          "exposure_pct": 36.1,
+          "trades": 6
+        },
+        "1y": {
+          "split_date": "2026-09-02",
+          "return_pct": -0.37,
+          "max_dd_pct": -13.14,
+          "risk_adjusted": -6.94,
+          "exposure_pct": 60.9,
+          "trades": 2
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-21",
+        "return_pct": 70.12,
+        "max_dd_pct": -38.25,
+        "risk_adjusted": 51.0,
+        "exposure_pct": 54.3,
+        "trades": 38,
+        "final_aud": 17011.78
+      },
+      "gated_weekdays": []
+    }
+  },
+  "wiring_check_vs_item2_window100": true,
+  "promotion": {
+    "condition_a_same_set": false,
+    "condition_b_tail_ra_lead_holds": false,
+    "baseline_strict_tail_ra": 51.0,
+    "head_gate_strict_tail_ra": 51.0,
+    "ra_delta": 0.0,
+    "promoted": false,
+    "outcome": "NOT PROMOTED - owner-decision flag resolves against promotion on clean head/tail evidence"
+  }
+}

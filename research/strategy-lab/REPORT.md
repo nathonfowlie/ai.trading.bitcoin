@@ -6,9 +6,10 @@
 >
 > **Timezone:** all timestamps in this report are Australia/Sydney local time (AEDT, UTC+11 in daylight saving; AEST, UTC+10 in winter). Harness JSON keeps UTC.
 >
-> **Status (2026-12-21 21:59 AEDT):** ✅ **CYCLE 4 COMPLETE** (§16.5) —
+> **Status (2026-12-21 23:05 AEDT):** ✅ **CYCLE 4 COMPLETE** (§16.5) —
 > all 4 pre-specified items evaluated:
-> 1 🟡 weekday gate **KEEP-FLAGGED** — owner-decision flag open (§16.1) ·
+> 1 🔴 weekday gate KEEP-FLAGGED → **NOT PROMOTED** — clean head/tail
+> follow-up closed the owner-decision flag (§16.1) ·
 > 2 🔴 vol-regime sizing **REJECT** (§16.2) · 3 🔴 re-entry/recovery rules
 > **REJECT** (§16.3) · 4 🔴 weekly confirmation **REJECT** (§16.4).
 > No winner switch — **`sma100_filter` stands** (§12; `st_20_4.0`
@@ -19,10 +20,10 @@
 > earliest useful fetch **2026-12-22 AEDT** (§15.2). **Pool:** 37 entries ·
 > data 2016-12-20 .. 2026-12-20, 3,653 daily BTC-AUD bars (fetched
 > 2026-12-20 22:00 AEDT).
-> **Last updated:** 2026-12-21 21:59 AEDT — visual overhaul (refs #2):
-> this status board + TLDR visual scoreboard + §12 funnel diagram. No
-> simulation run; no leaderboard number, rank or verdict changed; status
-> text refreshed from the stale cycle-3 / 11:15 AEDT state.
+> **Last updated:** 2026-12-21 23:05 AEDT — cycle-4 item-1 follow-up
+> (§16.1): clean head/tail weekday validation → **NOT PROMOTED**;
+> owner-decision flag closed. No campaign/tax/dashboard change (dataset
+> unchanged); no leaderboard number, rank or winner changed.
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
 fills · long-only · no leverage · no slippage/spread modelled · **paper
@@ -1330,7 +1331,7 @@ out of scope at seeding). Multiple comparisons: ~10 pre-specified
 variants against the same winner on the same data — the ≥3/4 OOS rule
 is the guard; selection bias is stated per item.
 
-### 16.1 Item 1 — weekday gate + daily-bar-shape filters (2026-12-21; verdict: h4a KEEP-FLAGGED, h4b REJECT, CLV not computable)
+### 16.1 Item 1 — weekday gate + daily-bar-shape filters (2026-12-21; verdict: h4a KEEP-FLAGGED → follow-up **NOT PROMOTED**, h4b REJECT, CLV not computable)
 
 **Hypotheses (pre-specified).** H4a: skipping entries on historically
 weak weekdays improves strict-tail RA vs ungated `sma100_filter`; gate
@@ -1402,11 +1403,29 @@ vs baseline).**
 - CLV ≥ 0.5: **not computable** on the frozen dataset (no high/low).
 
 **No winner switch.** `sma100_filter` remains the FINAL winner. Per
-cycle-4 completion criterion 4, `h4a_weekday_gate` is flagged for owner
-decision. Pre-specified follow-up (not run this tick): clean head/tail
-validation — select the weak-weekday set on the 10y in-sample head only
-(first 70%), re-test on the untouched 30% tail, and promote only if the
-same weekdays qualify and the tail-RA lead holds.
+cycle-4 completion criterion 4, `h4a_weekday_gate` was flagged for owner
+decision; the pre-specified clean head/tail follow-up below resolves the
+flag.
+
+**Follow-up — clean head/tail validation: NOT PROMOTED (2026-12-21 23:05
+AEDT; `cycle4_weekday_followup.py` → `results/cycle4/weekday_followup.json`;
+wiring check vs cycle-2 item-2 window-100 exact).** The promotion rule was
+fixed before the run: promote only if the head-derived weak-weekday set
+equals {Tue, Thu, Fri, Sat} AND the gate's strict-tail RA lead holds. Head
+= first 70% of the 10y span (2016-12-20..2023-12-20, 2,557 bars);
+head-only pooled weekday means are **all positive** (Mon +0.432, Tue
++0.261, Wed +0.350, Thu +0.012, Fri +0.219, Sat +0.274, Sun +0.081 %/d) →
+the head weak-weekday set is **empty**. Condition (a) fails (∅ ≠
+{Tue, Thu, Fri, Sat}); with no weak weekdays the deferred-entry gate
+cannot bind, so the head-gate is identical to the baseline on all four
+spans and the strict tail (RA 51.00 = 51.00, exact tie) — condition (b)
+fails trivially. **Verdict: NOT PROMOTED.** Interpretation: the
+full-sample weak set was an artifact of the recent window — the
+2023-12..2026-12 tail drove the negative signs in the 5y/3y/1y subset
+means (every span includes the tail); caveat (d) of this section is
+confirmed by clean out-of-sample selection. `h4a_weekday_gate` remains a
+leaderboard fact (3/4 OOS wins under full-sample selection), not a
+candidate; the owner-decision flag is **resolved against promotion**.
 
 ### 16.2 Item 2 — volatility-regime sizing (2026-12-21; verdict: all three variants REJECT)
 
@@ -1614,13 +1633,15 @@ cross-span-consistent basis → no owner-decision flag, no winner switch.**
 ### 16.5 Cycle-4 conclusion — declared complete (2026-12-21 21:47 AEDT)
 
 All four pre-specified items are evaluated with recorded verdicts:
-item 1 `h4a_weekday_gate` **KEEP-FLAGGED** (3/4 OOS wins; owner-decision
-flag stands — in-sample gate selection concern recorded in §16.1),
-`h4b`/CLV n/a, items 2–4 **all REJECT**. Cycle-4 completion criteria met
+item 1 `h4a_weekday_gate` **KEEP-FLAGGED** (3/4 OOS wins; in-sample gate
+selection concern recorded in §16.1) — **follow-up 2026-12-21 23:05 AEDT:
+NOT PROMOTED** (clean head/tail validation; head weak-weekday set empty,
+gate cannot bind; owner-decision flag closed, §16.1), `h4b`/CLV n/a,
+items 2–4 **all REJECT**. Cycle-4 completion criteria met
 (all items done, §16 written per-item in parallel format, variants via
 the cycle-item-script registration precedent, no criterion-4 flag).
-**`sma100_filter` stands as the winner**; the only open owner decision
-remains the item-1 flag. Program state: cycle-3 item 2 (data-refresh
+**`sma100_filter` stands as the winner; no open owner decisions remain.**
+Program state: cycle-3 item 2 (data-refresh
 re-validation) stays pending, gated until the 2026-12-22 bar completes
 (earliest useful fetch 2026-12-22 AEDT per the ledger).
 
@@ -2575,4 +2596,30 @@ re-validation) stays pending, gated until the 2026-12-22 bar completes
   2026-12-22 00:00 UTC (11:00 AEDT). Tomorrow's refresh will both add
   the new bar AND revise the frozen 2026-12-20 partial; the campaign
   diff must account for both.
+- **Research only — not financial advice.**
+
+### 2026-12-21 23:05 AEDT — Tick: cycle-4 item-1 follow-up — clean head/tail weekday validation → NOT PROMOTED (flag closed)
+
+- **Run:** evaluated 2026-12-21 ~23:00 AEDT · `cycle4_weekday_followup.py`
+  (new) · campaign-#4 dataset (3,653 bars, fetched 2026-12-20 22:00 AEDT;
+  wiring check vs cycle-2 item-2 window-100 exact).
+- **Test:** pre-specified §16.1 follow-up; promotion rule fixed before the
+  run — promote only if the head-derived weak-weekday set equals
+  {Tue, Thu, Fri, Sat} AND the strict-tail RA lead holds. Head = first 70%
+  of the 10y span (2016-12-20..2023-12-20, 2,557 bars); head-only pooled
+  weekday means; deferred-entry gate semantics identical to item 1; judged
+  on the untouched 30% tail. All four spans evaluated (span-coverage rule).
+- **Results:** head-only pooled weekday means ALL POSITIVE (Mon +0.432,
+  Tue +0.261, Wed +0.350, Thu +0.012, Fri +0.219, Sat +0.274, Sun +0.081
+  %/d) → head weak set EMPTY; condition (a) fails; the gate cannot bind →
+  head-gate identical to baseline on all 4 spans and the strict tail
+  (RA 51.00 = 51.00, exact tie) → condition (b) fails trivially.
+  **NOT PROMOTED.** The full-sample {Tue, Thu, Fri, Sat} set was a
+  recent-window artifact (§16.1 caveat (d) confirmed).
+  `results/cycle4/weekday_followup.json`.
+- **Verdict:** `h4a_weekday_gate` remains a leaderboard fact (3/4 OOS wins
+  under full-sample selection), not a candidate; the owner-decision flag is
+  resolved against promotion. **No winner switch — `sma100_filter` stands.**
+  No campaign/tax/dashboard change (dataset unchanged; dashboard retired
+  per owner ruling 22:54). Status board + §16.1/§16.5 + ledger updated.
 - **Research only — not financial advice.**
