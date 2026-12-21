@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T08:10:00+11:00",
+  "updated_at": "2026-12-21T21:07:00+11:00",
   "spans": [
     "10y",
     "5y",
@@ -825,11 +825,41 @@
         },
         {
           "id": "reentry_recovery",
-          "status": "pending",
+          "status": "done",
           "hypothesis": "sma100_filter re-enters on signal recross and can whipsaw after stop-outs. Pre-specified re-entry rules reduce whipsaw losses: (a) 10-bar cooldown after exit; (b) re-entry requires close >= exit_price x 1.02; (c) re-entry requires a new 20-day high after exit. Expected: fewer trades, higher strict-tail RA.",
           "design": "Single pre-specified value per variant (no grid). Compare trade sequences vs sma100_filter to confirm the whipsaw mechanism (which trades get skipped and why).",
           "falsifier": "REJECT unless >=3/4 strict-tail OOS RA wins vs sma100_filter. If a variant wins, the skipped-trade analysis must show whipsaw avoidance, not luck in one window.",
-          "verdict": null
+          "verdict": "reject",
+          "result": {
+            "verdict": "reject",
+            "evaluated_at": "2026-12-21T21:07:00+11:00",
+            "results_file": "results/cycle4/reentry_recovery.json",
+            "oos_risk_adjusted_wins_vs_baseline": "3/4 (cooldown10 - mechanism clause fails, downgraded to REJECT); 1/4 (price_2pct); 2/4 (newhigh20)",
+            "summary": "All three pre-specified re-entry variants REJECT on the campaign-#4 dataset (3,653 bars; wiring check vs cycle-2 item-2 window-100 exact). Gate semantics: deferred re-entry - while flat, enter on the first day the raw sma100 signal is 1 AND the gate passes; gates apply to re-entries only (first entry ungated), never force exits. cooldown10 (10-bar cooldown after exit) mechanically wins 3/4 OOS RA (strict 10y-tail RA 76.26 vs baseline 51.00, +25.26; 5y tail -12.51 vs -23.48 and 3y tail -3.81 vs -4.19 are bear-tail preservation, negative both sides; 1y tail an exact tie) but the pre-specified mechanism clause FAILS: the 30 skipped baseline entries were net +473.74% (mean +15.79%; 22 losers totalling -61.2% but 8 winners totalling +534.9%) - the cooldown deferred winners along with whipsaws, so it is not clean whipsaw avoidance; it also gives up 271,679 AUD on the 10y full span (final 788,465 vs 1,060,145). Downgraded to REJECT by the mechanism clause (a conjunction requirement on winners). price_2pct (re-entry needs close >= exit x 1.02) wins 1/4 non-vacuous (5y tail only; its 3y/1y 'wins' are at 0% exposure - vacuous, not counted); strict 10y-tail RA 29.64 (-21.36); 10y full final 276,240 vs 1,060,145. REJECT (fails 3/4). newhigh20 (re-entry needs a new 20-day high) wins 2/4 (strict 10y-tail RA 85.72, +34.72 - the item's largest strict-tail win; 5y tail -13.87 vs -23.48 bear preservation; 3y tail -6.6 vs -4.19 loss; 1y tie); mechanism also fails (32 skipped, net +794.08%); 10y full gives up 297,578 AUD (final 762,566). REJECT (fails 3/4 + mechanism). Cross-item observation: across cycle-4 items 1-3, re-entry/gating overlays on sma100_filter tend to improve tail RA while giving up full-span AUD, and the whipsaw-avoidance mechanism rarely holds on a value basis (skipped entries net positive) - re-entry gates are tail-shaping devices, not free alpha. No variant beats sma100_filter on the OOS-surviving + cross-span-consistent basis, so no owner-decision flag (criterion 4). No winner switch; sma100_filter stands.",
+            "whipsaw_mechanism_10y": {
+              "cooldown10": {
+                "skipped_entries": 30,
+                "skipped_mean_ret_pct": 15.79,
+                "skipped_total_ret_pct": 473.74,
+                "skipped_negative_count": 22,
+                "whipsaw_avoidance_confirmed": false
+              },
+              "price_2pct": {
+                "skipped_entries": 41,
+                "skipped_mean_ret_pct": 16.12,
+                "skipped_total_ret_pct": 661.03,
+                "skipped_negative_count": 31,
+                "whipsaw_avoidance_confirmed": false
+              },
+              "newhigh20": {
+                "skipped_entries": 32,
+                "skipped_mean_ret_pct": 24.82,
+                "skipped_total_ret_pct": 794.08,
+                "skipped_negative_count": 24,
+                "whipsaw_avoidance_confirmed": false
+              }
+            }
+          }
         },
         {
           "id": "weekly_confirmation",

@@ -1366,10 +1366,85 @@ benefit under the frozen model. Selection-bias note: 3 of ~10 cycle-4
 variants run on the same data this item; no variant was re-tuned.
 **No winner switch.** `sma100_filter` stands.
 
-### 16.3 Items 3–4 (pending)
+### 16.3 Item 3 — re-entry / recovery rules (2026-12-21; verdict: all three variants REJECT)
 
-`reentry_recovery`, `weekly_confirmation` — pre-specified in the
-ledger; one item per tick in queue order.
+**Hypothesis (pre-specified).** `sma100_filter` re-enters on signal
+recross and can whipsaw after stop-outs; pre-specified re-entry rules
+reduce whipsaw losses: (a) `cooldown10` — 10-bar cooldown after an exit;
+(b) `price_2pct` — re-entry requires close ≥ exit_price × 1.02; (c)
+`newhigh20` — re-entry requires a new 20-day high after the exit. Gate
+semantics (fixed in the script docstring before the run): **deferred
+re-entry** — while flat, enter on the first day the raw SMA-100 signal is
+1 AND the gate passes; gates apply to re-entries only (first entry
+ungated) and never force exits. Falsifier: REJECT unless ≥3/4 strict-tail
+OOS RA wins vs `sma100_filter`; if a variant wins, the skipped-trade
+analysis must show whipsaw avoidance (net-negative skipped segments), not
+luck in one window.
+
+**Results (frozen model; campaign-#4 dataset, 3,653 bars; parallel
+format to §16.1–16.2).**
+
+| Span | Strategy | Final AUD | Return | Max DD | Trades | Fees (AUD) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 10y | sma100_filter (baseline) | 1,060,144.59 | +10,501.5% | −66.1% | 116 | 255,575 |
+| 10y | cooldown10 | 788,465.32 | +7,784.6% | −64.1% | 82 | 120,419 |
+| 10y | price_2pct | 276,240.34 | +2,662.4% | −65.3% | 52 | 34,580 |
+| 10y | newhigh20 | 762,566.24 | +7,525.7% | −64.6% | 76 | 103,678 |
+| 5y | sma100_filter | 22,038.35 | +120.4% | −38.3% | 60 | 4,631 |
+| 5y | cooldown10 | 24,823.36 | +148.2% | −34.9% | 40 | 3,139 |
+| 5y | price_2pct | 14,719.29 | +47.2% | −35.1% | 20 | 1,256 |
+| 5y | newhigh20 | 28,782.72 | +187.8% | −28.4% | 36 | 3,311 |
+| 3y | sma100_filter | 16,954.86 | +69.5% | −38.3% | 38 | 2,848 |
+| 3y | cooldown10 | 19,305.79 | +93.1% | −34.9% | 24 | 1,899 |
+| 3y | price_2pct | 14,719.29 | +47.2% | −35.1% | 20 | 1,256 |
+| 3y | newhigh20 | 19,927.00 | +99.3% | −28.4% | 22 | 1,853 |
+| 1y | sma100_filter | 10,237.68 | +2.4% | −13.1% | 6 | 291 |
+| 1y | cooldown10 | 10,275.56 | +2.8% | −13.1% | 6 | 292 |
+| 1y | price_2pct | 10,000.00 | 0.0% | 0.0% | 0 | 0 |
+| 1y | newhigh20 | 9,997.35 | −0.0% | −13.1% | 6 | 288 |
+
+Strict 10y tail (split 2023-12-21; B&H +11.6%): baseline RA 51.00
+(+70.1%); cooldown10 RA **76.26** (+25.26); price_2pct 29.64 (−21.36);
+newhigh20 RA **85.72** (+34.72 — the item's largest strict-tail win).
+Wiring check: the baseline row reproduces cycle-2 item-2 window-100 to
+the cent. `price_2pct` is fully flat in 1y (0 trades) and its 5y/3y
+full-span results are identical because the gate kept it flat from the
+5y start until after the 3y start — a real consequence of the restrictive
+gate, not a harness artifact.
+
+**Verdicts (pre-specified ≥3/4 rule + mechanism clause).**
+
+- `cooldown10`: mechanically **3/4** OOS RA wins (strict 10y tail +25.26;
+  5y/3y tails are bear-tail preservation, negative both sides; 1y an exact
+  tie) — but the pre-specified **mechanism clause fails**: the 30 skipped
+  baseline entries were net **+473.74%** (mean +15.79%; 22 losers totalling
+  −61.2% but 8 winners totalling +534.9%). The cooldown deferred winners
+  along with the whipsaws, so it is not clean whipsaw avoidance. It also
+  gives up 271,679 AUD on the 10y full span (788,465 vs 1,060,145).
+  **REJECT** (mechanism clause — a conjunction requirement on winners).
+- `price_2pct`: **1/4** non-vacuous wins (5y tail only; its 3y/1y "wins"
+  are at 0% exposure — vacuous, not counted). Strict 10y-tail RA 29.64
+  (−21.36); 10y full final 276,240 vs 1,060,145. **REJECT** (fails ≥3/4).
+- `newhigh20`: **2/4** (strict 10y tail +34.72, the item's largest; 5y tail
+  bear preservation; 3y tail −6.6 vs −4.19 loss; 1y tie). Mechanism also
+  fails (32 skipped, net +794.08%); 10y full gives up 297,578 AUD (762,566).
+  **REJECT** (fails ≥3/4 + mechanism).
+
+**Cross-item observation.** Across cycle-4 items 1–3, re-entry/gating
+overlays on `sma100_filter` tend to **improve tail RA while giving up
+full-span AUD**, and the whipsaw-avoidance mechanism rarely holds on a
+value basis (skipped entries net positive in all three item-3 variants).
+Re-entry gates are tail-shaping devices, not free alpha. Selection-bias
+note: the 8 computable variants of items 1–3 (of ~10 pre-specified
+cycle-4 variants) ran on the same data; none was re-tuned. **No variant
+beats `sma100_filter` on the OOS-surviving + cross-span-consistent basis,
+so no owner-decision flag (criterion 4). No winner switch.**
+`sma100_filter` stands.
+
+### 16.4 Item 4 (pending)
+
+`weekly_confirmation` — pre-specified in the ledger (weekly SMA 20/30 on
+completed weeks only); evaluated next tick in queue order.
 
 ---
 
@@ -2167,4 +2242,41 @@ ledger; one item per tick in queue order.
 - **Note for future runs:** the dashboard regeneration rule now covers
   `results/campaign_tax.json` as well as `results/campaign.json` — a tax
   re-run without a dashboard regeneration will leave the two out of sync.
+- **Research only — not financial advice.**
+
+### 2026-12-21 21:07 AEDT — Tick: cycle-4 item 3 evaluated (re-entry / recovery rules); all three variants REJECT
+
+- **Run:** `cycle4_reentry_recovery.py` · frozen model (10,000 AUD start,
+  0.5%/side, same-day close fills, long-only) · campaign-#4 dataset
+  (3,653 bars, 2016-12-20..2026-12-20, fetched 2026-12-20 22:00 AEDT).
+  Baseline = `sma100_filter`. Wiring check vs cycle-2 item-2 window-100
+  exact.
+- **Tested:** 3 pre-specified re-entry gates (single value each, no grid):
+  `cooldown10` (10-bar cooldown after exit), `price_2pct` (re-entry needs
+  close ≥ exit × 1.02), `newhigh20` (re-entry needs a new 20-day high).
+  Deferred re-entry semantics; gates apply to re-entries only, never force
+  exits. All 4 spans + strict 10y tail + per-span OOS 70/30 tails.
+- **Results:** `results/cycle4/reentry_recovery.json`; report §16.3;
+  ledger item marked done. OOS RA wins vs baseline: cooldown10 **3/4**,
+  price_2pct **1/4**, newhigh20 **2/4**.
+- **Verdict:** all three **REJECT**. `cooldown10` reaches 3/4 mechanically
+  (strict 10y-tail RA 76.26 vs 51.00, +25.26) but the pre-specified
+  mechanism clause fails — the 30 skipped baseline entries were net
+  **+473.74%** (the cooldown deferred winners along with the whipsaws),
+  and it gives up 271,679 AUD on the 10y full span. `price_2pct` fails
+  ≥3/4 (1/4 non-vacuous; its 3y/1y "wins" are at 0% exposure — vacuous).
+  `newhigh20` fails ≥3/4 (2/4) + mechanism (32 skipped, net +794.08%),
+  giving up 297,578 AUD on the 10y full span.
+- **Observation:** across cycle-4 items 1–3, re-entry/gating overlays on
+  `sma100_filter` improve tail RA while giving up full-span AUD, and the
+  whipsaw-avoidance mechanism rarely holds on a value basis. Re-entry
+  gates are tail-shaping devices, not free alpha.
+- **No winner switch:** `sma100_filter` stands. No owner-decision flag (no
+  variant beats the baseline on the OOS-surviving + cross-span-consistent
+  basis). Cycle 4: 3 of 4 items done; `weekly_confirmation` remains (next
+  tick).
+- **Table freshness:** §1/§2 headline tables re-verified against
+  `results/campaign.json` (unchanged this tick — cycle-4 items are
+  standalone scripts); recomputed per-span top-3 and consistency ranks
+  match the report.
 - **Research only — not financial advice.**
