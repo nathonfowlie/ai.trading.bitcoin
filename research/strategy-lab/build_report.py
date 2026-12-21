@@ -702,6 +702,9 @@ One line per research run: date (AEDT) — what — verdict — commit. Process 
         ("Cycle 3 (§15)", "Cycle 3 (§6)", 1),
         ("Cycle 4 (§16)", "Cycle 4 (§6)", 1),
         ("**Model (fixed):**", "**Model:**", 1),
+        ("**Model:** 10,000 AUD start · 0.5% fee per side · same-day close\nfills · long-only · no leverage · no slippage/spread modelled · **paper\ntrading only — nothing in this repo can place a real order.**",
+         "**Model:**\n\n- 10,000 AUD start\n- 0.5% fee per side\n- same-day close fills\n- long-only\n- no leverage\n- no slippage/spread modelled\n- **paper trading only — nothing in this repo can place a real order.**", 1),
+        (" Harness JSON keeps UTC.", "", 1),
     ]
     for old, new, n in refpatches:
         c = out.count(old)

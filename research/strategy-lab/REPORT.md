@@ -1,12 +1,18 @@
 # BTC-AUD Strategy Lab — Report
 
-> **Timezone:** all timestamps in this report are Australia/Sydney local time (AEDT, UTC+11 in daylight saving; AEST, UTC+10 in winter). Harness JSON keeps UTC.
+> **Timezone:** all timestamps in this report are Australia/Sydney local time (AEDT, UTC+11 in daylight saving; AEST, UTC+10 in winter).
 
 ## 1. Model & scope
 
-**Model:** 10,000 AUD start · 0.5% fee per side · same-day close
-fills · long-only · no leverage · no slippage/spread modelled · **paper
-trading only — nothing in this repo can place a real order.**
+**Model:**
+
+- 10,000 AUD start
+- 0.5% fee per side
+- same-day close fills
+- long-only
+- no leverage
+- no slippage/spread modelled
+- **paper trading only — nothing in this repo can place a real order.**
 
 **Scope:** 32 signal strategies (14 canonical families + 18 pre-specified
 grid sub-strategies), 6 stop-loss overlays × signal families, 8 DCA
@@ -20,7 +26,7 @@ allocation rules, buy & hold + cash benchmarks — each across the trailing
 - **Data gate:** cycle-3 item 2 ⚪ pending — the 2026-12-21 daily bar completes **2026-12-22 11:00 AEDT** (UTC day boundary); that is the earliest useful fetch, and pre-gate ticks stay silent. 6th recheck 2026-12-22 03:30 AEDT (`7b9df5a`): 12-21 bar still in progress at 69,574.66 — not met. Feed's 2026-12-20 close corroborated at **71,785.67** vs the frozen dataset's mid-day partial 71,709.30 (+0.11%) — reconcile against 71,785.67 at refresh.
 - **Dataset:** 3,653 daily BTC-AUD bars, 2016-12-20 → 2026-12-20 (fetched 2026-12-20 22:00 AEDT). Intraday: 5,707 × 15-min bars, 2026-10-23 → 2026-12-21 (`data/btc-aud-15m.json`, rolling 60-day merge — Yahoo caps 15m history; not usable under the frozen daily-close model without a separate labelled harness).
 - **Metrics persisted:** `results/metrics.json` (rebuilt any time by `build_metrics.py` from committed inputs; prints a drift report vs the previous snapshot). `results/history.jsonl` schema v2 adds dataset fingerprint + winner risk/turnover detail (additive; v1 rows unchanged).
-- **Last updated:** 2026-12-22 08:15 AEDT
+- **Last updated:** 2026-12-22 08:23 AEDT
 
 ## 3. Headline results
 
@@ -623,4 +629,4 @@ One line per research run: date (AEDT) — what — verdict — commit. Process 
 - **2026-12-21 23:58** — cycle-3 item-2 gate rechecked (still not met); 12-20 feed close recovered — `d891b76`
 - **2026-12-22 01:50** — cycle-3 item-2 gate rechecked (still not met); metrics/report tooling landed (refs #1, #3) — `d891b76`
 - **2026-12-22 03:30** — cycle-3 item-2 gate rechecked (6th; still not met); pre-gate cadence recorded — `d891b76`
-- **2026-12-22 08:15 AEDT** — Report restructured to the 12-section layout (issue #3); metrics persisted to `results/metrics.json` — see git log
+- **2026-12-22 08:23 AEDT** — Report restructured to the 12-section layout (issue #3); metrics persisted to `results/metrics.json` — see git log
