@@ -18,6 +18,7 @@ Assertions before any write:
 Read-only on results/*.json. Run from anywhere:
   python research/strategy-lab/build_report.py
 """
+import json
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -39,6 +40,103 @@ def now_local() -> tuple[str, str]:
     off = (local.utcoffset() or timedelta(0)).total_seconds() / 3600
     label = {11.0: "AEDT", 10.0: "AEST"}.get(off, f"UTC{off:+g}")
     return local.strftime("%Y-%m-%d %H:%M"), label
+
+
+# ------------------------------------------------- after-tax top-10 tables
+# Owner direction (issue #4, 2026-12-22): the five top-10 tables (TLDR +
+# per-span x4) order by after-tax gain and show pre-tax / after-tax final
+# values, each marked vs the 10,000 start with the existing green-up /
+# red-down convention. After-tax = final_aud_after_tax_realised from
+# campaign_tax.json -- the same source as section 8, whose tables already
+# carry both figures and are left untouched. Membership stays the pre-tax
+# top 10; only the order changes.
+TAX = json.loads((HERE / "results" / "campaign_tax.json")
+                 .read_text(encoding="utf-8"))["spans"]
+SPAN_WORD = {"10 years": "10y", "5 years": "5y", "3 years": "3y", "1 year": "1y"}
+_UP, _DOWN = "\U0001F7E2 \u25B2", "\U0001F534 \u25BC"
+
+
+def _fmt_val(v):
+    return (_UP if v > 10000 else _DOWN) + f" {v:,.0f}"
+
+
+def _pre_of(cell):
+    return float(re.sub(r"[^0-9.]", "", cell))
+
+
+def _find_strategy(cell, span):
+    hits = [k for k in TAX[span]
+            if re.search(r"(?<![A-Za-z0-9_])" + re.escape(k) + r"(?![A-Za-z0-9_])", cell)]
+    if len(hits) == 1:
+        return hits[0]
+    if not hits and "buy & hold" in cell:   # benchmark footnote rows spell it out
+        return "buy_hold"
+    die(f"strategy match {hits!r} in {cell!r} (span {span})")
+
+
+def _final_cell(cell, pre, post):
+    txt = f"{_fmt_val(pre)} / {_fmt_val(post)}"
+    return f"*{txt}*" if cell.strip().startswith("*") else txt
+
+
+def _transform_top10(tbl, span):
+    """Raw top-10 table text -> re-ordered, annotated text. span=None reads
+    the Span column (TLDR table); otherwise a fixed span (per-span tables).
+    Every ranked row's pre-tax figure must match campaign_tax.json, else die.
+    """
+    lines = [l for l in tbl.strip().split("\n") if l.strip().startswith("|")]
+    if len(lines) < 4:
+        die("table too short to transform")
+    header = [c.strip() for c in lines[0].strip().strip("|").split("|")]
+    ni = header.index("#")
+    si = next(i for i, h in enumerate(header) if h.startswith("Strategy"))
+    finals = [i for i, h in enumerate(header)
+              if h in ("Final value (AUD)", "Final AUD")]
+    if len(finals) != 1:
+        die(f"expected one final-value column, got {finals}")
+    fi = finals[0]
+    spi = header.index("Span") if span is None else None
+    ranked, foot = [], None
+    for ln in lines[2:]:
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if cells[ni].isdigit():
+            ranked.append(cells)
+        elif cells[ni] == "\u2014":          # unranked benchmark footnote row
+            if foot is not None:
+                die("two footnote rows in one table")
+            foot = cells
+        else:
+            die(f"unparsable row: {ln[:70]!r}")
+    if len(ranked) != 10:
+        die(f"expected 10 ranked rows, got {len(ranked)}")
+    recs = []
+    for cells in ranked:
+        sp = SPAN_WORD[cells[spi]] if span is None else span
+        strat = _find_strategy(cells[si], sp)
+        e = TAX[sp].get(strat)
+        if e is None:
+            die(f"{strat} missing from tax data for {sp}")
+        pre = _pre_of(cells[fi])
+        if round(pre) != round(e["final_aud"]):
+            die(f"pre-tax mismatch {strat}/{sp}: table {pre:,.0f} vs tax {e['final_aud']:,.2f}")
+        recs.append((e["final_aud_after_tax_realised"], pre, cells))
+    recs.sort(key=lambda r: -r[0])           # order by after-tax gain, desc
+    new = [lines[0], lines[1]]
+    for i, (post, pre, cells) in enumerate(recs):
+        cells[ni] = str(i + 1)
+        cells[fi] = _final_cell(cells[fi], pre, post)
+        new.append("| " + " | ".join(cells) + " |")
+    if foot is not None:
+        if span is None:
+            die("footnote row in a span-column table")
+        strat = _find_strategy(foot[si], span)
+        e = TAX[span][strat]
+        pre = _pre_of(foot[fi])
+        if round(pre) != round(e["final_aud"]):
+            die(f"footnote pre-tax mismatch {strat}/{span}: {pre:,.0f} vs {e['final_aud']:,.2f}")
+        foot[fi] = _final_cell(foot[fi], pre, e["final_aud_after_tax_realised"])
+        new.append("| " + " | ".join(foot) + " |")
+    return "\n".join(new)
 
 
 # ---------------------------------------------------------------- regions
@@ -526,6 +624,72 @@ One line per research run: date (AEDT) — what — verdict — commit. Process 
     for name, blk in (("tldr", tldr_block), ("census", census_block), ("s1", s1_block)):
         if blk not in out:
             die(f"{name} block missing from output")
+
+    # ------------------------------------- after-tax top-10 transform (#4)
+    patches = [
+        ("ranked in every window together by final AUD from the 10,000 start.",
+         "ranked in every window together by after-tax final AUD from the 10,000 "
+         "start; membership is the pre-tax top 10."),
+        ("auto-discovered the 5 invented strategies (\u00a711) \u2014 and takes the #7 spot.",
+         "auto-discovered the 5 invented strategies (\u00a77.3) \u2014 and takes the #1 "
+         "spot after tax (pre-tax #7)."),
+        ("Legend: \U0001F7E2 \u25B2 = gain \u00b7 \U0001F534 \u25BC = loss (final value vs the 10,000 start, and\n"
+         "return). Worst fall from peak is always a loss figure, so it stays\n"
+         "unmarked.",
+         "Legend: \U0001F7E2 \u25B2 = gain \u00b7 \U0001F534 \u25BC = loss vs the 10,000 start. "
+         "The final-value\n"
+         "column shows pre-tax / after-tax (realised CGT, \u00a78); the return column\n"
+         "is pre-tax. Worst fall from peak is always a loss figure, so it stays\n"
+         "unmarked."),
+        ("### 7.1 Per-span top 10 (campaign #4, 37-entry pool)\n",
+         "### 7.1 Per-span top 10 (campaign #4, 37-entry pool)\n\n"
+         "Ordered by after-tax gain (realised CGT, \u00a78); membership = pre-tax top 10; "
+         "each final value marked \U0001F7E2 \u25B2 / \U0001F534 \u25BC vs the 10,000 start.\n"),
+    ]
+    for old, new in patches:
+        n = out.count(old)
+        if n != 1:
+            die(f"text-patch anchor count {n} (want 1): {old[:60]!r}")
+        out = out.replace(old, new)
+
+    ls = out.split("\n")
+    tldr_idx = [i for i, l in enumerate(ls)
+                if l.startswith("| # | Strategy | Span | Final value (AUD) |")]
+    span_idx = [i for i, l in enumerate(ls)
+                if l.startswith("| # | Strategy | Final AUD |")]
+    if len(tldr_idx) != 1 or len(span_idx) != 4:
+        die(f"top-10 anchors: tldr={len(tldr_idx)} perspan={len(span_idx)} (want 1/4)")
+    if "Exposure" not in ls[span_idx[0]]:
+        die("first per-span table is not the 8-column 10y table")
+
+    def table_end(i):
+        j = i
+        while j < len(ls) and ls[j].strip().startswith("|"):
+            j += 1
+        return j
+
+    for pos in (3, 2, 1, 0):            # bottom-up; row counts are preserved
+        i = span_idx[pos]
+        j = table_end(i)
+        ls[i:j] = _transform_top10("\n".join(ls[i:j]), SPAN_ORDER[pos]).split("\n")
+    i = tldr_idx[0]
+    j = table_end(i)
+    ls[i:j] = _transform_top10("\n".join(ls[i:j]), None).split("\n")
+    out = "\n".join(ls)
+
+    if "| 1 | `buy_hold` *(benchmark)* | 10 years | \U0001F7E2 \u25B2 647,259 / \U0001F7E2 \u25B2 349,268 |" not in out:
+        die("TLDR after-tax #1 row (buy_hold) missing from output")
+    for i, l in enumerate(ls):          # ordering check on the final text
+        if l.startswith("| # | Strategy |") and ("Final value (AUD)" in l or "Final AUD" in l):
+            posts, j = [], i + 2
+            while j < len(ls) and ls[j].strip().startswith("|"):
+                cells = [c.strip() for c in ls[j].strip().strip("|").split("|")]
+                if cells[0].isdigit():
+                    fv = next(c for c in cells if " / " in c)
+                    posts.append(float(re.sub(r"[^0-9.]", "", fv.split(" / ")[1])))
+                j += 1
+            if posts != sorted(posts, reverse=True) or len(posts) != 10:
+                die(f"table at line {i + 1} not ordered by after-tax gain: {posts}")
 
     REPORT.write_text(out, encoding="utf-8", newline="\n")
     n_lines = out.count("\n") + (0 if out.endswith("\n") else 1)
