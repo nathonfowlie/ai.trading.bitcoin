@@ -16,9 +16,10 @@
 > (§12; `st_20_4.0` documented alternative). Cycle 2 complete (§14.5):
 > 5 of 5 items done. Cycle 1: three campaigns + 226-config sweep (§10)
 > + invented strategies (§11) + FINAL (§12).
-> **Last updated:** 2026-12-21 08:10 AEDT (§15 + ledger cycle-3 seed;
-> campaign #4 tables unchanged: 37-entry pool; data 2016-12-20 ..
-> 2026-12-20, 3,653 daily BTC-AUD bars)
+> **Last updated:** 2026-12-21 11:15 AEDT (cycle-3 item-2 gate check:
+> refresh deferred to 2026-12-22; probe found the live feed's
+> 2026-12-20 close missing — §15.2; campaign #4 tables unchanged:
+> 37-entry pool; data 2016-12-20 .. 2026-12-20, 3,653 daily BTC-AUD bars)
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
 fills · long-only · no leverage · no slippage/spread modelled · **paper
@@ -1165,6 +1166,17 @@ re-run, recompute the pre-specified FINAL pool's strict-tail RAs and
 per-span rankings; confirm the winner holds or flag any change
 explicitly.
 
+**Gate check 2026-12-21 11:15 AEDT (tick):** deferred — gate not met.
+Read-only probe (00:17 UTC) found no completed new daily bar (only the
+in-progress 2026-12-21 row, ~15 min old, 71,496.20) AND the live feed's
+2026-12-20 close is currently `None`: the dataset's 12-20 close
+(71,709.30) is a mid-day snapshot from the 11:00 UTC fetch and is not
+corroborated by the current feed (12-18/12-19 corroborate to the cent).
+A fetch now would silently drop the 2026-12-20 bar (the fetch script
+filters None closes) and append a partial bar — strictly worse. **Carried
+to the 2026-12-22 fetch:** verify whether the 2026-12-20 bar returns; if
+absent, record the one-day gap explicitly per the span-coverage rule.
+
 ---
 
 ## Experiment log (append-only)
@@ -1786,4 +1798,29 @@ explicitly.
   untouched — mean sweep rank 15.5 vs 28.5, strict-tail RA 50.42 vs
   31.06). Item 2 (data refresh) pending a fresh daily bar — earliest
   useful fetch 2026-12-22 AEDT.
+- **Research only — not financial advice.**
+
+### 2026-12-21 11:15 AEDT — Cycle 3 item-2 gate check: refresh deferred; live-feed gap found
+
+- **Trigger:** scheduled tick; cycle-3 item 2 (`data_refresh_revalidation`)
+  is gated — earliest useful fetch 2026-12-22 AEDT. Gate NOT met (now
+  2026-12-21 11:15 AEDT); per the ledger's same-day rule the tick noted
+  and proceeded without refreshing. No simulation run.
+- **Read-only Yahoo probe (00:17 UTC / 11:17 AEDT; no writes to the
+  frozen dataset):**
+  - No completed new daily bar: the only new row is the in-progress
+    2026-12-21 bar (~15 min old at probe time, close 71,496.20).
+  - **Data-quality finding:** the live feed's 2026-12-20 row currently
+    has `close: None`. The frozen dataset's 2026-12-20 close (71,709.30)
+    is a mid-day snapshot (fetched 11:00 UTC that day) and is NOT
+    corroborated by the current feed; 2026-12-18/12-19 closes corroborate
+    to the cent (70,711.35 / 72,794.12).
+  - A fetch now would silently DROP the 2026-12-20 bar (`fetch_10y.py`
+    filters None closes) and append a 15-minute-old partial bar —
+    strictly worse than the current dataset. Gate confirmed correct.
+- **Carried to the 2026-12-22 fetch:** after fetching, check whether the
+  2026-12-20 bar returned; if absent, record the one-day gap explicitly
+  (span-coverage rule). Ledger item note updated with the same action.
+- **State:** item 2 remains pending; campaign #4 tables unchanged;
+  winner `sma100_filter` stands (no evidence touched).
 - **Research only — not financial advice.**
