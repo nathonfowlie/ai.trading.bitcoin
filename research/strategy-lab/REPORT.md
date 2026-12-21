@@ -2,13 +2,13 @@
 
 **Restructured 2026-12-22** to the concise 12-section layout (issue #3, owner-approved). Pre-restructure report (2,650 lines): `git show d891b76:research/strategy-lab/REPORT.md`.
 
-**Section map (old → new):** §1–2 → §3–4 · §3–5, §10–11 → §7 · §12 → §5 · §13 → §8 · §14–16 → §6 · experiment log → §12 (one line per run). `§`-references inside carried-over tables and footnotes use OLD numbering.
+**Section map (old → new):** §1–2 → §3–4 · §3–5, §10–11 → §7 · §12 → §5 · §13 → §8 · §14–16 → §6 · experiment log → §12 (one line per run).
 
 > **Timezone:** all timestamps in this report are Australia/Sydney local time (AEDT, UTC+11 in daylight saving; AEST, UTC+10 in winter). Harness JSON keeps UTC.
 
 ## 1. Model & scope
 
-**Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
+**Model:** 10,000 AUD start · 0.5% fee per side · same-day close
 fills · long-only · no leverage · no slippage/spread modelled · **paper
 trading only — nothing in this repo can place a real order.**
 
@@ -24,7 +24,7 @@ allocation rules, buy & hold + cash benchmarks — each across the trailing
 - **Data gate:** cycle-3 item 2 ⚪ pending — the 2026-12-21 daily bar completes **2026-12-22 11:00 AEDT** (UTC day boundary); that is the earliest useful fetch, and pre-gate ticks stay silent. 6th recheck 2026-12-22 03:30 AEDT (`7b9df5a`): 12-21 bar still in progress at 69,574.66 — not met. Feed's 2026-12-20 close corroborated at **71,785.67** vs the frozen dataset's mid-day partial 71,709.30 (+0.11%) — reconcile against 71,785.67 at refresh.
 - **Dataset:** 3,653 daily BTC-AUD bars, 2016-12-20 → 2026-12-20 (fetched 2026-12-20 22:00 AEDT). Intraday: 5,707 × 15-min bars, 2026-10-23 → 2026-12-21 (`data/btc-aud-15m.json`, rolling 60-day merge — Yahoo caps 15m history; not usable under the frozen daily-close model without a separate labelled harness).
 - **Metrics persisted:** `results/metrics.json` (rebuilt any time by `build_metrics.py` from committed inputs; prints a drift report vs the previous snapshot). `results/history.jsonl` schema v2 adds dataset fingerprint + winner risk/turnover detail (additive; v1 rows unchanged).
-- **Last updated:** 2026-12-22 07:46 AEDT
+- **Last updated:** 2026-12-22 08:09 AEDT
 
 ## 3. Headline results
 
@@ -35,8 +35,8 @@ ranked in every window together by after-tax final AUD from the 10,000 start; me
 **Buy & hold is in the ranking pool** — now 37 entries: campaign #4
 auto-discovered the 5 invented strategies (§7.3) — and takes the #1 spot after tax (pre-tax #7).
 The 10-year window compounds for longest, so it fills the whole overall
-list — the per-window top 10s are in §2, the most consistent performers
-in §1.
+list — the per-window top 10s are in §7.1, the most consistent performers
+in §4.
 
 Legend: 🟢 ▲ = gain · 🔴 ▼ = loss vs the 10,000 start. The final-value
 column shows pre-tax / after-tax (realised CGT, §8); the return column
@@ -50,7 +50,7 @@ unmarked.
 | 3 | `sma100_filter` | 10 years | 🟢 ▲ 1,060,145 / 🟢 ▲ 218,298 | 🟢 ▲ +10,501% | −66.1% | 116 |
 | 4 | `donchian_100_50` | 10 years | 🟢 ▲ 860,179 / 🟢 ▲ 176,419 | 🟢 ▲ +8,502% | −48.6% | 26 |
 | 5 | `vol_target_20_6pct` | 10 years | 🟢 ▲ 540,570 / 🟢 ▲ 173,246 | 🟢 ▲ +5,306% | −80.8% | 172 |
-| 6 | `asymmetric_trend_exit` *(custom — OOS REJECT, §11)* | 10 years | 🟢 ▲ 710,742 / 🟢 ▲ 151,193 | 🟢 ▲ +7,007% | −64.6% | 74 |
+| 6 | `asymmetric_trend_exit` *(custom — OOS REJECT, §7.3)* | 10 years | 🟢 ▲ 710,742 / 🟢 ▲ 151,193 | 🟢 ▲ +7,007% | −64.6% | 74 |
 | 7 | `sma_cross_10_30` | 10 years | 🟢 ▲ 707,796 / 🟢 ▲ 142,306 | 🟢 ▲ +6,978% | −57.8% | 128 |
 | 8 | `donchian_55_20` | 10 years | 🟢 ▲ 689,207 / 🟢 ▲ 136,779 | 🟢 ▲ +6,792% | −55.1% | 66 |
 | 9 | `vol_target_20` | 10 years | 🟢 ▲ 398,749 / 🟢 ▲ 107,270 | 🟢 ▲ +3,887% | −75.0% | 782 |
@@ -59,14 +59,14 @@ unmarked.
 Buy & hold's other ranks: #19 of 37 over 5 years, #24 over 3 years, #33
 over 1 year — it only reaches an overall top 10 through the 10-year window.
 
-**After tax (added 2026-12-21, §13):** Australian CGT at the top
+**After tax (added 2026-12-21, §8):** Australian CGT at the top
 bracket (47%, no discount — owner direction) flips the 10-year leaderboard:
 buy & hold takes #1 overall at 349,268 AUD after tax, ahead of the best
 trader (220,829). Pre-tax the best trader was 2.01× buy & hold; after tax
 buy & hold is 1.58× the best trader — it pays tax once instead of every
 year. In the 5y/3y/1y windows the trend strategies still lead after tax
 (buy & hold's own raw return is too weak there). Model, assumptions and
-per-span tables: §13.
+per-span tables: §8.
 
 ## 4. Consistency & verdicts
 
@@ -81,13 +81,13 @@ Best strategy per span (final AUD from 10,000 start) vs buy & hold:
 | 1y | 2025-12-20 → 2026-12-20 | `supertrend_10_2` | 🟢 ▲ 10,873 | 🟢 ▲ +8.7% | −12.8% | 🔴 ▼ 5,345 | 🔴 ▼ **−46.5%** | −55.0% |
 
 \* `trailing_stop_30` made only **2 trades** in the 3y span and is
-window-state dependent — treat its 3y win as low-evidence (see §5, OOS guard).
+window-state dependent — treat its 3y win as low-evidence (see §7.6, OOS guard).
 
 † `asymmetric_trend_exit` is an invented strategy with an **OOS REJECT
-verdict** (2/4 tails, §11) — its 5y campaign win is an in-sample
+verdict** (2/4 tails, §7.3) — its 5y campaign win is an in-sample
 leaderboard fact, not evidence. The mission's criteria require OOS
 survival, so the most consistent surviving candidate remains
-`sma100_filter` (§12).
+`sma100_filter` (§5).
 
 **The most consistent performers across all four spans** (rank by final AUD
 in each span; lower is better; pool = all 37 entries of campaign #4 —
@@ -96,14 +96,14 @@ in each span; lower is better; pool = all 37 entries of campaign #4 —
 
 | Strategy | 10y | 5y | 3y | 1y | Avg rank | Character |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `asymmetric_trend_exit` † | 4 | 1 | 2 | 4 | **2.75** | early 20d-high entries, slow SMA100 exit — OOS REJECT (§11); in-sample consistency only |
-| `sma100_filter` | 2 | 4 | 4 | 3 | **3.25** | long when close > 100d SMA, else cash — the FINAL winner (§12) |
+| `asymmetric_trend_exit` † | 4 | 1 | 2 | 4 | **2.75** | early 20d-high entries, slow SMA100 exit — OOS REJECT (§7.3); in-sample consistency only |
+| `sma100_filter` | 2 | 4 | 4 | 3 | **3.25** | long when close > 100d SMA, else cash — the FINAL winner (§5) |
 | `donchian_100_50` | 3 | 2 | 5 | 8 | **4.50** | wide breakout channel, few trades (26 over 10y) |
 | `supertrend_20_3` | 1 | 13 | 7 | 2 | **5.75** | ATR trend filter; huge 10y, weak 5y |
 | `donchian_55_20` | 6 | 9 | 10 | 5 | **7.50** | the bot's current default strategy |
 
 † Tops the campaign-consistency table but **fails the OOS gate** (2/4
-tails, §11) — the mission's criteria require OOS survival, so this does
+tails, §7.3) — the mission's criteria require OOS survival, so this does
 not displace `sma100_filter`. Leaderboard ≠ evidence.
 
 Buy & hold, for comparison, ranks 7 / 19 / 24 / 33 across 10y / 5y / 3y / 1y
@@ -116,15 +116,15 @@ can do — confirmed again on refreshed data.
 
 **Invented strategies (custom #1–#5):** evaluated 2026-12-20 — two KEEP
 (`momentum_trend_hybrid`, `drawdown_scaled_sizing`, both 4/4 OOS vs
-baseline), three REJECT. Full metrics in **§11**; the KEEPs feed the final
+baseline), three REJECT. Full metrics in **§7.3**; the KEEPs feed the final
 walk-forward identification. All five now rank inside the campaign #4 pool
-(§1/§2 tables, tagged *(custom)*).
+(§3/§7.1 tables, tagged *(custom)*).
 
 **FINAL identification (walk-forward):** complete 2026-12-20 — nominated
 winner **`sma100_filter`** (most cross-span consistent: top-3 in every span,
 best strict 10y-tail OOS RA 50.4); `st_20_4.0` is the documented alternative
 under a walk-forward selection-frequency reading. Full evidence, the flagged
-judgment call, and caveats in **§12**.
+judgment call, and caveats in **§5**.
 
 **Regime note:** the 1y span (Dec 2025 → Dec 2026) is a bear market —
 BTC-AUD fell **−46%**; buy & hold ended at 5,345 AUD. The winners in that
@@ -133,16 +133,16 @@ window are the ones that **got flat and stayed in cash** (`supertrend_10_2`
 (`../strategy-report.md`: donchian "mostly by staying flat") — capital
 preservation is what works in drawdown years.
 
-**Verdict census** (search-space ledger `result.verdict` + §11/§14 records;
+**Verdict census** (search-space ledger `result.verdict` + §7.3/§6 records;
 🟢 keep/robust · 🟡 flagged/sensitive/diagnostic · 🔴 reject · ⚪ pending):
 
 | Phase | Verdicts |
 | --- | --- |
-| Invented #1–#5 (§11) | 🟢 ×2 (`momentum_trend_hybrid`, `drawdown_scaled_sizing`) · 🔴 ×3 |
-| Custom #6 combo filter (§14.4) | 🔴 REJECT |
-| Cycle 2 robustness (§14) | 🟢 `data_refresh_campaign_diff` · 🟢 `winner_param_sensitivity` · 🟢 `winner_cost_sensitivity` · 🟡 `winner_wf_protocol_robustness` · 🔴 `combo_filter_x_ddscaling` |
-| Cycle 3 (§15) | 🟡 `wf_lens_diagnostic` · ⚪ `data_refresh_revalidation` |
-| Cycle 4 (§16) | 🟡 `weekday_bar_shape` · 🔴 `vol_regime_sizing` · 🔴 `reentry_recovery` · 🔴 `weekly_confirmation` |
+| Invented #1–#5 (§7.3) | 🟢 ×2 (`momentum_trend_hybrid`, `drawdown_scaled_sizing`) · 🔴 ×3 |
+| Custom #6 combo filter (§6) | 🔴 REJECT |
+| Cycle 2 robustness (§6) | 🟢 `data_refresh_campaign_diff` · 🟢 `winner_param_sensitivity` · 🟢 `winner_cost_sensitivity` · 🟡 `winner_wf_protocol_robustness` · 🔴 `combo_filter_x_ddscaling` |
+| Cycle 3 (§6) | 🟡 `wf_lens_diagnostic` · ⚪ `data_refresh_revalidation` |
+| Cycle 4 (§6) | 🟡 `weekday_bar_shape` · 🔴 `vol_regime_sizing` · 🔴 `reentry_recovery` · 🔴 `weekly_confirmation` |
 
 ---
 
@@ -386,13 +386,13 @@ Ordered by after-tax gain (realised CGT, §8); membership = pre-tax top 10; each
 
 | # | Strategy | Final AUD | Return | Max DD | Trades |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | asymmetric_trend_exit *(custom — OOS REJECT, §11)* | 🟢 ▲ 27,191 / 🟢 ▲ 18,053 | 🟢 ▲ +171.9% | −28.4% | 36 |
+| 1 | asymmetric_trend_exit *(custom — OOS REJECT, §7.3)* | 🟢 ▲ 27,191 / 🟢 ▲ 18,053 | 🟢 ▲ +171.9% | −28.4% | 36 |
 | 2 | tsmom_252 | 🟢 ▲ 23,324 / 🟢 ▲ 16,035 | 🟢 ▲ +133.2% | −52.8% | 28 |
 | 3 | sma200_filter | 🟢 ▲ 21,186 / 🟢 ▲ 16,018 | 🟢 ▲ +111.9% | −41.5% | 40 |
 | 4 | sma100_filter | 🟢 ▲ 22,038 / 🟢 ▲ 15,913 | 🟢 ▲ +120.4% | −38.2% | 60 |
-| 5 | calendar_seasonality *(custom — OOS REJECT, §11)* | 🟢 ▲ 21,967 / 🟢 ▲ 15,701 | 🟢 ▲ +119.7% | −51.4% | 803 |
+| 5 | calendar_seasonality *(custom — OOS REJECT, §7.3)* | 🟢 ▲ 21,967 / 🟢 ▲ 15,701 | 🟢 ▲ +119.7% | −51.4% | 803 |
 | 6 | donchian_100_50 | 🟢 ▲ 23,486 / 🟢 ▲ 15,147 | 🟢 ▲ +134.9% | −31.2% | 14 |
-| 7 | momentum_trend_hybrid *(custom — KEEP, §11)* | 🟢 ▲ 20,917 / 🟢 ▲ 14,736 | 🟢 ▲ +109.2% | −38.2% | 46 |
+| 7 | momentum_trend_hybrid *(custom — KEEP, §7.3)* | 🟢 ▲ 20,917 / 🟢 ▲ 14,736 | 🟢 ▲ +109.2% | −38.2% | 46 |
 | 8 | tsmom_126 | 🟢 ▲ 19,475 / 🟢 ▲ 13,603 | 🟢 ▲ +94.8% | −49.4% | 52 |
 | 9 | sma_cross_20_60 | 🟢 ▲ 14,502 / 🟢 ▲ 11,214 | 🟢 ▲ +45.0% | −41.5% | 34 |
 | 10 | donchian_55_20 | 🟢 ▲ 14,744 / 🟢 ▲ 11,210 | 🟢 ▲ +47.4% | −42.2% | 38 |
@@ -401,14 +401,14 @@ Ordered by after-tax gain (realised CGT, §8); membership = pre-tax top 10; each
 | # | Strategy | Final AUD | Return | Max DD | Trades |
 | --- | --- | ---: | ---: | ---: | ---: |
 | 1 | trailing_stop_30* | 🟢 ▲ 20,154 / 🟢 ▲ 15,382 | 🟢 ▲ +101.5% | −30.4% | 2 |
-| 2 | asymmetric_trend_exit *(custom — OOS REJECT, §11)* | 🟢 ▲ 19,927 / 🟢 ▲ 14,870 | 🟢 ▲ +99.3% | −28.4% | 22 |
+| 2 | asymmetric_trend_exit *(custom — OOS REJECT, §7.3)* | 🟢 ▲ 19,927 / 🟢 ▲ 14,870 | 🟢 ▲ +99.3% | −28.4% | 22 |
 | 3 | sma100_filter | 🟢 ▲ 16,955 / 🟢 ▲ 13,554 | 🟢 ▲ +69.5% | −38.2% | 38 |
 | 4 | donchian_20_10 | 🟢 ▲ 17,614 / 🟢 ▲ 13,187 | 🟢 ▲ +76.1% | −30.9% | 42 |
 | 5 | supertrend_20_3 | 🟢 ▲ 15,074 / 🟢 ▲ 12,016 | 🟢 ▲ +50.7% | −42.0% | 34 |
 | 6 | donchian_100_50 | 🟢 ▲ 15,937 / 🟢 ▲ 12,006 | 🟢 ▲ +59.4% | −31.2% | 10 |
-| 7 | momentum_trend_hybrid *(custom — KEEP, §11)* | 🟢 ▲ 14,998 / 🟢 ▲ 11,989 | 🟢 ▲ +50.0% | −38.2% | 34 |
+| 7 | momentum_trend_hybrid *(custom — KEEP, §7.3)* | 🟢 ▲ 14,998 / 🟢 ▲ 11,989 | 🟢 ▲ +50.0% | −38.2% | 34 |
 | 8 | supertrend_10_2 | 🟢 ▲ 14,286 / 🟢 ▲ 11,854 | 🟢 ▲ +42.9% | −48.7% | 64 |
-| 9 | regime_gated_donchian *(custom — OOS REJECT, §11)* | 🟢 ▲ 15,411 / 🟢 ▲ 11,550 | 🟢 ▲ +54.1% | −38.6% | 22 |
+| 9 | regime_gated_donchian *(custom — OOS REJECT, §7.3)* | 🟢 ▲ 15,411 / 🟢 ▲ 11,550 | 🟢 ▲ +54.1% | −38.6% | 22 |
 | 10 | donchian_55_20 | 🟢 ▲ 14,159 / 🟢 ▲ 10,946 | 🟢 ▲ +41.6% | −42.2% | 24 |
 | — | *buy & hold — #24 of 37 (benchmark)* | *🟢 ▲ 11,017 / 🟢 ▲ 10,565* | *🟢 ▲ +10.2%* | *−65.3%* | *1* |
 
@@ -417,9 +417,9 @@ Ordered by after-tax gain (realised CGT, §8); membership = pre-tax top 10; each
 | 1 | supertrend_10_2 | 🟢 ▲ 10,873 / 🟢 ▲ 10,463 | 🟢 ▲ +8.7% | −12.8% | 18 |
 | 2 | supertrend_20_3 | 🟢 ▲ 10,281 / 🟢 ▲ 10,149 | 🟢 ▲ +2.8% | −17.5% | 10 |
 | 3 | sma100_filter | 🟢 ▲ 10,238 / 🟢 ▲ 10,126 | 🟢 ▲ +2.4% | −13.1% | 6 |
-| 4 | asymmetric_trend_exit *(custom — OOS REJECT, §11)* | 🔴 ▼ 9,997 / 🔴 ▼ 9,997 | 🔴 ▼ −0.0% | −13.1% | 6 |
+| 4 | asymmetric_trend_exit *(custom — OOS REJECT, §7.3)* | 🔴 ▼ 9,997 / 🔴 ▼ 9,997 | 🔴 ▼ −0.0% | −13.1% | 6 |
 | 5 | donchian_55_20 | 🔴 ▼ 9,857 / 🔴 ▼ 9,857 | 🔴 ▼ −1.4% | −13.8% | 8 |
-| 6 | regime_gated_donchian *(custom — OOS REJECT, §11)* | 🔴 ▼ 9,857 / 🔴 ▼ 9,857 | 🔴 ▼ −1.4% | −13.8% | 8 |
+| 6 | regime_gated_donchian *(custom — OOS REJECT, §7.3)* | 🔴 ▼ 9,857 / 🔴 ▼ 9,857 | 🔴 ▼ −1.4% | −13.8% | 8 |
 | 7 | donchian_20_10 | 🔴 ▼ 9,769 / 🔴 ▼ 9,769 | 🔴 ▼ −2.3% | −17.9% | 14 |
 | 8 | donchian_100_50 | 🔴 ▼ 9,740 / 🔴 ▼ 9,740 | 🔴 ▼ −2.6% | −13.1% | 2 |
 | 9 | sma200_filter | 🔴 ▼ 9,727 / 🔴 ▼ 9,727 | 🔴 ▼ −2.7% | −19.4% | 2 |
@@ -627,4 +627,4 @@ One line per research run: date (AEDT) — what — verdict — commit. Process 
 - **2026-12-21 23:58** — cycle-3 item-2 gate rechecked (still not met); 12-20 feed close recovered — `d891b76`
 - **2026-12-22 01:50** — cycle-3 item-2 gate rechecked (still not met); metrics/report tooling landed (refs #1, #3) — `d891b76`
 - **2026-12-22 03:30** — cycle-3 item-2 gate rechecked (6th; still not met); pre-gate cadence recorded — `d891b76`
-- **2026-12-22 07:46 AEDT** — Report restructured to the 12-section layout (issue #3); metrics persisted to `results/metrics.json` — see git log
+- **2026-12-22 08:09 AEDT** — Report restructured to the 12-section layout (issue #3); metrics persisted to `results/metrics.json` — see git log

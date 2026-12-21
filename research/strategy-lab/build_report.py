@@ -329,7 +329,7 @@ def main():
 
 **Restructured 2026-12-22** to the concise 12-section layout (issue #3, owner-approved). Pre-restructure report (2,650 lines): `git show d891b76:research/strategy-lab/REPORT.md`.
 
-**Section map (old → new):** §1–2 → §3–4 · §3–5, §10–11 → §7 · §12 → §5 · §13 → §8 · §14–16 → §6 · experiment log → §12 (one line per run). `§`-references inside carried-over tables and footnotes use OLD numbering.
+**Section map (old → new):** §1–2 → §3–4 · §3–5, §10–11 → §7 · §12 → §5 · §13 → §8 · §14–16 → §6 · experiment log → §12 (one line per run).
 
 @@TZ@@
 
@@ -676,6 +676,43 @@ One line per research run: date (AEDT) — what — verdict — commit. Process 
     j = table_end(i)
     ls[i:j] = _transform_top10("\n".join(ls[i:j]), None).split("\n")
     out = "\n".join(ls)
+
+    # ------------------------------------------- section-ref remap (issue #5)
+    # Carried-over text cites the OLD numbering (map in the report header).
+    # Remap to the new 12-section scheme; counts are asserted so the mapping
+    # cannot silently rot. Anchors are context-specific: template-authored
+    # refs (already new-numbered, e.g. the legitimate §11 gate item) never
+    # match. Owner-directed wording fix included ("Model (fixed)" -> "Model").
+    refpatches = [
+        ("per-window top 10s are in §2, the most consistent performers\nin §1.",
+         "per-window top 10s are in §7.1, the most consistent performers\nin §4.", 1),
+        ("OOS REJECT, §11)*", "OOS REJECT, §7.3)*", 7),
+        ("KEEP, §11)*", "KEEP, §7.3)*", 2),
+        ("(added 2026-12-21, §13)", "(added 2026-12-21, §8)", 1),
+        ("per-span tables: §13.", "per-span tables: §8.", 1),
+        ("(see §5, OOS guard)", "(see §7.6, OOS guard)", 1),
+        ("(2/4 tails, §11)", "(2/4 tails, §7.3)", 1),
+        ("`sma100_filter` (§12).", "`sma100_filter` (§5).", 1),
+        ("OOS REJECT (§11); in-sample", "OOS REJECT (§7.3); in-sample", 1),
+        ("FINAL winner (§12)", "FINAL winner (§5)", 1),
+        ("tails, §11) — the mission", "tails, §7.3) — the mission", 1),
+        ("Full metrics in **§11**", "Full metrics in **§7.3**", 1),
+        ("(§1/§2 tables, tagged *(custom)*)", "(§3/§7.1 tables, tagged *(custom)*)", 1),
+        ("caveats in **§12**", "caveats in **§5**", 1),
+        ("§11/§14 records", "§7.3/§6 records", 1),
+        ("Invented #1–#5 (§11)", "Invented #1–#5 (§7.3)", 1),
+        ("Custom #6 combo filter (§14.4)", "Custom #6 combo filter (§6)", 1),
+        ("Cycle 2 robustness (§14)", "Cycle 2 robustness (§6)", 1),
+        ("Cycle 3 (§15)", "Cycle 3 (§6)", 1),
+        ("Cycle 4 (§16)", "Cycle 4 (§6)", 1),
+        ("**Model (fixed):**", "**Model:**", 1),
+    ]
+    for old, new, n in refpatches:
+        c = out.count(old)
+        if c != n:
+            die(f"ref-patch anchor count {c} (want {n}): {old[:50]!r}")
+        out = out.replace(old, new)
+    ls = out.split("\n")
 
     if "| 1 | `buy_hold` *(benchmark)* | 10 years | \U0001F7E2 \u25B2 647,259 / \U0001F7E2 \u25B2 349,268 |" not in out:
         die("TLDR after-tax #1 row (buy_hold) missing from output")
