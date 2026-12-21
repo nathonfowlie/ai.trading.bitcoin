@@ -240,15 +240,29 @@ def print_report(results, days, spans_idx):
 def append_history(results):
     meta = results["meta"]
     winners = {}
+    detail = {}
     for span_name, span in results["spans"].items():
         top = max(span.items(), key=lambda kv: kv[1]["final_aud"])
         winners[span_name] = {"strategy": top[0], "final_aud": top[1]["final_aud"],
                               "return_pct": top[1]["return_pct"]}
+        # schema v2 (2026-12-22, issue #3): winner risk/turnover detail
+        detail[span_name] = {"max_dd_pct": top[1].get("max_dd_pct"),
+                             "trades": top[1].get("trades"),
+                             "fees_aud": top[1].get("fees_aud"),
+                             "n_entries": len(span)}
     row = {
         "run_at": meta["run_at"],
         "data_range": meta["data_range"],
         "n_strategies": meta["n_strategies"],
         "winners_by_final_aud": winners,
+        # --- schema v2 additions (2026-12-22, issue #3): additive; v1 rows
+        # keep their shape and readers of the v1 keys are unaffected ---
+        "history_schema": 2,
+        "dataset": {"n_days": meta.get("n_days"),
+                    "data_fetched_at": meta.get("data_fetched_at"),
+                    "data_source": meta.get("data_source")},
+        "model": meta.get("model"),
+        "winner_detail": detail,
     }
     HISTORY.parent.mkdir(parents=True, exist_ok=True)
     with HISTORY.open("a", encoding="utf-8") as fh:

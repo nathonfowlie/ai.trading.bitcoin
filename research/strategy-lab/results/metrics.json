@@ -1,0 +1,453 @@
+{
+  "schema": 1,
+  "snapshot_utc": "2026-12-21T14:46:19+00:00",
+  "generated_at_local": "2026-12-22T01:46:19+11:00 AEDT",
+  "generator": "research/strategy-lab/build_metrics.py",
+  "model": {
+    "start_aud": 10000,
+    "fee_per_side": 0.005,
+    "fills": "same-day close",
+    "direction": "long_only",
+    "leverage": false,
+    "slippage_spread_modelled": false,
+    "mode": "paper_only",
+    "note": "frozen evaluation model; deviations must be labelled separately"
+  },
+  "dataset": {
+    "file": "research/strategies-experiment/data/btc-aud-daily-10y.json",
+    "source": "Yahoo Finance chart API (BTC-AUD, range=10y, interval=1d)",
+    "fetched_at_utc": "2026-12-20T11:00:50.589112+00:00",
+    "bars": 3653,
+    "first_date": "2016-12-20",
+    "last_date": "2026-12-20",
+    "first_close": 1102.38,
+    "last_close": 71709.3
+  },
+  "intraday": {
+    "file": "research/strategy-lab/data/btc-aud-15m.json",
+    "source": "Yahoo Finance chart API (BTC-AUD, range=60d, interval=15m)",
+    "interval": "15m",
+    "fetched_at_utc": "2026-12-21T12:33:37.527939+00:00",
+    "bars": 5707,
+    "first_ts_utc": "2026-10-23",
+    "last_ts_utc": "2026-12-21",
+    "note": "rolling 60-day window merged forward; Yahoo caps 15m history at ~60 days"
+  },
+  "pool_size": 37,
+  "winner": {
+    "name": "sma100_filter",
+    "status": "stands (nominated 2026-12-20; not displaced by cycle 2-4 evidence)",
+    "rule": "long when close > 100-day SMA, else cash",
+    "documented_alternative": "st_20_4.0",
+    "nominated_at_utc": "2026-12-20T08:33:30+00:00",
+    "results_file": "results/walkforward_final.json",
+    "spans": {
+      "10y": {
+        "final_aud": 1060144.59,
+        "return_pct": 10501.45,
+        "max_dd_pct": -66.1,
+        "trades": 116,
+        "fees_aud": 255574.77
+      },
+      "5y": {
+        "final_aud": 22038.35,
+        "return_pct": 120.38,
+        "max_dd_pct": -38.25,
+        "trades": 60,
+        "fees_aud": 4631.41
+      },
+      "3y": {
+        "final_aud": 16954.86,
+        "return_pct": 69.55,
+        "max_dd_pct": -38.25,
+        "trades": 38,
+        "fees_aud": 2848.33
+      },
+      "1y": {
+        "final_aud": 10237.68,
+        "return_pct": 2.38,
+        "max_dd_pct": -13.14,
+        "trades": 6,
+        "fees_aud": 291.01
+      }
+    },
+    "consistency_ranks": {
+      "sma100_filter": {
+        "per_span": [
+          2,
+          4,
+          4,
+          3
+        ],
+        "mean": 3.25,
+        "note": null
+      },
+      "buy_hold": {
+        "per_span": [
+          7,
+          19,
+          24,
+          33
+        ],
+        "mean": 20.75,
+        "note": null
+      },
+      "asymmetric_trend_exit": {
+        "per_span": [
+          4,
+          1,
+          2,
+          4
+        ],
+        "mean": 2.75,
+        "note": null
+      },
+      "donchian_100_50": {
+        "per_span": [
+          3,
+          2,
+          5,
+          8
+        ],
+        "mean": 4.5,
+        "note": null
+      },
+      "supertrend_20_3": {
+        "per_span": [
+          1,
+          13,
+          7,
+          2
+        ],
+        "mean": 5.75,
+        "note": null
+      },
+      "donchian_55_20": {
+        "per_span": [
+          6,
+          9,
+          10,
+          5
+        ],
+        "mean": 7.5,
+        "note": null
+      },
+      "trailing_stop_30": {
+        "per_span": [
+          34,
+          29,
+          1,
+          27
+        ],
+        "mean": 22.75,
+        "note": null
+      },
+      "st_20_4.0": {
+        "per_span": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "mean": null,
+        "note": "absent from the campaign registry for some spans (sweep-only config)"
+      }
+    },
+    "strict_tail": {
+      "tail_window": [
+        "2023-12-20",
+        "2026-12-20"
+      ],
+      "buy_hold_return_pct": 11.62,
+      "buy_hold_max_dd_pct": -65.34,
+      "candidates": {
+        "sma100_filter": {
+          "risk_adjusted": 50.42,
+          "return_pct": 69.55,
+          "max_dd_pct": -38.25
+        },
+        "macd_17_21_12": {
+          "risk_adjusted": 41.98,
+          "return_pct": 55.78,
+          "max_dd_pct": -27.61
+        },
+        "st_20_4.0": {
+          "risk_adjusted": 31.06,
+          "return_pct": 51.61,
+          "max_dd_pct": -41.1
+        }
+      }
+    }
+  },
+  "leaderboard_top5": {
+    "10y": [
+      {
+        "strategy": "supertrend_20_3",
+        "final_aud": 1303013.3,
+        "return_pct": 12930.13,
+        "max_dd_pct": -60.72,
+        "trades": 104
+      },
+      {
+        "strategy": "sma100_filter",
+        "final_aud": 1060144.59,
+        "return_pct": 10501.45,
+        "max_dd_pct": -66.1,
+        "trades": 116
+      },
+      {
+        "strategy": "donchian_100_50",
+        "final_aud": 860179.42,
+        "return_pct": 8501.79,
+        "max_dd_pct": -48.63,
+        "trades": 26
+      },
+      {
+        "strategy": "asymmetric_trend_exit",
+        "final_aud": 710741.51,
+        "return_pct": 7007.42,
+        "max_dd_pct": -64.64,
+        "trades": 74
+      },
+      {
+        "strategy": "sma_cross_10_30",
+        "final_aud": 707795.6,
+        "return_pct": 6977.96,
+        "max_dd_pct": -57.82,
+        "trades": 128
+      }
+    ],
+    "5y": [
+      {
+        "strategy": "asymmetric_trend_exit",
+        "final_aud": 27190.77,
+        "return_pct": 171.91,
+        "max_dd_pct": -28.43,
+        "trades": 36
+      },
+      {
+        "strategy": "donchian_100_50",
+        "final_aud": 23486.2,
+        "return_pct": 134.86,
+        "max_dd_pct": -31.16,
+        "trades": 14
+      },
+      {
+        "strategy": "tsmom_252",
+        "final_aud": 23323.89,
+        "return_pct": 133.24,
+        "max_dd_pct": -52.78,
+        "trades": 28
+      },
+      {
+        "strategy": "sma100_filter",
+        "final_aud": 22038.35,
+        "return_pct": 120.38,
+        "max_dd_pct": -38.25,
+        "trades": 60
+      },
+      {
+        "strategy": "calendar_seasonality",
+        "final_aud": 21967.06,
+        "return_pct": 119.67,
+        "max_dd_pct": -51.38,
+        "trades": 803
+      }
+    ],
+    "3y": [
+      {
+        "strategy": "trailing_stop_30",
+        "final_aud": 20154.31,
+        "return_pct": 101.54,
+        "max_dd_pct": -30.43,
+        "trades": 2
+      },
+      {
+        "strategy": "asymmetric_trend_exit",
+        "final_aud": 19927.0,
+        "return_pct": 99.27,
+        "max_dd_pct": -28.43,
+        "trades": 22
+      },
+      {
+        "strategy": "donchian_20_10",
+        "final_aud": 17613.56,
+        "return_pct": 76.14,
+        "max_dd_pct": -30.85,
+        "trades": 42
+      },
+      {
+        "strategy": "sma100_filter",
+        "final_aud": 16954.86,
+        "return_pct": 69.55,
+        "max_dd_pct": -38.25,
+        "trades": 38
+      },
+      {
+        "strategy": "donchian_100_50",
+        "final_aud": 15937.03,
+        "return_pct": 59.37,
+        "max_dd_pct": -31.16,
+        "trades": 10
+      }
+    ],
+    "1y": [
+      {
+        "strategy": "supertrend_10_2",
+        "final_aud": 10873.44,
+        "return_pct": 8.73,
+        "max_dd_pct": -12.82,
+        "trades": 18
+      },
+      {
+        "strategy": "supertrend_20_3",
+        "final_aud": 10281.48,
+        "return_pct": 2.81,
+        "max_dd_pct": -17.53,
+        "trades": 10
+      },
+      {
+        "strategy": "sma100_filter",
+        "final_aud": 10237.68,
+        "return_pct": 2.38,
+        "max_dd_pct": -13.14,
+        "trades": 6
+      },
+      {
+        "strategy": "asymmetric_trend_exit",
+        "final_aud": 9997.35,
+        "return_pct": -0.03,
+        "max_dd_pct": -13.14,
+        "trades": 6
+      },
+      {
+        "strategy": "donchian_55_20",
+        "final_aud": 9857.48,
+        "return_pct": -1.43,
+        "max_dd_pct": -13.78,
+        "trades": 8
+      }
+    ]
+  },
+  "after_tax": {
+    "basis": "AU CGT 47% top bracket incl. Medicare, no CGT discount, FIFO, AU financial years",
+    "leader_10y": {
+      "strategy": "buy_hold",
+      "final_aud_pretax": 647259.0,
+      "final_aud_after_tax": 349268.33,
+      "return_pct_after_tax": 3392.68,
+      "tax_paid_aud": 297990.67,
+      "tax_drag_on_profit_pct": 46.8,
+      "trades": 1
+    },
+    "data_range": [
+      "2016-12-20",
+      "2026-12-20"
+    ],
+    "n_days": 3653,
+    "best_trader_10y": {
+      "strategy": "supertrend_20_3",
+      "final_aud_pretax": 1303013.3,
+      "final_aud_after_tax": 220828.9,
+      "return_pct_after_tax": 2108.29,
+      "tax_paid_aud": 209144.19,
+      "tax_drag_on_profit_pct": 16.2,
+      "trades": 110
+    }
+  },
+  "research": {
+    "customs": {
+      "regime_gated_donchian": {
+        "status": "done",
+        "verdict": "reject"
+      },
+      "momentum_trend_hybrid": {
+        "status": "done",
+        "verdict": "keep"
+      },
+      "drawdown_scaled_sizing": {
+        "status": "done",
+        "verdict": "keep"
+      },
+      "calendar_seasonality": {
+        "status": "done",
+        "verdict": "reject"
+      },
+      "asymmetric_trend_exit": {
+        "status": "done",
+        "verdict": "reject"
+      }
+    },
+    "cycles": {
+      "cycle2": {
+        "data_refresh_campaign_diff": {
+          "status": "done",
+          "verdict": "confirmed"
+        },
+        "winner_param_sensitivity": {
+          "status": "done",
+          "verdict": "robust"
+        },
+        "winner_cost_sensitivity": {
+          "status": "done",
+          "verdict": "cost-robust"
+        },
+        "winner_wf_protocol_robustness": {
+          "status": "done",
+          "verdict": "protocol-sensitive"
+        },
+        "combo_filter_x_ddscaling": {
+          "status": "done",
+          "verdict": "reject"
+        }
+      },
+      "cycle3": {
+        "wf_lens_diagnostic": {
+          "status": "done",
+          "verdict": "lens-dismissive (cycle-2 open question (a) resolved)"
+        },
+        "data_refresh_revalidation": {
+          "status": "pending",
+          "verdict": "pending"
+        }
+      },
+      "cycle4": {
+        "weekday_bar_shape": {
+          "status": "done",
+          "verdict": "keep_flagged"
+        },
+        "vol_regime_sizing": {
+          "status": "done",
+          "verdict": "reject"
+        },
+        "reentry_recovery": {
+          "status": "done",
+          "verdict": "reject"
+        },
+        "weekly_confirmation": {
+          "status": "done",
+          "verdict": "reject"
+        }
+      }
+    },
+    "data_gate": {
+      "item": "data_refresh_revalidation",
+      "status": "pending",
+      "earliest_useful_fetch": "2026-12-22 AEDT",
+      "note": "Last fetch 2026-12-20 22:00 AEDT (bars through 2026-12-20). A refresh only adds a new daily bar after the 2026-12-21 bar completes - earliest useful fetch 2026-12-22 AEDT (same-day rule: if run earlier, note and proceed). Then: snapshot current dataset per the cycle-2 data policy, fetch, re-run campaign.py exactly once, recompute the pre-specified FINAL pool's strict-tail RAs and per-span rankings",
+      "gate_check": "2026-12-21 11:15 AEDT tick: gate NOT met (earliest useful fetch 2026-12-22 AEDT); refresh deferred per the same-day rule - noted, no simulation run. Read-only Yahoo probe (00:17 UTC): (1) no completed new daily bar - only the in-progress 2026-12-21 row (~15 min old, 71,496.20); (2) data-quality finding - the live feed's 2026-12-20 row currently has close=None; the frozen dataset's 12-20 close (71,"
+    }
+  },
+  "runs_history": {
+    "file": "results/history.jsonl",
+    "records": 5,
+    "last_run_at_utc": "2026-12-20T11:01:37+00:00",
+    "last_n_strategies": 37,
+    "last_winners": {
+      "10y": "supertrend_20_3",
+      "5y": "asymmetric_trend_exit",
+      "3y": "trailing_stop_30",
+      "1y": "supertrend_10_2"
+    }
+  }
+}
