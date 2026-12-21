@@ -17,15 +17,16 @@
 > sweep (§10), invented strategies (§11), after-tax overlay (§13),
 > robustness battery (§14), WF-lens diagnostic (§15.1).
 > **Data gate:** cycle-3 item 2 (refresh + re-validation) ⚪ pending —
-> rechecked 2026-12-22 01:50 AEDT: the 2026-12-21 daily bar is still in
-> progress (completes 2026-12-22 11:00 AEDT); earliest useful fetch
-> **2026-12-22 11:00 AEDT** (§15.2). **Pool:** 37 entries ·
+> rechecked 2026-12-22 03:30 AEDT (6th): the 2026-12-21 daily bar is
+> still in progress (completes 2026-12-22 11:00 AEDT); earliest useful
+> fetch **2026-12-22 11:00 AEDT** (§15.2); pre-gate ticks stay silent
+> per the ledger cadence note. **Pool:** 37 entries ·
 > data 2016-12-20 .. 2026-12-20, 3,653 daily BTC-AUD bars (fetched
 > 2026-12-20 22:00 AEDT).
-> **Last updated:** 2026-12-22 01:50 AEDT — cycle-3 item-2 gate recheck
-> (12-21 bar still in progress; refresh deferred to ≥11:00 AEDT);
-> landed the prior session's complete-but-uncommitted metrics/report
-> tooling (issue #3). No campaign/tax change (dataset unchanged); no
+> **Last updated:** 2026-12-22 03:30 AEDT — cycle-3 item-2 gate recheck,
+> 6th (12-21 bar still in progress at 69,574.66; 12-20 close corroborated
+> 71,785.67; refresh deferred to ≥11:00 AEDT; pre-gate tick cadence
+> recorded in the ledger). No campaign/tax change (dataset unchanged); no
 > leaderboard number, rank or winner changed.
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
@@ -2670,4 +2671,24 @@ re-validation) stays pending, gated until the 2026-12-22 bar completes
   schema v2 in `campaign.py`. Verified before landing: all three
   compile; `build_metrics.py` runs clean (pool 37, winner sma100_filter,
   strict-tail RA 50.42, no drift vs campaign #4).
+- **Research only — not financial advice.**
+
+### 2026-12-22 03:30 AEDT — cycle-3 item-2 gate rechecked (6th; still not met); pre-gate cadence recorded
+
+- No campaign run this tick; `results/campaign.json` unchanged (campaign
+  #4, 37-entry pool) — the §1/§2/TLDR tables remain the true rankings.
+- Read-only daily-feed probe (16:31 UTC, query2 host with UA header;
+  query1 rate-limited): the 2026-12-21 daily bar is **still in progress**
+  (69,574.66; completes 2026-12-22 00:00 UTC = **11:00 AEDT**). The
+  2026-12-20 close remains corroborated (71,785.67) — the recovered-bar
+  revision stands for the eventual fetch. Gate NOT met; refresh deferred
+  per the same-day rule; ledger gate_check updated.
+- Governance: the gate is now time-determined until 11:00 AEDT, so the
+  ledger records a pre-gate tick cadence — ticks before 11:00 AEDT do
+  not re-probe or commit unless an anomaly appears (12-20 close reverts
+  to None; 12-21 bar unexpectedly completed/corrupted). The first tick
+  at or after 11:00 AEDT runs the full item-2 refresh: both fetchers,
+  one campaign run (pool 37 → 38, combo flagged as a leaderboard fact),
+  strict-tail re-validation of the pre-specified FINAL pool, tax
+  overlay, report update.
 - **Research only — not financial advice.**
