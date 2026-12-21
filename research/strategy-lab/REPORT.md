@@ -65,8 +65,13 @@ sortable columns and full-colour status lozenges. It is one self-contained
 HTML file: download it from the repo (or open
 `research/strategy-lab/results/dashboard.html` locally) and it runs in any
 browser, offline. GitHub shows Markdown tables as static text and strips
-scripts from them, so the filtering itself lives in that file. Regenerate
-with `python make_dashboard.py` whenever `results/campaign.json` changes.
+scripts from them, so the filtering itself lives in that file. It also
+carries a **Pre-tax | After tax** toggle (§13): switching it re-ranks the
+whole table on the after-tax figure, relabels the value and return columns,
+and adds a "Tax paid" column — so the §13 leaderboard is browsable per
+window and family, not just as a static table. Regenerate with
+`python make_dashboard.py` whenever `results/campaign.json` or
+`results/campaign_tax.json` changes.
 
 Buy & hold's other ranks: #19 of 37 over 5 years, #24 over 3 years, #33
 over 1 year — it only reaches an overall top 10 through the 10-year window.
@@ -869,6 +874,13 @@ onto the pre-tax one.
 - Files: `tax_engine.py` (overlay) · `tax_campaign.py` (runner — never
   touches `campaign.json`) · `results/campaign_tax.json` (all 148 taxed
   runs, machine-readable).
+- **Browsable:** `results/dashboard.html` carries a **Pre-tax | After tax**
+  toggle (added 2026-12-21, commit `60338f1`) that re-ranks every table on
+  the after-tax figure and adds a "Tax paid" column, so §13 can be
+  inspected per window and family rather than only as the static table
+  above. Verified in a browser: the toggle flips the 10-year leader from
+  `supertrend_20_3` (1,303,013) to `buy_hold` (349,268) and reproduces
+  §13.2 row for row.
 
 ---
 
@@ -2127,4 +2139,32 @@ ledger; one item per tick in queue order.
 - **State:** cycle-4 items 3–4 pending (`reentry_recovery`,
   `weekly_confirmation`); cycle-3 item-2 gate still not met (earliest
   useful fetch 2026-12-22 AEDT).
+- **Research only — not financial advice.**
+### 2026-12-21 20:45 AEDT — After-tax toggle added to the filterable dashboard
+
+- **Gap closed.** §13 published the after-tax results, but the filterable
+  dashboard — the surface the owner asked for ("a filterable table that
+  shows the top 10 results overall") — was still pre-tax only, so the tax
+  view existed solely as a static Markdown table. `make_dashboard.py` now
+  joins `results/campaign_tax.json` onto every row (`post`, `ret_post`,
+  `tax`) and renders a **Pre-tax | After tax** toggle.
+- **Behaviour.** The toggle re-ranks the whole table on the after-tax
+  figure, relabels the value and return column headers, and adds a
+  "Tax paid (AUD)" column. It composes with the existing window / family /
+  search filters. With `campaign_tax.json` absent the page degrades to
+  pre-tax only and says so, rather than silently showing stale figures.
+- **Verified in a browser, not assumed.** Clicking "After tax" flips the
+  10-year leader from `supertrend_20_3` (1,303,013) to `buy_hold`
+  (349,268) and relabels the headers; the after-tax top 10 reproduces
+  §13.2 row for row; the 1y span filter works on the after-tax basis.
+  Regenerated `results/dashboard.html` (43,086 bytes, 148 rows, all 148
+  carrying after-tax data).
+- **Integrity checks.** All 148 joined rows agree with `campaign.json`
+  (worst delta 0.000000 AUD); 16 dashboard-vs-`campaign_tax.json`
+  spot-checks, 0 mismatches. `campaign.json` and `campaign_tax.json`
+  share the same dataset fingerprint and 37-entry pool, so the join is
+  sound. Commit `60338f1`.
+- **Note for future runs:** the dashboard regeneration rule now covers
+  `results/campaign_tax.json` as well as `results/campaign.json` — a tax
+  re-run without a dashboard regeneration will leave the two out of sync.
 - **Research only — not financial advice.**
