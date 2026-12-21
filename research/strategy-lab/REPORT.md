@@ -1870,3 +1870,21 @@ absent, record the one-day gap explicitly per the span-coverage rule.
 - **State:** item 2 remains pending; winner `sma100_filter` stands (no
   evidence touched).
 - **Research only — not financial advice.**
+
+### 2026-12-21 16:30 AEDT — Tick: gate arithmetic check; no simulation (gate not met)
+
+- **Trigger:** scheduled tick. Cycle-3 item 2 gate NOT met and now
+  provably so by arithmetic: the 2026-12-21 daily bar only completes at
+  00:00 UTC 2026-12-22 = 11:00 AEDT 12-22, so no completed new bar can
+  exist before then. No feed probe this tick (the 15:01 probe finding —
+  12-20 row `close=None` — stands; avoiding redundant feed access).
+- **Table-freshness review (rule 12):** `results/campaign.json` unchanged
+  since the 15:00 verification (mtime 2026-12-20 22:01, tree clean);
+  spot-checked headline values against the report (sma100_filter 10y
+  1,060,144.59 AUD; st_14_4.0 10y 1,579,509; asymmetric_trend_exit 5y
+  winner row) — consistent. No edits needed.
+- **State:** item 2 remains pending; earliest useful fetch 2026-12-22
+  AEDT with the recorded action (check the 12-20 bar after fetching;
+  record the one-day gap explicitly per the span-coverage rule). Winner
+  `sma100_filter` stands.
+- **Research only — not financial advice.**
