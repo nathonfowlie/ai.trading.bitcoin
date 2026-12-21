@@ -6,20 +6,23 @@
 >
 > **Timezone:** all timestamps in this report are Australia/Sydney local time (AEDT, UTC+11 in daylight saving; AEST, UTC+10 in winter). Harness JSON keeps UTC.
 >
-> **Status:** CYCLE 3 IN PROGRESS — seeded 2026-12-21 08:10 AEDT on the
-> user's "resume research" instruction (08:00 AEDT). Item 1 (WF-lens
-> diagnostic) DONE: verdict LENS-DISMISSIVE — the `st_20_4.0`
-> selection-frequency anomaly is explained (regime-block concentration +
-> no OOS predictive skill); cycle-2 open question (a) resolved, §15.1.
-> Item 2 (data refresh + re-validation) PENDING a fresh daily bar
-> (earliest useful fetch 2026-12-22). Winner `sma100_filter` stands
-> (§12; `st_20_4.0` documented alternative). Cycle 2 complete (§14.5):
-> 5 of 5 items done. Cycle 1: three campaigns + 226-config sweep (§10)
-> + invented strategies (§11) + FINAL (§12).
-> **Last updated:** 2026-12-21 11:15 AEDT (cycle-3 item-2 gate check:
-> refresh deferred to 2026-12-22; probe found the live feed's
-> 2026-12-20 close missing — §15.2; campaign #4 tables unchanged:
-> 37-entry pool; data 2016-12-20 .. 2026-12-20, 3,653 daily BTC-AUD bars)
+> **Status (2026-12-21 21:59 AEDT):** ✅ **CYCLE 4 COMPLETE** (§16.5) —
+> all 4 pre-specified items evaluated:
+> 1 🟡 weekday gate **KEEP-FLAGGED** — owner-decision flag open (§16.1) ·
+> 2 🔴 vol-regime sizing **REJECT** (§16.2) · 3 🔴 re-entry/recovery rules
+> **REJECT** (§16.3) · 4 🔴 weekly confirmation **REJECT** (§16.4).
+> No winner switch — **`sma100_filter` stands** (§12; `st_20_4.0`
+> documented alternative). Earlier cycles complete: campaigns + 226-config
+> sweep (§10), invented strategies (§11), after-tax overlay (§13),
+> robustness battery (§14), WF-lens diagnostic (§15.1).
+> **Data gate:** cycle-3 item 2 (refresh + re-validation) ⚪ pending —
+> earliest useful fetch **2026-12-22 AEDT** (§15.2). **Pool:** 37 entries ·
+> data 2016-12-20 .. 2026-12-20, 3,653 daily BTC-AUD bars (fetched
+> 2026-12-20 22:00 AEDT).
+> **Last updated:** 2026-12-21 21:59 AEDT — visual overhaul (refs #2):
+> this status board + TLDR visual scoreboard + §12 funnel diagram. No
+> simulation run; no leaderboard number, rank or verdict changed; status
+> text refreshed from the stale cycle-3 / 11:15 AEDT state.
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
 fills · long-only · no leverage · no slippage/spread modelled · **paper
@@ -85,6 +88,102 @@ buy & hold is 1.58× the best trader — it pays tax once instead of every
 year. In the 5y/3y/1y windows the trend strategies still lead after tax
 (buy & hold's own raw return is too weak there). Model, assumptions and
 per-span tables: §13.
+
+### Visual scoreboard — campaign #4 (added 2026-12-21, refs #2)
+
+Generated from `results/campaign.json` + the search-space ledger — no
+hand-typed numbers; ranks cross-checked cell-for-cell against §1's
+re-verified consistency table. Subject to the table-freshness rule:
+regenerate whenever `results/campaign.json` changes.
+
+**The program so far** (all dates AEDT):
+
+```mermaid
+timeline
+    2026-12-20 : Campaigns 1-3 + sweep S1 (226 configs) : Invented strategies 1-5 : FINAL winner named
+    2026-12-21 : After-tax overlay : Cycle 2 robustness battery : Cycle 3 WF-lens diagnostic : Cycle 4 complete, all items evaluated
+```
+
+**Magnitude by span** — top 5 by final AUD from the 10,000 start; bar
+length ∝ √final (linear bars would hide every non-leader on long spans):
+
+**10y** (bar ∝ √final, 24 blocks = span max)
+
+| Strategy | Final AUD | |
+| --- | ---: | ---: |
+| `supertrend_20_3` | 1,303,013 | ████████████████████████ |
+| `sma100_filter` | 1,060,145 | ██████████████████████ |
+| `donchian_100_50` | 860,179 | ███████████████████ |
+| `asymmetric_trend_exit` | 710,742 | ██████████████████ |
+| `sma_cross_10_30` | 707,796 | ██████████████████ |
+| `buy_hold` *(benchmark)* | 647,259 | █████████████████ |
+
+**5y** (bar ∝ √final, 24 blocks = span max)
+
+| Strategy | Final AUD | |
+| --- | ---: | ---: |
+| `asymmetric_trend_exit` | 27,191 | ████████████████████████ |
+| `donchian_100_50` | 23,486 | ██████████████████████ |
+| `tsmom_252` | 23,324 | ██████████████████████ |
+| `sma100_filter` | 22,038 | ██████████████████████ |
+| `calendar_seasonality` | 21,967 | ██████████████████████ |
+| `buy_hold` *(benchmark)* | 10,821 | ███████████████ |
+
+**3y** (bar ∝ √final, 24 blocks = span max)
+
+| Strategy | Final AUD | |
+| --- | ---: | ---: |
+| `trailing_stop_30` † | 20,154 | ████████████████████████ |
+| `asymmetric_trend_exit` | 19,927 | ████████████████████████ |
+| `donchian_20_10` | 17,614 | ██████████████████████ |
+| `sma100_filter` | 16,955 | ██████████████████████ |
+| `donchian_100_50` | 15,937 | █████████████████████ |
+| `buy_hold` *(benchmark)* | 11,017 | ██████████████████ |
+
+† `trailing_stop_30` made only 2 trades in the 3y span and is
+window-state dependent — low-evidence leader (§1); `asymmetric_trend_exit`
+(the 5y leader) is OOS-REJECTED (§11) — see the matrix note below.
+
+**1y** (bar ∝ √final, 24 blocks = span max)
+
+| Strategy | Final AUD | |
+| --- | ---: | ---: |
+| `supertrend_10_2` | 10,873 | ████████████████████████ |
+| `supertrend_20_3` | 10,281 | ███████████████████████ |
+| `sma100_filter` | 10,238 | ███████████████████████ |
+| `asymmetric_trend_exit` | 9,997 | ███████████████████████ |
+| `donchian_55_20` | 9,857 | ███████████████████████ |
+| `buy_hold` *(benchmark)* | 5,345 | █████████████████ |
+
+**Consistency rank matrix** — rank by final AUD within each span across
+the 37-entry pool (🟩 1–5 · 🟨 6–12 · 🟧 13–24 · 🟥 25–37); top 5 + benchmark,
+same rows as §1's consistency table:
+
+| Strategy | 10y | 5y | 3y | 1y | Avg rank |
+| --- | :---: | :---: | :---: | :---: | ---: |
+| `asymmetric_trend_exit` † | 🟩 4 | 🟩 1 | 🟩 2 | 🟩 4 | **2.75** |
+| `sma100_filter` | 🟩 2 | 🟩 4 | 🟩 4 | 🟩 3 | **3.25** |
+| `donchian_100_50` | 🟩 3 | 🟩 2 | 🟩 5 | 🟨 8 | **4.50** |
+| `supertrend_20_3` | 🟩 1 | 🟧 13 | 🟨 7 | 🟩 2 | **5.75** |
+| `donchian_55_20` | 🟨 6 | 🟨 9 | 🟨 10 | 🟩 5 | **7.50** |
+| `buy_hold` *(benchmark)* | 🟨 7 | 🟧 19 | 🟧 24 | 🟥 33 | **20.75** |
+
+† `asymmetric_trend_exit` tops the consistency table but is an OOS-REJECTED
+invented strategy (§11) — leaderboard fact, not evidence. `sma100_filter` is
+the FINAL winner (§12): consistency #2, strict-tail OOS-surviving,
+walk-forward-validated. Buy & hold ranks 7 / 19 / 24 / 33 (avg 20.75):
+a fine long-run hold, an inconsistent one.
+
+**Verdict census** (search-space ledger `result.verdict` + §11/§14 records;
+🟢 keep/robust · 🟡 flagged/sensitive/diagnostic · 🔴 reject · ⚪ pending):
+
+| Phase | Verdicts |
+| --- | --- |
+| Invented #1–#5 (§11) | 🟢 ×2 (`momentum_trend_hybrid`, `drawdown_scaled_sizing`) · 🔴 ×3 |
+| Custom #6 combo filter (§14.4) | 🔴 REJECT |
+| Cycle 2 robustness (§14) | 🟢 `data_refresh_campaign_diff` · 🟢 `winner_param_sensitivity` · 🟢 `winner_cost_sensitivity` · 🟡 `winner_wf_protocol_robustness` · 🔴 `combo_filter_x_ddscaling` |
+| Cycle 3 (§15) | 🟡 `wf_lens_diagnostic` · ⚪ `data_refresh_revalidation` |
+| Cycle 4 (§16) | 🟡 `weekday_bar_shape` · 🔴 `vol_regime_sizing` · 🔴 `reentry_recovery` · 🔴 `weekly_confirmation` |
 
 ---
 
@@ -655,6 +754,21 @@ campaign; no campaign re-run this tick).
 cash. Named under the mission's FINAL criterion: *cross-span consistency +
 OOS survival; in-sample wins are not evidence.* One judgment call was
 required and is flagged explicitly below (§12.4); nothing here is hidden.
+
+**The selection funnel** (numbers from §5/§11/§12 and
+`results/walkforward_final.json`):
+
+```mermaid
+flowchart TD
+    P["37-entry pool: 31 signal strategies + 5 invented + buy and hold"] --> C["Campaign 4: four spans (10y / 5y / 3y / 1y), frozen model, 3,653 daily bars"]
+    C --> G{"Strict-tail OOS guard: untouched 30% of each span"}
+    G -->|"at most half of in-sample family winners survive (section 5)"| X["In-sample leaders: hypotheses, not evidence"]
+    G --> S["Pre-specified top 3 by strict-tail RA: sma100_filter 50.4 / macd_17_21_12 42.0 / st_20_4.0 31.1"]
+    S --> W["Walk-forward: 36 quarterly windows, 2017-12-20 to 2026-11-02, fresh 10k per window"]
+    W --> F["Winner: sma100_filter - consistency #2 of 37, OOS-surviving, WF-validated"]
+    K["Invented strategies 1-6"] --> KV["2 KEEP, 4 REJECT (sections 11 and 14.4)"]
+    R["Cycle 2 robustness battery"] --> RV["ROBUST + COST-ROBUST; PROTOCOL-SENSITIVE flagged (section 14)"]
+```
 
 **Run:** `research/strategy-lab/walkforward_final.py`, executed
 2026-12-20 19:33 AEDT. Frozen protocol: train 365d → trade next 90d,
@@ -2411,4 +2525,25 @@ re-validation) stays pending, gated until the 2026-12-22 bar completes
 - **State:** only cycle-3 item 2 (data-refresh re-validation) remains,
   gated until the 2026-12-22 bar completes (earliest useful fetch
   2026-12-22 AEDT). Cron stays enabled for that tick.
+- **Research only — not financial advice.**
+
+### 2026-12-21 21:59 AEDT — Visual overhaul of REPORT.md (user-directed; refs #2)
+
+- **Change (presentation only):** header status board refreshed to the
+  current cycle state (was stale at cycle-3 / 11:15 AEDT); new TLDR
+  "Visual scoreboard" (program timeline, per-span magnitude bars,
+  consistency-rank glyph matrix, verdict census); §12 selection-funnel
+  diagram. No simulation run; no leaderboard number, rank or verdict
+  changed.
+- **Provenance:** bars/ranks generated from `results/campaign.json`
+  (37-entry pool) by a scratch script and cross-checked cell-for-cell
+  against §1's re-verified consistency table — all match (per-span ranks
+  4/1/2/4, 2/4/4/3, 3/2/5/8, 1/13/7/2, 6/9/10/5; buy & hold 7/19/24/33;
+  matrix averages 2.75 / 3.25 / 4.50 / 5.75 / 7.50); verdict census from
+  the ledger `result.verdict` fields + §11/§14 records; funnel RA numbers
+  from `results/walkforward_final.json` (strict-tail RA 50.42 / 41.98 /
+  31.06; B&H tail +11.62%) and §12.3. GitHub issue #2.
+- **Maintenance note:** the scoreboard is subject to the table-freshness
+  rule — regenerate it whenever `results/campaign.json` changes (next:
+  the 2026-12-22 data refresh).
 - **Research only — not financial advice.**
