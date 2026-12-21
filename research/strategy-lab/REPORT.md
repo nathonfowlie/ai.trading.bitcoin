@@ -56,7 +56,7 @@ unmarked.
 | 6 | `donchian_55_20` | 10 years | 🟢 ▲ 689,207 | 🟢 ▲ +6,792% | −55.1% | 66 |
 | 7 | `buy_hold` *(benchmark)* | 10 years | 🟢 ▲ 647,259 | 🟢 ▲ +6,373% | −82.3% | 1 |
 | 8 | `vol_target_20_6pct` | 10 years | 🟢 ▲ 540,570 | 🟢 ▲ +5,306% | −80.8% | 172 |
-| 9 | `vol_target_20` | 10 years | 🟢 ▲ 398,749 | 🟢 ▲ +3,888% | −75.0% | 782 |
+| 9 | `vol_target_20` | 10 years | 🟢 ▲ 398,749 | 🟢 ▲ +3,887% | −75.0% | 782 |
 | 10 | `sma_cross_20_60` | 10 years | 🟢 ▲ 362,357 | 🟢 ▲ +3,524% | −67.2% | 70 |
 
 **The filterable version:** [`results/dashboard.html`](results/dashboard.html) —
@@ -160,7 +160,7 @@ preservation is what works in drawdown years.
 | 6 | donchian_55_20 | 🟢 ▲ 689,207 | 🟢 ▲ +6,792% | −55.1% | 36.6% | 66 | 127,300 |
 | 7 | **buy_hold** *(benchmark)* | 🟢 ▲ 647,259 | 🟢 ▲ +6,373% | −82.3% | 100.0% | 1 | 50 |
 | 8 | vol_target_20_6pct | 🟢 ▲ 540,570 | 🟢 ▲ +5,306% | −80.8% | 98.6% | 172 | 2,592 |
-| 9 | vol_target_20 | 🟢 ▲ 398,749 | 🟢 ▲ +3,888% | −75.0% | 95.1% | 782 | 13,540 |
+| 9 | vol_target_20 | 🟢 ▲ 398,749 | 🟢 ▲ +3,887% | −75.0% | 95.1% | 782 | 13,540 |
 | 10 | sma_cross_20_60 | 🟢 ▲ 362,357 | 🟢 ▲ +3,524% | −67.2% | 52.8% | 70 | 67,651 |
 
 Buy & hold is ranked in the pool (owner instruction) and takes #7; with it
@@ -229,14 +229,15 @@ auto-discovered `custom/`, 2026-12-20 22:01 AEDT). Buy & hold makes the
 10y top 10 at #7; in the 5y/3y/1y tables it sits outside the top 10
 (#19/#24/#33) and is shown as a reference row. Recomputed from `results/campaign.json`; the interactive,
 filterable version of every table is
-[`results/dashboard.html`](results/dashboard.html). The 150
+[`results/dashboard.html`](results/dashboard.html). The 180
 stop-overlay configs per span (`base__fixed/trail`) are a separate
 experiment, ranked in §4: most reproduce their base strategy exactly
 (non-binding stops), and binding stops usually cut returns
-(`supertrend_20_3__trail25` 10y: 1,213,922 vs 1,303,013 base). The best
-overlay anywhere is `tsmom_252__fixed10` (5y: 25,044 AUD, +6.6% over the
-signal-strategy 5y leader) — the only overlay that would top a combined
-table in any span. (Overlay figures quoted from campaign #3; spot-check:
+(`supertrend_20_3__trail25` 10y: 1,213,922 vs 1,303,013 base). The best signal-strategy
+overlay is `tsmom_252__fixed10` (5y: 25,044 AUD, +6.6% over the
+signal-strategy 5y leader); the best overlay overall is
+`asymmetric_trend_exit__trail15` (5y: 28,545; 3y: 20,920 — topping both
+tables), an OOS-REJECTED custom, a leaderboard fact, not evidence. (Overlay figures verified against campaign #4; spot-check:
 `tsmom_252__fixed10` 5y reproduces at 25,044 AUD in campaign #4.)
 
 ## 3. DCA allocation rules ("how often / how much to buy")
@@ -245,51 +246,54 @@ Final AUD per rule (budget fully deployed unless noted), by span:
 
 | Rule | 10y | 5y | 3y | 1y |
 | --- | ---: | ---: | ---: | ---: |
-| lump_sum | **655,780** | 10,963 | **11,162** | 5,415 |
-| value_avg | 243,261 | **15,577** | 7,025 | **7,268** |
-| monthly_fixed | 60,345 | 11,439 | 6,600 | 7,226 |
-| weekly_fixed | 56,990 | 11,347 | 6,502 | 7,146 |
-| fixed_daily | 56,795 | 11,355 | 6,512 | 7,104 |
-| dip_drawdown | 54,265 | 12,823 | 6,738 | 7,195 |
-| dip_sma200 | 52,041 | 11,993 | 6,676 | 7,199 |
-| trend_filter | 31,558 | 9,579 | 6,127 | 6,377 |
+| lump_sum | **647,259** | 10,821 | **11,017** | 5,345 |
+| value_avg | 240,089 | **15,372** | 6,938 | **7,184** |
+| monthly_fixed | 59,561 | 11,291 | 6,514 | 7,132 |
+| weekly_fixed | 56,250 | 11,200 | 6,418 | 7,053 |
+| fixed_daily | 56,045 | 11,207 | 6,430 | 7,019 |
+| dip_drawdown | 53,544 | 12,654 | 6,655 | 7,111 |
+| dip_sma200 | 51,349 | 11,836 | 6,593 | 7,115 |
+| trend_filter | 31,148 | 9,454 | 6,048 | 6,295 |
 
 Findings:
 - **Bull regimes favour early deployment** (10y: lump sum crushes every DCA
-  variant — 655,780 vs ~57,000 for scheduled buys; time in market is the
+  variant — 647,259 vs 56,045–59,561 for scheduled buys; time in market is the
   whole game when the asset compounds 10-yearly).
-- **Bear/range regimes favour buying weakness** (5y: `value_avg` 15,577 vs
-  lump sum 10,963; 1y: every DCA variant beat lump sum by 17–19pp because
-  lump sum bought the falling knife on day 1).
+- **Bear/range regimes favour buying weakness** (5y: `value_avg` 15,372 vs
+  lump sum 10,821; 1y: every DCA variant beat lump sum by 9.5–18.4pp — the
+  trend-filter rule only 9.5pp — because lump sum bought the falling knife
+  on day 1).
 - **`trend_filter` is the worst DCA rule in every span** — skipping buys
   below SMA200 systematically missed the recovery bounces. The bot's DCA
   trend filter should be treated as disproven for return, kept only if the
-  goal is volatility reduction (it does shave max DD by 2–4pp).
+  goal is volatility reduction (in the 10y span it shaves max DD 3–4pp vs the scheduled rules; in 5y/3y/1y it beats only lump sum on drawdown).
 - Frequency (daily/weekly/monthly) barely matters within the fixed family
-  (≤0.5pp differences) — **the allocation rule matters, the cadence does
+  (1y finals within 1.6%, 10y within 6.3%) — **the allocation rule matters, the cadence does
   not.** The bot's hourly/`interval_seconds` knob is cosmetic for returns.
 
 ## 4. Stop-loss overlays ("the agent's own risk limits")
 
 6 stops (fixed 10/15/20% from entry; trailing 15/20/25% from peak) applied
-to every signal family. Daily-close model, re-entry allowed on signal.
+to every signal family (30 families × 6 stops = 180 variants). Daily-close model, re-entry allowed on signal.
 
-- **10y: stops mostly hurt or do nothing.** Only 10/150 variants beat their
-  base on final AUD; 9/150 improved max DD. `supertrend_20_3` + fixed
-  10/15/20% is *identical* to no-stop (the ATR filter already exits before
-  those levels trip) — while fixed 10% on `sma100_filter` cut 10y final from
-  1,060,145 → unchanged but trail variants cost up to 6% of final. Tight
-  stops in a structural bull market = fee bleed + shaken-out winners.
-- **5y: stops help momentum.** 32/150 beat base; best: `tsmom_252__fixed10`
+- **10y: stops mostly hurt or do nothing.** Only 14/180 variants beat their
+  base on final AUD; 12/180 improved max DD. `supertrend_20_3` + fixed
+  15/20% is *identical* to no-stop (the ATR filter already exits before
+  those levels trip); its fixed 10% still costs 14.7% (1,110,997 vs
+  1,303,013). Fixed stops on `sma100_filter` never trip (all three identical
+  to base, 1,060,145); its trailing variants range from +3.4% (25%) to
+  −41.9% (15%). Tight stops in a structural bull market = fee bleed +
+  shaken-out winners.
+- **5y: stops help momentum.** 38/180 beat base; best signal overlay: `tsmom_252__fixed10`
   (25,044 vs 23,324 base, max DD −49.1% vs −52.8%) and
   `donchian_100_50__fixed10` (23,932, max DD −29.9% vs −31.2%).
-- **3y/1y: mixed, mostly neutral.** 38–41/150 beat base; in the bear year
+- **3y/1y: mixed, mostly neutral.** 46–48/180 beat base; in the bear year
   many stop variants are *identical* to base because the underlying signal
   was already flat.
 - **Verdict:** a 10% fixed stop is cheap insurance on *momentum* strategies
   (tsmom, donchian) in range-bound regimes; it is redundant-to-harmful on
-  ATR-based trend filters that already manage exits. No stop turned a losing
-  family into a winner.
+  ATR-based trend filters that already manage exits. Only one stop turned a losing family positive
+  (1y `sma200_filter__trail15`: −2.7% → +1.2%).
 
 ## 5. Out-of-sample selection guard (`campaign.py --validate`)
 
@@ -298,16 +302,16 @@ the best in-sample return; score that pick on the untouched 30% tail.
 
 | Span | Family picks beating canonical OOS |
 | --- | ---: |
-| 10y | 6 / 13 |
-| 5y | 4 / 13 |
-| 3y | 4 / 13 |
-| 1y | 3 / 13 |
+| 10y | 6 / 12 |
+| 5y | 4 / 12 |
+| 3y | 4 / 12 |
+| 1y | 3 / 12 |
 
 **Read:** grid-searching parameters inside a family does *not* reliably
-generalise — fewer than half of in-sample family winners survived
+generalise — at most half of in-sample family winners survived
 out-of-sample in any span, and in bear-market spans (5y/3y/1y) the in-sample
 winner usually *lost* to the canonical setting on the tail. The 10y span is
-the exception (6/13) — a strong bull regime flatters everything. This is the
+the exception (6/12) — a strong bull regime flatters everything. This is the
 quantified version of the caveat in `../strategy-report.md` §5: **leaderboards
 from a fixed grid are partly luck; only out-of-sample-surviving picks are
 evidence.** The consistency matrix in §1 (sma100_filter, donchian_100_50
@@ -428,14 +432,18 @@ the honest numbers are the `--validate` pass, not the leaderboard.
 
 ### In-sample full-span leaders (selection-biased — hypotheses only)
 
-| Span | Config | Final AUD | Return | Max DD | Trades | Campaign registry winner |
+| Span | Config | Final AUD | Return | Max DD | Trades | Campaign registry winner (non-custom) |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | 10y | `st_14_4.0` | 1,579,509 | +15,695% | −60.7% | 94 | `supertrend_20_3` 1,303,013 |
 | 5y | `sma_cross_3_100` | 25,363 | +153.6% | −37.6% | 38 | `donchian_100_50` 23,486 |
 | 3y | `macd_17_35_12` | 22,128 | +121.3% | −21.1% | 43 | `trailing_stop_30` 20,154 |
 | 1y | `rsi_21_20` | 11,907 | +19.1% | −10.0% | 3 | `supertrend_10_2` 10,873 |
 
-The grid reaches beyond the frozen 32-strategy registry (`st_14_4.0` is not
+*Registry-winner column = top non-custom pool entry. The 5y pool #1
+overall is `asymmetric_trend_exit` (27,191 AUD) — an OOS-REJECTED custom
+(see Verdicts), a leaderboard fact, not evidence.*
+
+The grid reaches beyond the frozen 37-entry registry (`st_14_4.0` is not
 a campaign strategy). These figures span the full window **including the
 validation tail** — in-sample, never quote as evidence. Note the 1y leader
 is a mean-reversion config with 3 trades: the bear year rewards sitting in
@@ -508,17 +516,19 @@ strawmen.
 
 | Span | Window | Winner | Final AUD | Return | Max DD | Buy & hold | B&H return | B&H max DD |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10y | 2016-12-20 → 2026-12-20 | `asymmetric_trend_exit` † | 710,742 | +7,007% | −64.6% | 655,780 | +6,458% | −82.3% |
-| 5y | 2021-12-20 → 2026-12-20 | `asymmetric_trend_exit` † | 27,191 | +172% | −28.4% | 10,963 | +9.6% | −66.0% |
-| 3y | 2023-12-20 → 2026-12-20 | `asymmetric_trend_exit` † | 19,927 | +99% | −28.4% | 11,162 | +11.6% | −65.3% |
-| 1y | 2025-12-20 → 2026-12-20 | `asymmetric_trend_exit` † | 9,997 | −0% | −13.1% | 5,415 | **−45.9%** | −55.0% |
+| 10y | 2016-12-20 → 2026-12-20 | `asymmetric_trend_exit` † | 710,742 | +7,007% | −64.6% | 647,259 | +6,373% | −82.3% |
+| 5y | 2021-12-20 → 2026-12-20 | `asymmetric_trend_exit` † | 27,191 | +172% | −28.4% | 10,821 | +8.2% | −66.0% |
+| 3y | 2023-12-20 → 2026-12-20 | `asymmetric_trend_exit` † | 19,927 | +99% | −28.4% | 11,017 | +10.2% | −65.3% |
+| 1y | 2025-12-20 → 2026-12-20 | `asymmetric_trend_exit` † | 9,997 | −0% | −13.1% | 5,345 | **−46.5%** | −55.0% |
 
 † **Rejected** by the pre-specified OOS verdict rule (Verdicts below) —
 the best raw invented performer per span did not clear the bar. The two
 KEEP strategies (`momentum_trend_hybrid`, `drawdown_scaled_sizing`) beat
 their baselines OOS in all four spans but trail the campaign winners in
-absolute terms (§1). No invented strategy has yet beaten the §1 winners
-on any span.
+absolute terms (§1). No invented strategy has beaten the non-custom §1
+winners on any span — except `asymmetric_trend_exit` in 5y (27,191 vs
+`donchian_100_50` 23,486), which is OOS-REJECTED and therefore a
+leaderboard fact, not evidence.
 
 ### Verdicts
 
@@ -540,7 +550,12 @@ on any span.
 | `drawdown_scaled_sizing` | 230,563 (+2,206%) | 10,821 (+8%) | 11,795 (+18%) | 6,975 (−30%) | **−55.1%** |
 | `calendar_seasonality` | 167,359 (+1,574%) | 21,967 (+120%) | 13,019 (+30%) | 7,673 (−23%) | −66.8% |
 | `momentum_trend_hybrid` | 124,771 (+1,148%) | 20,917 (+109%) | 14,998 (+50%) | 9,056 (−9%) | −65.7% |
-| *buy & hold (reference)* | *655,780 (+6,458%)* | *10,963 (+10%)* | *11,162 (+12%)* | *5,415 (−46%)* | *−82.3%* |
+| *buy & hold (reference)* | *647,259 (+6,373%)* | *10,821 (+8%)* | *11,017 (+10%)* | *5,345 (−46%)* | *−82.3%* |
+
+*Note: `drawdown_scaled_sizing` is quoted from its own custom run (fetched
+2026-12-20T01:53Z); the campaign #4 registry (11:00Z fetch, same declared
+range) lists 229,604 / 10,776 / 11,746 / 6,946 — registry values govern
+elsewhere in this report.*
 
 ### OOS tail returns (untouched 30% of each span)
 
@@ -653,19 +668,19 @@ Results: `results/walkforward_final.json`.
 
 ### 12.1 The winner across all four spans
 
-`sma100_filter` per-span (campaign #3, frozen model) vs buy & hold — §1
+`sma100_filter` per-span (campaign #4, frozen model) vs buy & hold — §1
 parallel format:
 
 | Span | Window | `sma100_filter` Final AUD | Return | Max DD | Buy & hold | B&H return | B&H max DD |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10y | 2016-12-20 → 2026-12-20 | 1,060,145 | +10,501% | −66.1% | 655,780 | +6,458% | −82.3% |
-| 5y | 2021-12-20 → 2026-12-20 | 22,038 | +120.4% | −38.3% | 10,963 | +9.6% | −66.0% |
-| 3y | 2023-12-20 → 2026-12-20 | 16,955 | +69.6% | −38.3% | 11,162 | +11.6% | −65.3% |
-| 1y | 2025-12-20 → 2026-12-20 | 10,238 | +2.4% | −13.1% | 5,415 | **−45.9%** | −55.0% |
+| 10y | 2016-12-20 → 2026-12-20 | 1,060,145 | +10,501% | −66.1% | 647,259 | +6,373% | −82.3% |
+| 5y | 2021-12-20 → 2026-12-20 | 22,038 | +120.4% | −38.3% | 10,821 | +8.2% | −66.0% |
+| 3y | 2023-12-20 → 2026-12-20 | 16,955 | +69.6% | −38.3% | 11,017 | +10.2% | −65.3% |
+| 1y | 2025-12-20 → 2026-12-20 | 10,238 | +2.4% | −13.1% | 5,345 | **−46.5%** | −55.0% |
 
 Beats buy & hold on final AUD in **all four spans**. The 1y "win" (+2.4% vs
-−45.9%) is capital preservation in a bear span, not alpha. Campaign
-consistency rank **#1 of 31** (mean rank 2.8; per-span ranks 2/3/3/3).
+−46.5%) is capital preservation in a bear span, not alpha. Campaign
+consistency rank **#2 of 37** (mean rank 3.25; per-span ranks 2/4/4/3 — §1 consistency table; #1 is the OOS-REJECTED `asymmetric_trend_exit`).
 
 ### 12.2 Walk-forward selection test (36 windows)
 
@@ -674,7 +689,7 @@ consistency rank **#1 of 31** (mean rank 2.8; per-span ranks 2/3/3/3).
 | WF risk-adjusted meta | 162,576 | +1,526% | −50.6% | 8 switches; picks sma100×10, st×18, macd×8 |
 | Static best (`st_20_4.0` held) | 153,501 | +1,435% | −55.1% | no selection skill |
 | WF naive meta | 135,381 | +1,254% | −52.3% | picks by training return |
-| Oracle (hindsight bound) | 2,332,917 | +23,229% | −38.2% | not achievable live |
+| Oracle (hindsight bound) | 2,332,917 | +23,229% | −43.9% | not achievable live |
 | Buy & hold | 50,289 | +403% | −79.8% | |
 | Cash | 10,000 | 0% | 0% | |
 
@@ -687,7 +702,7 @@ not the candidate pool.
 
 | Candidate | Strict 10y-tail RA | Sweep mean rank (of 226) | WF riskadj picks | WF static return | Cross-span character |
 | --- | ---: | ---: | ---: | ---: | --- |
-| `sma100_filter` | **50.4** | **15.5** | 10/36 | +838% | top-30 every span; campaign rank #1 |
+| `sma100_filter` | **50.4** | **15.5** | 10/36 | +838% | top-30 every span; campaign rank #2 of 37 |
 | `macd_17_21_12` | 42.0 | 70.5 | 8/36 | +593% | dominated (5y sweep rank 156) |
 | `st_20_4.0` | 31.1 | 28.5 | **18/36** | **+1,435%** | 10y sweep rank 2 but **5y rank 58** |
 
