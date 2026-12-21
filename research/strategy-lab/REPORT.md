@@ -2628,3 +2628,22 @@ re-validation) stays pending, gated until the 2026-12-22 bar completes
   note, and the cycle-3 ledger item updated so the 2026-12-22 refresh
   tick runs both fetches.
 - **Research only — not financial advice.**
+
+### 2026-12-21 23:58 AEDT — cycle-3 item-2 gate rechecked (still not met); 12-20 feed close recovered
+
+- No campaign run this tick; `results/campaign.json` unchanged (campaign
+  #4, 37-entry pool) — the §1/§2/TLDR tables remain the true rankings.
+- Read-only daily-feed probe (~12:53 UTC): the 2026-12-20 close has
+  **recovered** on the live feed (71,785.67; was `None` at the 15:01
+  check). The one-day 12-20 gap recorded as a risk for the 2026-12-22
+  fetch will NOT occur; instead the fetch will replace the frozen
+  dataset's 12-20 mid-day snapshot (71,709.30) with the completed bar
+  (71,785.67) — record that revision explicitly at fetch time. The
+  2026-12-21 bar is still in progress (69,556.89; completes 2026-12-22
+  00:00 UTC = 11:00 AEDT), so the gate remains NOT met and the refresh
+  stays deferred per the same-day rule; ledger gate_check updated.
+- Recovered and committed (`1c2da85`) the 23:34 session's
+  complete-but-uncommitted REPORT.md edits (live-section dashboard
+  mentions removed; intraday-fetch log entry). Claims verified before
+  landing: `data/btc-aud-15m.json` holds 5,707 bars as logged.
+- **Research only — not financial advice.**
