@@ -1824,3 +1824,27 @@ absent, record the one-day gap explicitly per the span-coverage rule.
 - **State:** item 2 remains pending; campaign #4 tables unchanged;
   winner `sma100_filter` stands (no evidence touched).
 - **Research only — not financial advice.**
+
+### 2026-12-21 11:30 AEDT — Tick: verification + consistency note (combo auto-discovery); no simulation (gate not met)
+
+- **Trigger:** scheduled tick, 15 min after the 11:15 gate-check tick.
+- **Prior-state verification:** working tree clean; HEAD = origin/main =
+  `d785e67` (0 unpushed); history.jsonl unchanged (5 runs, last =
+  campaign #4, 37 strategies, 2026-12-20 22:01 AEDT) — the 11:15
+  deferral left no simulation artefacts. Cycle-3 item-2 gate still NOT
+  met (earliest useful fetch 2026-12-22 AEDT); no refresh, no campaign
+  run this tick.
+- **Consistency finding:** `custom/combo_filter_x_ddscaling.py`
+  (cycle-2 item 5, verdict REJECT) has sat in `custom/` since 03:32
+  AEDT with a valid `build()` (py_compile OK); campaign.py auto-
+  discovers custom/ modules, so the next campaign run (gated to
+  2026-12-22) will grow the ranking pool 37 -> 38. Precedent: campaign
+  #4 kept the OOS-REJECT `asymmetric_trend_exit` in the pool ("a
+  leaderboard fact, not evidence"). Recorded in the ledger's item-2
+  gate_check: keep combo in the pool on the same basis, flag it as a
+  leaderboard fact in the report tables, record the pool size.
+  Item-2's core comparison (pre-specified FINAL pool strict-tail RAs)
+  is unaffected.
+- **State:** item 2 remains pending; campaign #4 tables unchanged;
+  winner `sma100_filter` stands (no evidence touched).
+- **Research only — not financial advice.**
