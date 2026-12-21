@@ -63,16 +63,6 @@ unmarked.
 | 9 | `vol_target_20` | 10 years | 🟢 ▲ 398,749 | 🟢 ▲ +3,887% | −75.0% | 782 |
 | 10 | `sma_cross_20_60` | 10 years | 🟢 ▲ 362,357 | 🟢 ▲ +3,524% | −67.2% | 70 |
 
-**The filterable version — retired (owner ruling 2026-12-21):**
-[`results/dashboard.html`](results/dashboard.html) used to carry these
-rankings with window/family/name filters, sortable columns, status
-lozenges and a **Pre-tax | After tax** toggle. The owner ruled it
-unusable on GitHub — GitHub serves HTML artefacts as raw text, so the
-filtering never runs there — and directed that it not be created any
-more. The committed file is frozen history; `make_dashboard.py` is
-retired. The after-tax figures remain canonical in §13 and
-`results/campaign_tax.json`.
-
 Buy & hold's other ranks: #19 of 37 over 5 years, #24 over 3 years, #33
 over 1 year — it only reaches an overall top 10 through the 10-year window.
 
@@ -328,9 +318,7 @@ in §11) plus buy & hold**, ranked together by final AUD (owner
 instruction 2026-12-20; the customs entered the pool when campaign #4
 auto-discovered `custom/`, 2026-12-20 22:01 AEDT). Buy & hold makes the
 10y top 10 at #7; in the 5y/3y/1y tables it sits outside the top 10
-(#19/#24/#33) and is shown as a reference row. Recomputed from `results/campaign.json`. The interactive filterable
-version (`results/dashboard.html`) is **retired** per the 2026-12-21 owner
-ruling — GitHub does not render HTML artefacts (see TLDR). The 180
+(#19/#24/#33) and is shown as a reference row. Recomputed from `results/campaign.json`. The 180
 stop-overlay configs per span (`base__fixed/trail`) are a separate
 experiment, ranked in §4: most reproduce their base strategy exactly
 (non-binding stops), and binding stops usually cut returns
@@ -985,13 +973,6 @@ onto the pre-tax one.
 - Files: `tax_engine.py` (overlay) · `tax_campaign.py` (runner — never
   touches `campaign.json`) · `results/campaign_tax.json` (all 148 taxed
   runs, machine-readable).
-- **Browsable view — retired (owner ruling 2026-12-21):** the owner
-  ruled `results/dashboard.html` (the Pre-tax | After tax toggle added
-  2026-12-21, commit `60338f1`) unusable on GitHub — GitHub serves HTML
-  artefacts as raw text, so the filters and toggle never run there. It
-  will not be created any more; the committed file is frozen history and
-  `make_dashboard.py` is retired. The after-tax figures remain canonical
-  in this section and in `results/campaign_tax.json`.
 
 ---
 
@@ -2622,4 +2603,28 @@ re-validation) stays pending, gated until the 2026-12-22 bar completes
   resolved against promotion. **No winner switch — `sma100_filter` stands.**
   No campaign/tax/dashboard change (dataset unchanged; dashboard retired
   per owner ruling 22:54). Status board + §16.1/§16.5 + ledger updated.
+- **Research only — not financial advice.**
+
+### 2026-12-21 23:34 AEDT — Live-section dashboard mentions removed; 15-min intraday fetch added to the refresh workflow (refs #1)
+
+- **Owner correction:** the retired-dashboard notice in the TLDR still
+  named `results/dashboard.html`; the owner directed its removal ("the
+  HTML report doesn't exist anymore"). The TLDR paragraph, the §2
+  retired-version clause and the §13 browsable bullet are removed — the
+  live report no longer references the dashboard anywhere. Historical
+  experiment-log entries keep their mentions (append-only history). The
+  committed `results/dashboard.html` and `make_dashboard.py` remain in
+  the repo as frozen files.
+- **Owner instruction:** dataset refreshes now also fetch 15-minute
+  intraday BTC-AUD data. New `research/strategy-lab/fetch_intraday.py`
+  (Yahoo chart API, interval=15m, range=60d — Yahoo's maximum for 15m
+  bars; query1→query2 host fallback) merges into
+  `research/strategy-lab/data/btc-aud-15m.json` (UTC ISO timestamps,
+  dedupe-by-timestamp, newest fetch wins). Deep 15-min history is not
+  retrievable from the feed, so intraday depth accumulates forward from
+  2026-12-21. First fetch run 2026-12-21 23:32 AEDT: 5,707 bars,
+  2026-10-23T00:00Z → 2026-12-21T12:32Z (trailing bar in progress).
+- AGENTS.md quick-reference + workflow step 1, the skill's data-refresh
+  note, and the cycle-3 ledger item updated so the 2026-12-22 refresh
+  tick runs both fetches.
 - **Research only — not financial advice.**
