@@ -1271,10 +1271,78 @@ validation — select the weak-weekday set on the 10y in-sample head only
 (first 70%), re-test on the untouched 30% tail, and promote only if the
 same weekdays qualify and the tail-RA lead holds.
 
-### 16.2 Items 2–4 (pending)
+### 16.2 Item 2 — volatility-regime sizing (2026-12-21; verdict: all three variants REJECT)
 
-`vol_regime_sizing`, `reentry_recovery`, `weekly_confirmation` —
-pre-specified in the ledger; one item per tick in queue order.
+**Hypothesis (pre-specified).** Volatility-regime position sizing (not DD
+distance, not constant vol-target) captures crash protection
+`sma100_filter` lacks: (a) `vol_bucket3` — 3-bucket 60d realized-vol
+percentile exposure {<33rd: 1.0, 33rd–67th: 0.75, >67th: 0.5}; (b)
+`invvol_clip` — continuous inverse-vol scaling `clip(rv252/rv60, 0.25,
+1.0)` (floor avoids the zero-exposure churn that fee-dragged combo #6);
+(c) `volofvol_gate` — exposure ×0.5 when the 20d vol-of-vol percentile
+> 67th. Signals unchanged (overlays scale the weight only, never force
+exits); all percentile/vol formulas fixed in the script docstring before
+the run. Falsifier: REJECT unless ≥3/4 strict-tail OOS RA wins vs
+`sma100_filter` AND 10y maxDD improves; pre-specified trade-count guard:
+>20% more 10y trades than the baseline (116) = automatic fail (combo #6
+lesson).
+
+**Results (frozen model; campaign-#4 dataset, 3,653 bars; parallel
+format to §16.1).**
+
+| Span | Strategy | Final AUD | Return | Max DD | Trades | Fees (AUD) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 10y | sma100_filter (baseline) | 1,060,144.59 | +10,501.5% | −66.1% | 116 | 255,575 |
+| 10y | vol_bucket3 | 596,671.90 | +5,866.7% | −49.2% | 895 | 157,499 |
+| 10y | invvol_clip | 877,095.20 | +8,671.0% | −60.8% | 846 | 229,440 |
+| 10y | volofvol_gate | 906,999.97 | +8,970.0% | −58.9% | 503 | 283,429 |
+| 5y | sma100_filter | 22,038.35 | +120.4% | −38.3% | 60 | 4,631 |
+| 5y | vol_bucket3 | 22,407.21 | +124.1% | −33.9% | 204 | 4,878 |
+| 5y | invvol_clip | 20,816.65 | +108.2% | −35.3% | 406 | 4,585 |
+| 5y | volofvol_gate | 17,297.48 | +73.0% | −35.5% | 190 | 4,551 |
+| 3y | sma100_filter | 16,954.86 | +69.5% | −38.3% | 38 | 2,848 |
+| 3y | vol_bucket3 | 17,310.10 | +73.1% | −33.9% | 155 | 3,053 |
+| 3y | invvol_clip | 16,758.85 | +67.6% | −34.4% | 270 | 2,897 |
+| 3y | volofvol_gate | 14,539.91 | +45.4% | −34.9% | 139 | 3,022 |
+| 1y | sma100_filter | 10,237.68 | +2.4% | −13.1% | 6 | 291 |
+| 1y | vol_bucket3 | 10,237.68 | +2.4% | −13.1% | 6 | 291 |
+| 1y | invvol_clip | 10,231.59 | +2.3% | −13.2% | 12 | 304 |
+| 1y | volofvol_gate | 10,325.07 | +3.2% | −11.5% | 34 | 353 |
+
+Strict 10y tail (split 2023-12-21; B&H +11.6%): baseline RA 51.00
+(+70.1%); vol_bucket3 RA **56.75** (+73.7%, the only strict-tail win of
+the item); invvol_clip 50.83 (−0.17); volofvol_gate 28.44 (−22.56).
+Wiring check: the baseline row reproduces cycle-2 item-2 window-100 to
+the cent.
+
+**Verdicts (pre-specified conjunction + trade guard).**
+
+- Trade-count guard fails **all three** (limit 139 = 1.2 × 116): 895 /
+  846 / 503 trades on the 10y span. Fractional sizing forces
+  daily-rebalance churn the binary base signal never incurs — the combo
+  #6 lesson repeating under a different overlay. Automatic fail.
+- `vol_bucket3`: also fails the ≥3/4 rule (1/4 — the strict 10y tail
+  win; 5y/3y/1y tails are exact ties, the bucket gate never binds in
+  those windows). maxDD clause holds (−49.2% vs −66.1%) but upside
+  give-up is 463,473 AUD (10y final 596,672 vs 1,060,145). **REJECT.**
+- `invvol_clip`: 0/4 (strict tail −0.17; all tails marginally worse).
+  **REJECT.**
+- `volofvol_gate`: 3/4 OOS RA wins mechanically, but all three are
+  capital preservation on bear tails (negative RAs both sides) and it
+  loses the only strict alpha test badly (RA 28.44 vs 51.00; 5y full
+  +73.0% vs +120.4%). **REJECT** (guard + strict tail).
+
+**The hypothesis's maxDD clause holds on all three** (−49.2 / −60.8 /
+−58.9% vs −66.1%) — vol-regime sizing does buy shallower drawdowns —
+but the falsifier is a conjunction and the churn/fee cost outweighs the
+benefit under the frozen model. Selection-bias note: 3 of ~10 cycle-4
+variants run on the same data this item; no variant was re-tuned.
+**No winner switch.** `sma100_filter` stands.
+
+### 16.3 Items 3–4 (pending)
+
+`reentry_recovery`, `weekly_confirmation` — pre-specified in the
+ledger; one item per tick in queue order.
 
 ---
 
@@ -2014,4 +2082,34 @@ pre-specified in the ledger; one item per tick in queue order.
 - **State:** cycle-4 items 2–4 pending (`vol_regime_sizing`,
   `reentry_recovery`, `weekly_confirmation`); cycle-3 item-2 gate still
   not met (earliest useful fetch 2026-12-22 AEDT).
+- **Research only — not financial advice.**
+
+### 2026-12-21 20:15 AEDT — Tick: cycle-4 item 2 evaluated (vol-regime sizing); all three variants REJECT
+
+- **Trigger:** scheduled tick. First queued cycle-4 item after
+  `weekday_bar_shape`: `vol_regime_sizing`.
+- **Run:** `cycle4_vol_regime_sizing.py` on the campaign-#4 dataset
+  (3,653 bars, fetched 2026-12-20 22:00 AEDT — cycle-4 data_policy pin;
+  cycle-3 item-2 gate still not met, no refresh this tick). Wiring
+  check: baseline row reproduces cycle-2 item-2 window-100 exactly.
+- **Results:** `results/cycle4/vol_regime_sizing.json`. All three
+  pre-specified variants **REJECT**: the trade-count guard (>20% more
+  10y trades than the baseline's 116 = automatic fail) fails all three
+  (895 / 846 / 503 trades — fractional-sizing rebalance churn, the combo
+  #6 lesson repeating). Falsifier conjunction also fails independently:
+  vol_bucket3 1/4 OOS RA wins (strict 10y tail RA 56.75, +5.75 — the
+  item's only strict-tail win — but 5y/3y/1y tails exact ties);
+  invvol_clip 0/4; volofvol_gate 3/4 but all bear-tail capital
+  preservation while losing the strict tail badly (RA 28.44 vs 51.00).
+  The hypothesis's maxDD clause holds on all three (10y maxDD −49.2 /
+  −60.8 / −58.9% vs −66.1%) but the churn/fee cost outweighs it under
+  the frozen model.
+- **Report:** new §16.2 with the full per-span table in §1 parallel
+  format; ledger item marked done (`reject`). No winner switch;
+  `sma100_filter` stands.
+- **Table freshness:** `results/campaign.json` unchanged (no campaign
+  run this tick); §1/§2/TLDR tables remain as verified at 16:30.
+- **State:** cycle-4 items 3–4 pending (`reentry_recovery`,
+  `weekly_confirmation`); cycle-3 item-2 gate still not met (earliest
+  useful fetch 2026-12-22 AEDT).
 - **Research only — not financial advice.**

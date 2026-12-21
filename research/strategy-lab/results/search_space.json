@@ -810,11 +810,18 @@
         },
         {
           "id": "vol_regime_sizing",
-          "status": "pending",
+          "status": "done",
           "hypothesis": "Position sizing by volatility regime (not DD distance, not constant vol-target) captures crash protection sma100_filter lacks. Variants: (a) 3-bucket 60d realized-vol percentile exposure {<33rd: 1.0, 33rd-67th: 0.75, >67th: 0.5}; (b) continuous inverse-vol scaling capped to [0.25, 1.0] (floor avoids the zero-exposure churn that fee-dragged combo #6); (c) vol-of-vol gate (exposure x0.5 when 20d vol-of-vol percentile > 67th). Expected: shallower 10y maxDD with bounded upside give-up.",
           "design": "Sizing overlays on sma100_filter entries/exits (signals unchanged). No forced exits at low exposure (combo #6 lesson: zero-size states caused 1,985-trade churn). Trade-count guard: >20% more trades than sma100_filter = automatic fail (fee drag).",
           "falsifier": "REJECT unless >=3/4 strict-tail OOS RA wins vs sma100_filter AND 10y maxDD improves vs sma100_filter (the hypothesis's target metric). Record upside give-up (10y final AUD).",
-          "verdict": null
+          "verdict": "reject",
+          "result": {
+            "verdict": "reject",
+            "evaluated_at": "2026-12-21T20:12:00+11:00",
+            "results_file": "results/cycle4/vol_regime_sizing.json",
+            "oos_risk_adjusted_wins_vs_baseline": "1/4 (vol_bucket3); 0/4 (invvol_clip); 3/4 (volofvol_gate - all bear-tail preservation)",
+            "summary": "All three pre-specified variants REJECT on the campaign-#4 dataset (3,653 bars; wiring check vs cycle-2 item-2 window-100 exact). The pre-specified trade-count guard (>20% more 10y trades than sma100_filter's 116 = automatic fail, the combo #6 churn lesson) fails ALL THREE: vol_bucket3 895 trades, invvol_clip 846, volofvol_gate 503 - fractional sizing forces daily-rebalance churn the base binary signal never incurs. The falsifier conjunction fails independently too: vol_bucket3 1/4 OOS RA wins (strict 10y tail RA 56.75, +5.75 - the only strict-tail win of the three - but 5y/3y/1y tails exact ties: the bucket gate never binds inside those windows); invvol_clip 0/4 (strict tail 50.83, -0.17); volofvol_gate 3/4 but all three wins are capital preservation on bear tails (negative RAs both sides) while it LOSES the only strict alpha test badly (strict 10y tail RA 28.44 vs 51.00, delta -22.56; 5y full +73.0% vs +120.4%). The hypothesis's maxDD clause HOLDS on all three (10y maxDD -49.2 / -60.8 / -58.9% vs baseline -66.1%) but the rule is a conjunction and the upside give-up is large (10y final 596,672 / 877,095 / 907,000 (906,999.97 exact) vs baseline 1,060,145 AUD). Vol-regime sizing buys shallower drawdowns at a churn/fee cost that outweighs the benefit under the frozen model. No winner switch; sma100_filter stands."
+          }
         },
         {
           "id": "reentry_recovery",
