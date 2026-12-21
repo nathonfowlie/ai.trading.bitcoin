@@ -750,11 +750,63 @@
       "items": [
         {
           "id": "weekday_bar_shape",
-          "status": "pending",
+          "status": "done",
           "hypothesis": "H4a: day-of-week gating (skip entries on historically weak weekdays) improves strict-tail RA vs ungated sma100_filter. H4b: daily-bar-shape filters (require close-location-value >= 0.5 on the entry bar; skip entries after |overnight gap| > 2%) reduce chop entries and improve strict-tail RA vs ungated sma100_filter.",
           "design": "Descriptive first: mean daily return by weekday on the frozen dataset, all 4 spans, reported with a multiplicity caveat. H4a gate rule (pre-specified, no grid): skip entries on weekday W only if W's mean return is negative in >=3/4 spans; if no weekday qualifies, H4a is a recorded null result (no gate). H4b: two pre-specified single-threshold filters on sma100_filter entries (CLV >= 0.5; skip |gap| > 2%), no tuning.",
           "falsifier": "Variant REJECT unless it wins >=3/4 strict-tail OOS RA comparisons vs sma100_filter on the same dataset. Single-span wins are leaderboard facts, not evidence. Record trade counts + fee drag.",
-          "verdict": null
+          "verdict": "keep_flagged",
+          "result": {
+            "verdict": "keep_flagged",
+            "evaluated_at": "2026-12-21T19:40:00+11:00",
+            "results_file": "results/cycle4/weekday_bar_shape.json",
+            "oos_risk_adjusted_wins_vs_baseline": "3/4 (h4a_weekday_gate); 0/4 (h4b_gap2pct_proxy)",
+            "summary": "Pre-specified falsifier applied on the campaign-#4 dataset (3,653 bars, fetched 2026-12-20 22:00 AEDT; wiring check vs cycle-2 item-2 window-100 exact). H4a descriptive screen: weak weekdays (negative mean daily return in >=3/4 spans) = Tue, Thu, Fri, Sat. h4a_weekday_gate (deferred-entry gate on those weekdays) KEEPS by the mechanical >=3/4 rule: strict 10y-tail RA 61.32 vs baseline 51.00 (+10.32; tail +80.5% vs +70.1% at slightly lower exposure), 10y full +11,458% vs +10,501%, maxDD -62.6% vs -66.1%, trades 88 vs 116, fees 204,853 vs 255,575 AUD. FLAGGED, NOT EVIDENCE: (a) the weak-weekday set was selected on FULL-SAMPLE descriptives whose spans all include the tested OOS tails - in-sample selection, not clean OOS; (b) 2 of the 3 wins are bear-tail capital preservation (5y/3y tail RAs negative on both sides; 3y delta 0.47 = noise) - only the strict 10y tail is an alpha test; (c) the 1y tail is an exact tie (gate did not bind); (d) weekday means are statistically weak: on the full 10y sample only Thu is negative (-0.118%/d, t=-0.63) and no selected weak weekday is significant (Tue t=0.64, Fri t=0.99, Sat t=1.61); the screen's weak set is driven by recent-window signs (5y/3y/1y are subsets of the 10y span); (e) 1 of 3 computable variants this item, ~10 cycle-4 variants overall on the same data. h4b_gap2pct_proxy (close-to-close |ret|>2% entry skip; PROXY - the frozen dataset has no opens) REJECTS 0/4 (strict-tail RA 46.97, delta -4.03; 1y full -4.8% vs +2.4%). CLV>=0.5 NOT COMPUTABLE (no high/low in the frozen dataset - recorded, not faked). No winner switch: sma100_filter stands; h4a_weekday_gate flagged for owner decision per cycle-4 criterion 4. Pre-specified follow-up (not run this tick): clean head/tail validation - select weak weekdays on the 10y in-sample head only (first 70%), re-test on the untouched 30% tail.",
+            "weekday_mean_se_table_10y": {
+              "Mon": {
+                "mean_pct_per_day": 0.4222,
+                "se_pct_per_day": 0.1704,
+                "t_stat": 2.48,
+                "n": 521
+              },
+              "Tue": {
+                "mean_pct_per_day": 0.0945,
+                "se_pct_per_day": 0.1479,
+                "t_stat": 0.64,
+                "n": 521
+              },
+              "Wed": {
+                "mean_pct_per_day": 0.3734,
+                "se_pct_per_day": 0.1581,
+                "t_stat": 2.36,
+                "n": 522
+              },
+              "Thu": {
+                "mean_pct_per_day": -0.1181,
+                "se_pct_per_day": 0.1863,
+                "t_stat": -0.63,
+                "n": 522
+              },
+              "Fri": {
+                "mean_pct_per_day": 0.1525,
+                "se_pct_per_day": 0.1543,
+                "t_stat": 0.99,
+                "n": 522
+              },
+              "Sat": {
+                "mean_pct_per_day": 0.1799,
+                "se_pct_per_day": 0.1117,
+                "t_stat": 1.61,
+                "n": 522
+              },
+              "Sun": {
+                "mean_pct_per_day": 0.1174,
+                "se_pct_per_day": 0.1169,
+                "t_stat": 1.0,
+                "n": 522
+              }
+            },
+            "followup_prespecified": "clean head/tail weekday selection: weak-weekday set from the 10y span's first 70% only, then evaluate on the untouched 30% tail vs sma100_filter; promote only if the same weekdays qualify AND the tail RA lead holds"
+          }
         },
         {
           "id": "vol_regime_sizing",

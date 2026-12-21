@@ -1179,6 +1179,105 @@ absent, record the one-day gap explicitly per the span-coverage rule.
 
 ---
 
+## 16. Cycle 4 — in-scope unexplored territory (started 2026-12-21)
+
+Cycle 4 seeded 2026-12-21 18:59 AEDT on user direction ("comprehensively
+cover the in-scope unexplored territory"): day-of-week / daily-bar-shape
+signals, volatility-regime sizing, re-entry/recovery rules, weekly
+confirmation. All items are pre-specified in the ledger (hypothesis,
+design, falsifier fixed before any run); evaluation is pinned to the
+campaign-#4 dataset (3,653 bars, fetched 2026-12-20 22:00 AEDT) with
+`sma100_filter` as baseline and the frozen model. Time-of-day effects
+are not testable under the frozen daily-bar close-fill model (recorded
+out of scope at seeding). Multiple comparisons: ~10 pre-specified
+variants against the same winner on the same data — the ≥3/4 OOS rule
+is the guard; selection bias is stated per item.
+
+### 16.1 Item 1 — weekday gate + daily-bar-shape filters (2026-12-21; verdict: h4a KEEP-FLAGGED, h4b REJECT, CLV not computable)
+
+**Hypotheses (pre-specified).** H4a: skipping entries on historically
+weak weekdays improves strict-tail RA vs ungated `sma100_filter`; gate
+rule fixed before the run — skip weekday W only if its mean daily return
+is negative in ≥3/4 spans (no grid, no tuning; no qualifying weekday →
+recorded null). H4b: daily-bar-shape filters on entry bars (require CLV
+≥ 0.5; skip entries after |overnight gap| > 2%), single pre-specified
+thresholds.
+
+**Data constraints (recorded before the run).** The frozen dataset
+carries days + closes only (no OHLC): CLV is **not computable** —
+recorded, not faked; the true overnight gap is not computable — the gap
+filter is evaluated as a close-to-close |daily return| > 2% entry skip
+and labelled a **proxy** (deviation forced by the frozen data; the
+frozen model itself is unchanged).
+
+**H4a descriptive screen (full sample; multiplicity caveat).** Mean
+daily close-to-close return by weekday (10y span): Mon +0.422%, Tue
++0.094%, Wed +0.373%, Thu −0.118%, Fri +0.152%, Sat +0.180%, Sun
++0.117%. Weak weekdays (negative mean in ≥3/4 spans): **Tue, Thu, Fri,
+Sat** — driven by recent-window signs (5y/3y/1y are subsets of the 10y
+span); on the full 10y sample only Thu is negative and no selected
+weekday is statistically significant (Tue t=0.64, Thu t=−0.63, Fri
+t=0.99, Sat t=1.61; Mon/Wed are significantly positive). Gate semantics:
+deferred entry (while flat, enter on the first signal-on AND gate-pass
+day; gates never force exits).
+
+**Results (frozen model; all four spans + strict 10y tail; parallel
+format to the §1 tables).**
+
+| Span | Strategy | Final AUD | Return | Max DD | Trades | Fees (AUD) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 10y | sma100_filter (baseline) | 1,060,144.59 | +10,501.5% | −66.1% | 116 | 255,575 |
+| 10y | h4a_weekday_gate | 1,155,845.06 | +11,458.5% | −62.6% | 88 | 204,853 |
+| 10y | h4b_gap2pct_proxy | 864,317.90 | +8,543.2% | −63.8% | 96 | 185,755 |
+| 5y | sma100_filter | 22,038.35 | +120.4% | −38.3% | 60 | 4,631 |
+| 5y | h4a_weekday_gate | 21,589.02 | +115.9% | −38.3% | 44 | 3,252 |
+| 5y | h4b_gap2pct_proxy | 23,036.64 | +130.4% | −34.1% | 46 | 4,228 |
+| 3y | sma100_filter | 16,954.86 | +69.5% | −38.3% | 38 | 2,848 |
+| 3y | h4a_weekday_gate | 17,987.93 | +79.9% | −38.3% | 30 | 2,242 |
+| 3y | h4b_gap2pct_proxy | 16,348.37 | +63.5% | −34.1% | 32 | 2,553 |
+| 1y | sma100_filter | 10,237.68 | +2.4% | −13.1% | 6 | 291 |
+| 1y | h4a_weekday_gate | 10,284.81 | +2.9% | −13.1% | 4 | 194 |
+| 1y | h4b_gap2pct_proxy | 9,522.71 | −4.8% | −13.1% | 4 | 193 |
+
+Strict 10y tail (split 2023-12-21; the program's only strict alpha test,
+B&H +11.6%): baseline RA 51.00 (+70.1%, DD −38.3%, exposure 54.3%);
+h4a RA **61.32** (+80.5%, DD −38.3%, exposure 52.9%); h4b RA 46.97
+(+64.0%). Wiring check: the baseline row reproduces cycle-2 item-2
+window-100 to the cent.
+
+**OOS verdicts (pre-specified falsifier: ≥3/4 non-vacuous tail-RA wins
+vs baseline).**
+
+- `h4a_weekday_gate`: **3/4 → KEEP by the rule; FLAGGED, not evidence.**
+  Wins: the strict 10y tail (the only strict alpha test); 5y tail
+  (−14.15 vs −23.48) and 3y tail (−3.72 vs −4.19) — both capital
+  preservation on bear tails (negative on both sides; 3y delta 0.47 is
+  noise). 1y tail: exact tie (−6.94 vs −6.94; gate did not bind).
+  Caveats: (a) the weak-weekday set was selected on full-sample
+  descriptives — all four spans include the tested tails — so the wins
+  are not clean OOS with respect to gate selection; (b) 2 of 3 wins are
+  bear-tail capital preservation; (c) the weekday means are
+  statistically weak (above); (d) multiplicity — 1 of 3 computable
+  variants this item, ~10 cycle-4 variants overall on the same data.
+- `h4b_gap2pct_proxy`: **0/4 → REJECT.** Strict-tail RA 46.97
+  (Δ −4.03); 1y full span −4.8% vs +2.4%; skipping high-volatility
+  entries removes good entries along with bad.
+- CLV ≥ 0.5: **not computable** on the frozen dataset (no high/low).
+
+**No winner switch.** `sma100_filter` remains the FINAL winner. Per
+cycle-4 completion criterion 4, `h4a_weekday_gate` is flagged for owner
+decision. Pre-specified follow-up (not run this tick): clean head/tail
+validation — select the weak-weekday set on the 10y in-sample head only
+(first 70%), re-test on the untouched 30% tail, and promote only if the
+same weekdays qualify and the tail-RA lead holds.
+
+### 16.2 Items 2–4 (pending)
+
+`vol_regime_sizing`, `reentry_recovery`, `weekly_confirmation` —
+pre-specified in the ledger; one item per tick in queue order.
+
+---
+
 ## Experiment log (append-only)
 
 ### 2026-12-20 — Campaign #1 (initial baseline)
@@ -1887,4 +1986,32 @@ absent, record the one-day gap explicitly per the span-coverage rule.
   AEDT with the recorded action (check the 12-20 bar after fetching;
   record the one-day gap explicitly per the span-coverage rule). Winner
   `sma100_filter` stands.
+- **Research only — not financial advice.**
+
+### 2026-12-21 19:40 AEDT — Tick: cycle-4 item 1 evaluated (weekday gate + bar-shape filters); h4a KEEP-FLAGGED, h4b REJECT
+
+- **Trigger:** scheduled tick. Cycle-4 seeded 18:59 AEDT (commit
+  `209f255`); this tick took the first queued item `weekday_bar_shape`.
+- **Run:** `cycle4_weekday_bar_shape.py` on the campaign-#4 dataset
+  (3,653 bars, fetched 2026-12-20 22:00 AEDT — cycle-4 data_policy pin;
+  cycle-3 item-2 gate still not met, no refresh this tick). Wiring
+  check: baseline row reproduces cycle-2 item-2 window-100 exactly.
+- **Results:** `results/cycle4/weekday_bar_shape.json`. Pre-specified
+  H4a screen: weak weekdays = Tue/Thu/Fri/Sat (full-sample descriptives;
+  no weekday statistically significant). `h4a_weekday_gate` 3/4 OOS RA
+  wins → **KEEP by the rule, flagged not evidence** (in-sample weekday
+  selection — all spans include the tested tails; 2 of 3 wins are
+  bear-tail capital preservation; 1y tail an exact tie; multiplicity).
+  `h4b_gap2pct_proxy` (close-to-close proxy — frozen data has no opens)
+  0/4 → **REJECT**. CLV ≥ 0.5 **not computable** (no high/low in the
+  frozen dataset — recorded, not faked).
+- **Report:** new §16 (cycle 4) with the full per-span table in §1
+  parallel format; ledger item marked done (`keep_flagged`) with a
+  pre-specified clean head/tail follow-up. No winner switch;
+  `sma100_filter` stands; `h4a_weekday_gate` flagged for owner decision.
+- **Table freshness:** `results/campaign.json` unchanged (mtime
+  2026-12-20 22:01); §1/§2/TLDR tables remain as verified at 16:30.
+- **State:** cycle-4 items 2–4 pending (`vol_regime_sizing`,
+  `reentry_recovery`, `weekly_confirmation`); cycle-3 item-2 gate still
+  not met (earliest useful fetch 2026-12-22 AEDT).
 - **Research only — not financial advice.**
