@@ -1848,3 +1848,25 @@ absent, record the one-day gap explicitly per the span-coverage rule.
 - **State:** item 2 remains pending; campaign #4 tables unchanged;
   winner `sma100_filter` stands (no evidence touched).
 - **Research only — not financial advice.**
+
+### 2026-12-21 15:00 AEDT — Tick: gate re-check + table-freshness verification; no simulation (gate not met)
+
+- **Trigger:** scheduled tick. Cycle-3 item 2 gate still NOT met
+  (earliest useful fetch 2026-12-22 AEDT); no refresh, no campaign run.
+- **Read-only feed re-probe (04:01 UTC / 15:01 AEDT):** the 2026-12-20
+  row STILL has `close=None` (~17 h after the frozen snapshot — the
+  11:15 finding is not a transient feed artefact); the 2026-12-21 bar
+  is in progress (70,306.03 at 14:59 AEDT). The 2026-12-22 fetch will
+  almost certainly carry the one-day 12-20 gap; the recorded action
+  (check the bar after fetching, record the gap explicitly per the
+  span-coverage rule) stands.
+- **Table-freshness verification (AGENTS.md rule 12):** recomputed the
+  true rankings from `results/campaign.json` (37-entry pool): TLDR
+  top-10, §1 headline + consistency table (`asymmetric_trend_exit`
+  2.75 / `sma100_filter` 3.25 / `donchian_100_50` 4.50 /
+  `supertrend_20_3` 5.75 / `donchian_55_20` 7.50) and all four §2
+  per-span top-10 tables match the recomputed rankings exactly — no
+  edits needed.
+- **State:** item 2 remains pending; winner `sma100_filter` stands (no
+  evidence touched).
+- **Research only — not financial advice.**
