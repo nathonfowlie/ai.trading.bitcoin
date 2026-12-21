@@ -17,13 +17,16 @@
 > sweep (§10), invented strategies (§11), after-tax overlay (§13),
 > robustness battery (§14), WF-lens diagnostic (§15.1).
 > **Data gate:** cycle-3 item 2 (refresh + re-validation) ⚪ pending —
-> earliest useful fetch **2026-12-22 AEDT** (§15.2). **Pool:** 37 entries ·
+> rechecked 2026-12-22 01:50 AEDT: the 2026-12-21 daily bar is still in
+> progress (completes 2026-12-22 11:00 AEDT); earliest useful fetch
+> **2026-12-22 11:00 AEDT** (§15.2). **Pool:** 37 entries ·
 > data 2016-12-20 .. 2026-12-20, 3,653 daily BTC-AUD bars (fetched
 > 2026-12-20 22:00 AEDT).
-> **Last updated:** 2026-12-21 23:05 AEDT — cycle-4 item-1 follow-up
-> (§16.1): clean head/tail weekday validation → **NOT PROMOTED**;
-> owner-decision flag closed. No campaign/tax/dashboard change (dataset
-> unchanged); no leaderboard number, rank or winner changed.
+> **Last updated:** 2026-12-22 01:50 AEDT — cycle-3 item-2 gate recheck
+> (12-21 bar still in progress; refresh deferred to ≥11:00 AEDT);
+> landed the prior session's complete-but-uncommitted metrics/report
+> tooling (issue #3). No campaign/tax change (dataset unchanged); no
+> leaderboard number, rank or winner changed.
 
 **Model (fixed):** 10,000 AUD start · 0.5% fee per side · same-day close
 fills · long-only · no leverage · no slippage/spread modelled · **paper
@@ -2646,4 +2649,25 @@ re-validation) stays pending, gated until the 2026-12-22 bar completes
   complete-but-uncommitted REPORT.md edits (live-section dashboard
   mentions removed; intraday-fetch log entry). Claims verified before
   landing: `data/btc-aud-15m.json` holds 5,707 bars as logged.
+- **Research only — not financial advice.**
+
+### 2026-12-22 01:50 AEDT — cycle-3 item-2 gate rechecked (still not met); metrics/report tooling landed (refs #1, #3)
+
+- No campaign run this tick; `results/campaign.json` unchanged (campaign
+  #4, 37-entry pool) — the §1/§2/TLDR tables remain the true rankings.
+- Read-only daily-feed probe (~14:47 UTC): the 2026-12-21 daily bar is
+  **still in progress** (68,923.55; completes 2026-12-22 00:00 UTC =
+  **11:00 AEDT**), so the earliest useful fetch is 11:00 AEDT today,
+  not 01:45. Gate remains NOT met; the refresh stays deferred per the
+  same-day rule; ledger gate_check updated. The 2026-12-20 close is
+  corroborated on the feed (71,785.67) — the recovered-bar revision
+  recorded at the 23:58 check stands for the 11:00 AEDT fetch.
+- Landed the prior session's complete-but-uncommitted tooling
+  (`6288608`, refs #3): `build_metrics.py` (rebuilds
+  `results/metrics.json` from committed inputs, prints a drift report),
+  `build_report.py` (gated one-shot migration to the concise 12-section
+  layout — **not run**; issue #3 stays open), additive history.jsonl
+  schema v2 in `campaign.py`. Verified before landing: all three
+  compile; `build_metrics.py` runs clean (pool 37, winner sma100_filter,
+  strict-tail RA 50.42, no drift vs campaign #4).
 - **Research only — not financial advice.**
