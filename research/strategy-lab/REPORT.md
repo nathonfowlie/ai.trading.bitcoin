@@ -62,20 +62,15 @@ unmarked.
 | 9 | `vol_target_20` | 10 years | 🟢 ▲ 398,749 | 🟢 ▲ +3,887% | −75.0% | 782 |
 | 10 | `sma_cross_20_60` | 10 years | 🟢 ▲ 362,357 | 🟢 ▲ +3,524% | −67.2% | 70 |
 
-**The filterable version:** [`results/dashboard.html`](results/dashboard.html) —
-the same rankings with filters (window, strategy family, name search),
-sortable columns and full-colour status lozenges. It is one self-contained
-HTML file: download it from the repo (or open
-`research/strategy-lab/results/dashboard.html` locally) and it runs in any
-browser, offline. GitHub shows Markdown tables as static text and strips
-scripts from them, so the filtering itself lives in that file. It also
-carries a **Pre-tax | After tax** toggle (§13) and **opens on the after-tax
-basis**, since that is the figure that survives the 47% top-bracket rate;
-switching it re-ranks the whole table, relabels the value and return
-columns, and adds a "Tax paid" column — so the §13 leaderboard is browsable
-per window and family, not just as a static table. Regenerate with
-`python make_dashboard.py` whenever `results/campaign.json` or
-`results/campaign_tax.json` changes.
+**The filterable version — retired (owner ruling 2026-12-21):**
+[`results/dashboard.html`](results/dashboard.html) used to carry these
+rankings with window/family/name filters, sortable columns, status
+lozenges and a **Pre-tax | After tax** toggle. The owner ruled it
+unusable on GitHub — GitHub serves HTML artefacts as raw text, so the
+filtering never runs there — and directed that it not be created any
+more. The committed file is frozen history; `make_dashboard.py` is
+retired. The after-tax figures remain canonical in §13 and
+`results/campaign_tax.json`.
 
 Buy & hold's other ranks: #19 of 37 over 5 years, #24 over 3 years, #33
 over 1 year — it only reaches an overall top 10 through the 10-year window.
@@ -332,9 +327,9 @@ in §11) plus buy & hold**, ranked together by final AUD (owner
 instruction 2026-12-20; the customs entered the pool when campaign #4
 auto-discovered `custom/`, 2026-12-20 22:01 AEDT). Buy & hold makes the
 10y top 10 at #7; in the 5y/3y/1y tables it sits outside the top 10
-(#19/#24/#33) and is shown as a reference row. Recomputed from `results/campaign.json`; the interactive,
-filterable version of every table is
-[`results/dashboard.html`](results/dashboard.html). The 180
+(#19/#24/#33) and is shown as a reference row. Recomputed from `results/campaign.json`. The interactive filterable
+version (`results/dashboard.html`) is **retired** per the 2026-12-21 owner
+ruling — GitHub does not render HTML artefacts (see TLDR). The 180
 stop-overlay configs per span (`base__fixed/trail`) are a separate
 experiment, ranked in §4: most reproduce their base strategy exactly
 (non-binding stops), and binding stops usually cut returns
@@ -989,16 +984,13 @@ onto the pre-tax one.
 - Files: `tax_engine.py` (overlay) · `tax_campaign.py` (runner — never
   touches `campaign.json`) · `results/campaign_tax.json` (all 148 taxed
   runs, machine-readable).
-- **Browsable:** `results/dashboard.html` carries a **Pre-tax | After tax**
-  toggle (added 2026-12-21, commit `60338f1`) that re-ranks every table on
-  the after-tax figure and adds a "Tax paid" column, so §13 can be
-  inspected per window and family rather than only as the static table
-  above. It **opens on the after-tax basis** by default (changed
-  2026-12-21), because the after-tax figure is the one that survives the
-  47% top-bracket rate; pre-tax stays one click away. Verified in a
-  browser: the toggle flips the 10-year leader from
-  `supertrend_20_3` (1,303,013) to `buy_hold` (349,268) and reproduces
-  §13.2 row for row.
+- **Browsable view — retired (owner ruling 2026-12-21):** the owner
+  ruled `results/dashboard.html` (the Pre-tax | After tax toggle added
+  2026-12-21, commit `60338f1`) unusable on GitHub — GitHub serves HTML
+  artefacts as raw text, so the filters and toggle never run there. It
+  will not be created any more; the committed file is frozen history and
+  `make_dashboard.py` is retired. The after-tax figures remain canonical
+  in this section and in `results/campaign_tax.json`.
 
 ---
 
@@ -2546,4 +2538,41 @@ re-validation) stays pending, gated until the 2026-12-22 bar completes
 - **Maintenance note:** the scoreboard is subject to the table-freshness
   rule — regenerate it whenever `results/campaign.json` changes (next:
   the 2026-12-22 data refresh).
+- **Research only — not financial advice.**
+
+
+### 2026-12-21 22:54 AEDT — Owner ruling: filterable dashboard retired (refs #1)
+
+- **Ruling:** the owner directed that the filterable
+  `results/dashboard.html` not be created any more — "I can't use it on
+  GitHub" (GitHub serves HTML artefacts as raw text; the filtering never
+  runs in a browser on github.com). AGENTS.md rule 13, the quick-reference
+  commands and workflow step, the TLDR block and §13's browsable note are
+  updated accordingly, and the skill's dashboard-sync rule is replaced by
+  a retirement note.
+- **Effect:** `make_dashboard.py` is retired (script kept for history);
+  the committed dashboard is frozen and no longer regenerated.
+  `tax_campaign.py` stays in the per-campaign workflow — the after-tax
+  figures live in `results/campaign_tax.json` + §13 and must still track
+  the fresh `campaign.json`.
+- No simulation run; no results, rankings or verdicts changed.
+- **Research only — not financial advice.**
+
+### 2026-12-21 22:54 AEDT — Pre-gate loop health check + feed probe (no simulation)
+
+- **Loop state:** continuous job enabled, tree clean, 0 unpushed. The
+  one-shot `resume-research-loop-1222` job (scheduled 2026-12-22 11:05
+  AEDT) has a stale prompt — it tries to re-enable the continuous job,
+  which is already enabled. Harmless no-op; left untouched.
+- **Feed probe (BTC-AUD via query2):** reachable. query1 hit a transient
+  DNS failure (`getaddrinfo`); DNS is flaky on this host, HTTP works.
+  Frozen-dataset tail: 2026-12-20 @ 71,709.30 was fetched mid-day
+  (2026-12-20 11:00 UTC) — the FINALISED 2026-12-20 close is 71,785.67
+  (+0.11%). The 2026-12-21 bar was still in progress at probe time
+  (69,578.48).
+- **Gate confirmation:** cycle-3 item 2 (data refresh + revalidation)
+  stays gated until the completed 2026-12-21 bar exists — after
+  2026-12-22 00:00 UTC (11:00 AEDT). Tomorrow's refresh will both add
+  the new bar AND revise the frozen 2026-12-20 partial; the campaign
+  diff must account for both.
 - **Research only — not financial advice.**

@@ -65,13 +65,14 @@ living report of performance, observations, risks and recommendations.
     and update the tables whenever anything changed. They must always
     truly reflect the actual top-10 / most-consistent performers — never
     stale or hand-picked rows.
-13. **Dashboard sync.** `results/dashboard.html` is generated from BOTH
-    `results/campaign.json` (pre-tax) and `results/campaign_tax.json`
-    (after-tax). Regenerate it (`python make_dashboard.py`) after ANY
-    change to either file. The generator now refuses to write when the
-    two disagree — if it exits 1, re-run `tax_campaign.py` (or
-    `campaign.py`) so the pair matches, then regenerate. Never commit a
-    dashboard built from a mismatched pair.
+13. **Dashboard retired (owner ruling 2026-12-21).** The owner ruled
+    `results/dashboard.html` unusable on GitHub (GitHub serves HTML
+    artefacts as raw text — the filtering never runs there) and directed
+    that it not be created any more. Do NOT run `make_dashboard.py`;
+    the committed file is frozen history. `tax_campaign.py` still runs
+    after every campaign: the after-tax figures live in
+    `results/campaign_tax.json` + REPORT.md §13, and that pair must
+    still agree with the fresh `campaign.json`.
 
 ## The lab (quick reference)
 
@@ -85,14 +86,13 @@ python research/strategy-lab/campaign.py --validate
 # after-tax overlay (Australian CGT, top bracket): campaign.json -> campaign_tax.json
 python research/strategy-lab/tax_campaign.py
 
-# filterable dashboard: campaign.json + campaign_tax.json -> dashboard.html
-python research/strategy-lab/make_dashboard.py          # build
-python research/strategy-lab/make_dashboard.py --check   # verify sync, write nothing
+# filterable dashboard: RETIRED per owner ruling 2026-12-21 (GitHub does
+# not render HTML artefacts). make_dashboard.py is kept for history only.
 ```
 
-Run `tax_campaign.py` and `make_dashboard.py` after **every** campaign run —
-the dashboard's after-tax toggle is only as fresh as the pair it was built
-from, and the generator refuses to build from a mismatched one.
+Run `tax_campaign.py` after **every** campaign run — the after-tax
+figures in §13 are only as fresh as the `campaign.json` they were
+computed from. (`make_dashboard.py` is retired; see rule 13.)
 
 Pure Python 3.11+ stdlib, no network needed (frozen data in
 `research/strategies-experiment/data/`). Data refresh (optional, network):
@@ -108,10 +108,8 @@ frozen data and note it in the report.
    `results/campaign_tax.json` matches the fresh `campaign.json`.
 5. Update `REPORT.md`: headline table, consistency matrix, new
    observations, risks, recommendations, experiment-log entry.
-6. Regenerate `results/dashboard.html` (`make_dashboard.py`) and confirm
-   it exits 0 — a non-zero exit means the two results files disagree.
-7. Commit and **push to GitHub main** (`git push origin main`).
-8. If a default-strategy change for the bot is proposed, require
+6. Commit and **push to GitHub main** (`git push origin main`).
+7. If a default-strategy change for the bot is proposed, require
    cross-span consistency **and** a walk-forward pass
    (`research/strategies-experiment/walkforward.py` protocol) first.
 
