@@ -327,10 +327,6 @@ def main():
     # ---------------------------------------------------------------- template
     TEMPLATE = r"""# BTC-AUD Strategy Lab — Report
 
-**Restructured 2026-12-22** to the concise 12-section layout (issue #3, owner-approved). Pre-restructure report (2,650 lines): `git show d891b76:research/strategy-lab/REPORT.md`.
-
-**Section map (old → new):** §1–2 → §3–4 · §3–5, §10–11 → §7 · §12 → §5 · §13 → §8 · §14–16 → §6 · experiment log → §12 (one line per run).
-
 @@TZ@@
 
 ## 1. Model & scope
