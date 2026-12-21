@@ -96,12 +96,17 @@ computed from. (`make_dashboard.py` is retired; see rule 13.)
 
 Pure Python 3.11+ stdlib, no network needed (frozen data in
 `research/strategies-experiment/data/`). Data refresh (optional, network):
-`python research/strategies-experiment/fetch_10y.py` — if it fails, use the
-frozen data and note it in the report.
+`python research/strategies-experiment/fetch_10y.py` (daily) AND
+`python research/strategy-lab/fetch_intraday.py` (15-min intraday,
+rolling 60-day merge into `research/strategy-lab/data/btc-aud-15m.json`
+— owner instruction 2026-12-21) — if either fails, use the frozen data
+and note it in the report.
 
 ## Workflow per research cycle
 
-1. (Optional) refresh data; note `fetched_at` in the report.
+1. (Optional) refresh data — daily (`fetch_10y.py`) and 15-min intraday
+   (`research/strategy-lab/fetch_intraday.py`, owner instruction
+   2026-12-21); note `fetched_at` in the report.
 2. Run the campaign (`--validate` always when claiming a winner).
 3. Compare against `results/history.jsonl` — what changed, what held.
 4. Run the after-tax overlay (`tax_campaign.py`) so
