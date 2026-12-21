@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -428,13 +428,50 @@ render();
 """
 
 
+def _sydney_dst(dt: datetime) -> bool:
+    """True if Australia/Sydney is on daylight time at this UTC instant.
+
+    Eastern DST runs from the first Sunday in October to the first Sunday
+    in April, with the clocks changing at 16:00 UTC on the Saturday before
+    (2:00 am local going forward, 3:00 am local going back). Computed here
+    so the stamp does not depend on whether the running interpreter has
+    tzdata installed.
+
+    The window straddles New Year, so both the preceding and following
+    October/April pairs have to be considered.
+    """
+    def first_sunday(year: int, month: int) -> datetime:
+        d = datetime(year, month, 1)
+        return d + timedelta(days=(6 - d.weekday()) % 7)
+
+    y = dt.year
+    for yr in (y - 1, y, y + 1):
+        start = (first_sunday(yr, 10) - timedelta(days=1)
+                 + timedelta(hours=16)).replace(tzinfo=timezone.utc)
+        end = (first_sunday(yr + 1, 4) - timedelta(days=1)
+               + timedelta(hours=16)).replace(tzinfo=timezone.utc)
+        if start <= dt < end:
+            return True
+    return False
+
+
 def generated_stamp() -> str:
-    """Sydney-local stamp; falls back to host local time when tzdata is absent."""
+    """Sydney-local stamp, identical whichever interpreter builds it.
+
+    tzdata is not guaranteed to be installed, and the old host-local
+    fallback produced a *different* string depending on the machine — so
+    the same data could yield two different stamps. Resolve the offset
+    explicitly instead.
+    """
     try:
         from zoneinfo import ZoneInfo
-        return datetime.now(ZoneInfo("Australia/Sydney")).strftime("%Y-%m-%d %H:%M %Z")
+        local = datetime.now(ZoneInfo("Australia/Sydney"))
+        return local.strftime("%Y-%m-%d %H:%M %Z")
     except Exception:
-        return datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z (UTC%z)")
+        utc = datetime.now(timezone.utc)
+        dst = _sydney_dst(utc)
+        local = utc.astimezone(timezone(timedelta(hours=11 if dst else 10)))
+        return local.strftime(f"%Y-%m-%d %H:%M {'AEDT' if dst else 'AEST'}")
 
 
 def main(argv: list[str] | None = None) -> int:
