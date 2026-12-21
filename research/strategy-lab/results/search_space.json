@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T21:07:00+11:00",
+  "updated_at": "2026-12-21T21:47:00+11:00",
   "spans": [
     "10y",
     "5y",
@@ -742,6 +742,9 @@
       ]
     },
     "cycle4": {
+      "status": "complete",
+      "completed_at": "2026-12-21T21:47:00+11:00",
+      "completion_note": "All 4 pre-specified items evaluated with recorded verdicts: item 1 weekday_bar_shape h4a_weekday_gate KEEP-FLAGGED (3/4 OOS wins; owner-decision flag stands - in-sample gate selection concern per REPORT 16.1); item 2 vol_regime_sizing all REJECT; item 3 reentry_recovery all REJECT; item 4 weekly_confirmation both REJECT (0/4 OOS wins each). REPORT.md section 16 written per-item in parallel format (16.1-16.4) + 16.5 conclusion; variants via the cycle-item-script registration precedent (combo #6 precedent). No variant beats sma100_filter on the OOS-surviving + cross-span-consistent basis -> no winner switch, no new criterion-4 flag. sma100_filter stands as the winner. Program state: only cycle-3 item 2 (data_refresh_revalidation) remains pending, gated until the 2026-12-22 bar completes (earliest useful fetch 2026-12-22 AEDT); cron stays enabled for that tick.",
       "seeded_at": "2026-12-21T18:59:20+11:00",
       "seeded_by": "review agent (btc-strategy-lab) on user instruction (chat, 2026-12-21): comprehensively cover the in-scope unexplored territory",
       "goal": "Test the in-scope strategy territory unexplored by cycles 1-3: day-of-week / daily-bar-shape signals, volatility-regime sizing variants, post-stop-out re-entry/recovery rules, and weekly-timeframe confirmation on daily entries. All under the frozen model (10,000 AUD start, 0.5%/side, close fills, long-only, 4 spans + strict 10y tail).",
@@ -863,11 +866,40 @@
         },
         {
           "id": "weekly_confirmation",
-          "status": "pending",
+          "status": "done",
           "hypothesis": "Gating sma100_filter daily entries with a weekly trend filter (long only when weekly close > weekly SMA) reduces chop/bear losses and improves cross-span consistency (the mission's primary criterion). Variants: weekly SMA 20 and 30 on completed weeks only (no partial-week lookahead).",
           "design": "Aggregate daily closes to completed weekly bars; entry allowed only when the latest completed weekly close > weekly SMA_k, k in {20, 30}. Expect later entries in fast bull runs (recorded) and fewer bear-market trades.",
           "falsifier": "REJECT unless >=3/4 strict-tail OOS RA wins vs sma100_filter. Winner-switch claims additionally require cross-span consistency (mission criteria); single-span wins are leaderboard facts.",
-          "verdict": null
+          "verdict": "reject",
+          "result": {
+            "verdict": "reject",
+            "evaluated_at": "2026-12-21T21:43:45+11:00",
+            "results_file": "results/cycle4/weekly_confirmation.json",
+            "oos_risk_adjusted_wins_vs_baseline": "0/4 (wk_sma20); 0/4 (wk_sma30)",
+            "summary": "BOTH pre-specified weekly entry-confirmation variants REJECT on the campaign-#4 dataset (3,653 bars, fetched 2026-12-20 22:00 AEDT; wiring check vs cycle-2 item-2 window-100 exact). Gate semantics (fixed before the run): entry-permission gate on ALL entries (first and re-entries, per ledger wording 'long only when / entry allowed only when'); exits stay signal-driven, the gate never forces an exit (cycle-4 convention); ISO weeks Mon-Sun, weekly close = last daily close of the week, at day i the latest week with last-day-index <= i counts as completed (a week ending exactly at day i is known at the decision close), partial weeks never used (no lookahead); <k completed weeks -> gate blocks (conservative warm-up); gate test strict >. wk_sma20: 10y +5,709.3% final 580,927 (baseline 1,060,145), maxDD -54.9% vs -66.1%, strict 10y-tail RA 17.25 (-33.75; tail +35.8% vs +70.1%), OOS tail RAs 10y 17.25 vs 51.00 / 5y -40.34 vs -23.48 / 3y -17.80 vs -4.19 / 1y tie -6.94 - 0/4 non-vacuous wins -> REJECT. wk_sma30: 10y +5,703.9% final 580,390, maxDD -50.4%, strict-tail RA 40.83 (-10.17; tail +58.6%), OOS tails 10y 40.83 vs 51.00 / 5y -24.35 vs -23.48 / 3y -7.41 vs -4.19 / 1y tie -6.94 - 0/4 -> REJECT. Mechanism record (the design's 'later entries in fast bull runs' clause): the gate cut trades ~40% (116 -> 76/70) and fees ~50% (255,575 -> 127,231/105,213) and did cut 10y maxDD, but the deferred baseline entries were NET WINNERS (37 skipped mean +8.52%; 33 skipped mean +9.70%) - the weekly filter is too slow to catch the recovery leg, deferring winners along with the chop. Opposite of the items 1-3 pattern (tail RA up, full-span AUD down): here BOTH tail RA and full-span AUD fall (~45% of 10y final) - latency cost exceeds the drawdown benefit under the frozen model. 1y tail exact tie for both (gate did not bind; identical positions, 60.9% exposure). wk_sma30 beats baseline final AUD on the 5y span only (+157.2% vs +120.4%) - single-span leaderboard fact, not evidence (loses 0/4 OOS tails, 3/4 full spans). No winner switch; sma100_filter stands; no owner-decision flag (criterion 4 not triggered; the existing item-1 h4a flag is unchanged).",
+            "deferred_entry_analysis_10y": {
+              "wk_sma20": {
+                "baseline_entries": 116,
+                "skipped_entries": 37,
+                "skipped_mean_ret_pct": 8.52
+              },
+              "wk_sma30": {
+                "baseline_entries": 116,
+                "skipped_entries": 33,
+                "skipped_mean_ret_pct": 9.7
+              }
+            },
+            "gate_bind_stats": {
+              "wk_sma20": {
+                "signal_days": 1989,
+                "signal_days_blocked_by_gate": 276
+              },
+              "wk_sma30": {
+                "signal_days": 1989,
+                "signal_days_blocked_by_gate": 378
+              }
+            }
+          }
         }
       ],
       "completion_criteria": [

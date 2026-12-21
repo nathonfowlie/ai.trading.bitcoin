@@ -1445,10 +1445,78 @@ beats `sma100_filter` on the OOS-surviving + cross-span-consistent basis,
 so no owner-decision flag (criterion 4). No winner switch.**
 `sma100_filter` stands.
 
-### 16.4 Item 4 (pending)
+### 16.4 Item 4 — weekly trend confirmation on entries (2026-12-21; verdict: both variants REJECT; cycle 4 declared complete)
 
-`weekly_confirmation` — pre-specified in the ledger (weekly SMA 20/30 on
-completed weeks only); evaluated next tick in queue order.
+**Hypothesis (pre-specified).** Gating `sma100_filter` daily entries with
+a weekly trend filter (long only when weekly close > weekly SMA) reduces
+chop/bear losses and improves cross-span consistency. Variants: weekly
+SMA 20 and 30 on completed weeks only. Falsifier: REJECT unless ≥3/4
+strict-tail OOS RA wins vs baseline; winner-switch claims additionally
+require cross-span consistency.
+
+**Design choices fixed before the run.** Base signal unchanged
+(close > SMA100). The weekly gate is an **entry-permission gate applied
+to ALL entries** (first entry and re-entries — ledger wording "long only
+when / entry allowed only when"); exits stay signal-driven, the gate
+never forces an exit (cycle-4 convention). Weekly bars = ISO calendar
+weeks (Mon–Sun) on the dataset dates; weekly close = last daily close of
+the week. At day i the gate uses the latest week whose last day ≤ i (a
+week ending exactly at day i counts as completed at i — its close is
+known at the decision close); partial weeks are never used (no
+lookahead). Weekly SMA_k = mean of the latest k completed weekly closes;
+fewer than k completed weeks → gate blocks (conservative warm-up). Gate
+test: latest completed weekly close > weekly SMA_k (strict).
+`cycle4_weekly_confirmation.py` · wiring check vs cycle-2 item-2
+window-100 **exact** · campaign-#4 dataset (3,653 bars) · all 4 spans +
+strict 10y tail + per-span OOS 70/30 tails.
+
+**Results** (`results/cycle4/weekly_confirmation.json`):
+
+| Variant | 10y ret | 5y ret | 3y ret | 1y ret | 10y max DD | 10y final AUD | 10y trades | 10y fees | Strict-tail RA (Δ) |
+|---|---|---|---|---|---|---|---|---|---|
+| `sma100_filter` (baseline) | +10,501.5% | +120.4% | +69.5% | +2.4% | −66.1% | 1,060,145 | 116 | 255,575 | 51.00 (—) |
+| `wk_sma20` | +5,709.3% | +76.2% | +35.3% | −11.2% | −54.9% | 580,927 | 76 | 127,231 | 17.25 (**−33.75**) |
+| `wk_sma30` | +5,703.9% | +157.2% | +58.1% | −0.8% | −50.4% | 580,390 | 70 | 105,213 | 40.83 (**−10.17**) |
+
+Per-span OOS 70/30-tail RA wins vs baseline (non-vacuous, exposure ≥5%):
+`wk_sma20` **0/4** (10y 17.25 vs 51.00; 5y −40.34 vs −23.48; 3y −17.80 vs
+−4.19; 1y tie −6.94), `wk_sma30` **0/4** (10y 40.83 vs 51.00; 5y −24.35
+vs −23.48; 3y −7.41 vs −4.19; 1y tie −6.94). Both fail the ≥3/4
+falsifier → **REJECT**.
+
+**Mechanism record (the design's "later entries in fast bull runs"
+clause).** The gate cut trades ~40% (116 → 76/70) and fees ~50%, and did
+cut drawdown (10y max DD −54.9%/−50.4% vs −66.1%) — but the deferred
+baseline entries were **net winners** (37 skipped for `wk_sma20`, mean
++8.52%; 33 for `wk_sma30`, mean +9.70%): the weekly filter is too slow
+to catch the recovery leg, so it deferred winners along with the chop.
+This is the **opposite** of the items 1–3 pattern (which improved tail RA
+while giving up full-span AUD): the weekly gate gives up full-span AUD
+(~45% of 10y final) **and** fails to improve strict-tail RA — its
+latency cost exceeds its drawdown benefit under the frozen model. The
+1y tail is an exact tie for both variants (gate did not bind in that
+window — identical positions, 60.9% exposure). `wk_sma30` beats baseline
+final AUD on the 5y span only (+157.2% vs +120.4%) — a single-span
+leaderboard fact, not evidence (it loses 0/4 OOS tails and 3/4 full
+spans).
+
+**Selection-bias note.** 10 pre-specified cycle-4 variants (items 1–4,
+the 8 computable plus these 2) ran on the same dataset; none was re-tuned.
+**No variant beats `sma100_filter` on the OOS-surviving +
+cross-span-consistent basis → no owner-decision flag, no winner switch.**
+
+### 16.5 Cycle-4 conclusion — declared complete (2026-12-21 21:47 AEDT)
+
+All four pre-specified items are evaluated with recorded verdicts:
+item 1 `h4a_weekday_gate` **KEEP-FLAGGED** (3/4 OOS wins; owner-decision
+flag stands — in-sample gate selection concern recorded in §16.1),
+`h4b`/CLV n/a, items 2–4 **all REJECT**. Cycle-4 completion criteria met
+(all items done, §16 written per-item in parallel format, variants via
+the cycle-item-script registration precedent, no criterion-4 flag).
+**`sma100_filter` stands as the winner**; the only open owner decision
+remains the item-1 flag. Program state: cycle-3 item 2 (data-refresh
+re-validation) stays pending, gated until the 2026-12-22 bar completes
+(earliest useful fetch 2026-12-22 AEDT per the ledger).
 
 ---
 
@@ -2302,4 +2370,45 @@ completed weeks only); evaluated next tick in queue order.
   now blocks the build outright rather than falling back to a pre-tax-only
   page — so the pre-tax default is only reachable when the overlay is
   present but the owner has clicked over.
+- **Research only — not financial advice.**
+
+### 2026-12-21 21:47 AEDT — Tick: cycle-4 item 4 evaluated (weekly trend confirmation); both variants REJECT; cycle 4 declared complete
+
+- **Run:** `cycle4_weekly_confirmation.py` · frozen model (10,000 AUD
+  start, 0.5%/side, same-day close fills, long-only) · campaign-#4
+  dataset (3,653 bars, 2016-12-20..2026-12-20, fetched 2026-12-20 22:00
+  AEDT — cycle-4 data_policy pin). Baseline = `sma100_filter`. Wiring
+  check vs cycle-2 item-2 window-100 exact.
+- **Tested:** 2 pre-specified weekly entry-confirmation gates (weekly
+  SMA 20 / 30 on completed ISO weeks only, no partial-week lookahead;
+  entry-permission gate on ALL entries, exits signal-driven, never force
+  exits; <k completed weeks → gate blocks). All 4 spans + strict 10y
+  tail + per-span OOS 70/30 tails.
+- **Results:** `results/cycle4/weekly_confirmation.json`; report §16.4;
+  ledger item marked done. OOS RA wins vs baseline: `wk_sma20` **0/4**,
+  `wk_sma30` **0/4** — both fail the ≥3/4 falsifier → **REJECT**.
+  Strict-tail RA 17.25 (−33.75) / 40.83 (−10.17) vs baseline 51.00.
+- **Mechanism:** the gate cut trades ~40% and fees ~50% and did cut max
+  DD (−54.9%/−50.4% vs −66.1%), but the deferred baseline entries were
+  net winners (mean +8.52%/+9.70%) — the weekly filter is too slow to
+  catch the recovery leg. Unlike items 1–3 (tail RA up, full-span AUD
+  down), here BOTH tail RA and full-span AUD fall ~45%: latency cost
+  exceeds the drawdown benefit under the frozen model. 1y tail exact tie
+  (gate did not bind). `wk_sma30`'s 5y lead (+157.2% vs +120.4%) is a
+  single-span leaderboard fact.
+- **Cycle 4 declared complete (§16.5):** all 4 pre-specified items
+  evaluated; items 2–4 all REJECT; item 1 `h4a_weekday_gate` KEEP-
+  FLAGGED (owner-decision flag stands). No variant beats the baseline on
+  the OOS-surviving + cross-span-consistent basis → **no winner switch,
+  no new owner flag; `sma100_filter` stands.**
+- **Recovery note:** this tick also found the prior run's orphaned
+  dashboard-default change (after-tax basis) committed by a concurrent
+  session as `356e8f8` (pushed; origin/main = 356e8f8) before this
+  commit — verified via sync check (148 rows) before the tree was touched.
+- **Table freshness:** §1/§2 headline tables re-verified against
+  `results/campaign.json` (unchanged this tick — cycle-4 items are
+  standalone scripts); no recomputation needed.
+- **State:** only cycle-3 item 2 (data-refresh re-validation) remains,
+  gated until the 2026-12-22 bar completes (earliest useful fetch
+  2026-12-22 AEDT). Cron stays enabled for that tick.
 - **Research only — not financial advice.**

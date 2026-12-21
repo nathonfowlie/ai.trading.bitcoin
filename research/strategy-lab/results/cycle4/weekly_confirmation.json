@@ -1,0 +1,803 @@
+{
+  "item": "weekly_confirmation",
+  "model": {
+    "fee_per_side": 0.005,
+    "start_aud": 10000.0,
+    "fill": "same-day close",
+    "long_only": true
+  },
+  "data": {
+    "range": [
+      "2016-12-20",
+      "2026-12-20"
+    ],
+    "bars": 3653,
+    "fetched_at": "2026-12-20T11:00:50.589112+00:00"
+  },
+  "gate_semantics": "entry-permission gate on ALL entries (first and re-entries): enter only when sma100 signal is 1 AND latest COMPLETED weekly close (ISO week, no partial-week lookahead) > weekly SMA_k; exits stay signal-driven, the gate never forces an exit; <k completed weeks -> gate blocks",
+  "variants": {
+    "sma100_filter": {
+      "spans": {
+        "10y": {
+          "final_aud": 1060144.59,
+          "return_pct": 10501.45,
+          "max_dd_pct": -66.1,
+          "exposure_pct": 54.4,
+          "trades": 116,
+          "fees_aud": 255574.77
+        },
+        "5y": {
+          "final_aud": 22038.35,
+          "return_pct": 120.38,
+          "max_dd_pct": -38.25,
+          "exposure_pct": 49.6,
+          "trades": 60,
+          "fees_aud": 4631.41
+        },
+        "3y": {
+          "final_aud": 16954.86,
+          "return_pct": 69.55,
+          "max_dd_pct": -38.25,
+          "exposure_pct": 54.3,
+          "trades": 38,
+          "fees_aud": 2848.33
+        },
+        "1y": {
+          "final_aud": 10237.68,
+          "return_pct": 2.38,
+          "max_dd_pct": -13.14,
+          "exposure_pct": 32.5,
+          "trades": 6,
+          "fees_aud": 291.01
+        }
+      },
+      "oos_tails": {
+        "10y": {
+          "split_date": "2023-12-21",
+          "return_pct": 70.12,
+          "max_dd_pct": -38.25,
+          "risk_adjusted": 51.0,
+          "exposure_pct": 54.3,
+          "trades": 38,
+          "final_aud": 17011.78
+        },
+        "5y": {
+          "split_date": "2025-06-20",
+          "return_pct": -8.56,
+          "max_dd_pct": -29.83,
+          "risk_adjusted": -23.48,
+          "exposure_pct": 38.4,
+          "trades": 20,
+          "final_aud": 9144.23
+        },
+        "3y": {
+          "split_date": "2026-01-25",
+          "return_pct": 2.38,
+          "max_dd_pct": -13.14,
+          "risk_adjusted": -4.19,
+          "exposure_pct": 36.1,
+          "trades": 6,
+          "final_aud": 10237.68
+        },
+        "1y": {
+          "split_date": "2026-09-02",
+          "return_pct": -0.37,
+          "max_dd_pct": -13.14,
+          "risk_adjusted": -6.94,
+          "exposure_pct": 60.9,
+          "trades": 2,
+          "final_aud": 9963.37
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-21",
+        "return_pct": 70.12,
+        "max_dd_pct": -38.25,
+        "risk_adjusted": 51.0,
+        "exposure_pct": 54.3,
+        "trades": 38,
+        "final_aud": 17011.78
+      }
+    },
+    "wk_sma20": {
+      "spans": {
+        "10y": {
+          "final_aud": 580926.7,
+          "return_pct": 5709.27,
+          "max_dd_pct": -54.89,
+          "exposure_pct": 47.0,
+          "trades": 76,
+          "fees_aud": 127231.28
+        },
+        "5y": {
+          "final_aud": 17616.59,
+          "return_pct": 76.17,
+          "max_dd_pct": -37.02,
+          "exposure_pct": 43.1,
+          "trades": 40,
+          "fees_aud": 3290.44
+        },
+        "3y": {
+          "final_aud": 13530.12,
+          "return_pct": 35.3,
+          "max_dd_pct": -37.02,
+          "exposure_pct": 47.6,
+          "trades": 30,
+          "fees_aud": 2179.78
+        },
+        "1y": {
+          "final_aud": 8877.07,
+          "return_pct": -11.23,
+          "max_dd_pct": -13.14,
+          "exposure_pct": 26.0,
+          "trades": 4,
+          "fees_aud": 183.89
+        }
+      },
+      "oos_tails": {
+        "10y": {
+          "split_date": "2023-12-21",
+          "return_pct": 35.76,
+          "max_dd_pct": -37.02,
+          "risk_adjusted": 17.25,
+          "exposure_pct": 47.5,
+          "trades": 30,
+          "final_aud": 13575.54
+        },
+        "5y": {
+          "split_date": "2025-06-20",
+          "return_pct": -22.7,
+          "max_dd_pct": -35.28,
+          "risk_adjusted": -40.34,
+          "exposure_pct": 33.2,
+          "trades": 16,
+          "final_aud": 7729.6
+        },
+        "3y": {
+          "split_date": "2026-01-25",
+          "return_pct": -11.23,
+          "max_dd_pct": -13.14,
+          "risk_adjusted": -17.8,
+          "exposure_pct": 28.8,
+          "trades": 4,
+          "final_aud": 8877.07
+        },
+        "1y": {
+          "split_date": "2026-09-02",
+          "return_pct": -0.37,
+          "max_dd_pct": -13.14,
+          "risk_adjusted": -6.94,
+          "exposure_pct": 60.9,
+          "trades": 2,
+          "final_aud": 9963.37
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-21",
+        "return_pct": 35.76,
+        "max_dd_pct": -37.02,
+        "risk_adjusted": 17.25,
+        "exposure_pct": 47.5,
+        "trades": 30,
+        "final_aud": 13575.54
+      }
+    },
+    "wk_sma30": {
+      "spans": {
+        "10y": {
+          "final_aud": 580389.64,
+          "return_pct": 5703.9,
+          "max_dd_pct": -50.43,
+          "exposure_pct": 44.3,
+          "trades": 70,
+          "fees_aud": 105213.18
+        },
+        "5y": {
+          "final_aud": 25725.03,
+          "return_pct": 157.25,
+          "max_dd_pct": -35.55,
+          "exposure_pct": 42.9,
+          "trades": 38,
+          "fees_aud": 4097.99
+        },
+        "3y": {
+          "final_aud": 15806.48,
+          "return_pct": 58.06,
+          "max_dd_pct": -35.55,
+          "exposure_pct": 47.7,
+          "trades": 30,
+          "fees_aud": 2258.76
+        },
+        "1y": {
+          "final_aud": 9915.79,
+          "return_pct": -0.84,
+          "max_dd_pct": -13.14,
+          "exposure_pct": 21.0,
+          "trades": 2,
+          "fees_aud": 99.58
+        }
+      },
+      "oos_tails": {
+        "10y": {
+          "split_date": "2023-12-21",
+          "return_pct": 58.6,
+          "max_dd_pct": -35.55,
+          "risk_adjusted": 40.83,
+          "exposure_pct": 47.6,
+          "trades": 30,
+          "final_aud": 15859.54
+        },
+        "5y": {
+          "split_date": "2025-06-20",
+          "return_pct": -11.43,
+          "max_dd_pct": -25.84,
+          "risk_adjusted": -24.35,
+          "exposure_pct": 30.8,
+          "trades": 16,
+          "final_aud": 8856.72
+        },
+        "3y": {
+          "split_date": "2026-01-25",
+          "return_pct": -0.84,
+          "max_dd_pct": -13.14,
+          "risk_adjusted": -7.41,
+          "exposure_pct": 23.3,
+          "trades": 2,
+          "final_aud": 9915.79
+        },
+        "1y": {
+          "split_date": "2026-09-02",
+          "return_pct": -0.37,
+          "max_dd_pct": -13.14,
+          "risk_adjusted": -6.94,
+          "exposure_pct": 60.9,
+          "trades": 2,
+          "final_aud": 9963.37
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-21",
+        "return_pct": 58.6,
+        "max_dd_pct": -35.55,
+        "risk_adjusted": 40.83,
+        "exposure_pct": 47.6,
+        "trades": 30,
+        "final_aud": 15859.54
+      }
+    }
+  },
+  "deferred_entry_analysis_10y": {
+    "wk_sma20": {
+      "baseline_entries": 58,
+      "skipped_entries": 37,
+      "skipped_mean_ret_pct": 8.52,
+      "skipped_total_ret_pct": 315.38,
+      "skipped_negative_count": 28,
+      "whipsaw_avoidance_confirmed": false,
+      "skipped_segments": [
+        {
+          "entry_day": 99,
+          "held_days": 1,
+          "ret_pct": -1.08
+        },
+        {
+          "entry_day": 101,
+          "held_days": 106,
+          "ret_pct": 81.73
+        },
+        {
+          "entry_day": 490,
+          "held_days": 1,
+          "ret_pct": -8.31
+        },
+        {
+          "entry_day": 492,
+          "held_days": 15,
+          "ret_pct": -8.91
+        },
+        {
+          "entry_day": 509,
+          "held_days": 2,
+          "ret_pct": -1.36
+        },
+        {
+          "entry_day": 580,
+          "held_days": 11,
+          "ret_pct": -3.85
+        },
+        {
+          "entry_day": 616,
+          "held_days": 9,
+          "ret_pct": -6.05
+        },
+        {
+          "entry_day": 640,
+          "held_days": 1,
+          "ret_pct": -0.17
+        },
+        {
+          "entry_day": 646,
+          "held_days": 1,
+          "ret_pct": -0.76
+        },
+        {
+          "entry_day": 653,
+          "held_days": 6,
+          "ret_pct": 0.35
+        },
+        {
+          "entry_day": 790,
+          "held_days": 191,
+          "ret_pct": 163.63
+        },
+        {
+          "entry_day": 1113,
+          "held_days": 2,
+          "ret_pct": -3.37
+        },
+        {
+          "entry_day": 1116,
+          "held_days": 58,
+          "ret_pct": 3.61
+        },
+        {
+          "entry_day": 1226,
+          "held_days": 76,
+          "ret_pct": -1.46
+        },
+        {
+          "entry_day": 1364,
+          "held_days": 7,
+          "ret_pct": -1.28
+        },
+        {
+          "entry_day": 1680,
+          "held_days": 7,
+          "ret_pct": -3.59
+        },
+        {
+          "entry_day": 1688,
+          "held_days": 122,
+          "ret_pct": 30.51
+        },
+        {
+          "entry_day": 1920,
+          "held_days": 15,
+          "ret_pct": -3.16
+        },
+        {
+          "entry_day": 1936,
+          "held_days": 1,
+          "ret_pct": -1.15
+        },
+        {
+          "entry_day": 1952,
+          "held_days": 1,
+          "ret_pct": -5.33
+        },
+        {
+          "entry_day": 2092,
+          "held_days": 1,
+          "ret_pct": -7.22
+        },
+        {
+          "entry_day": 2114,
+          "held_days": 1,
+          "ret_pct": -0.85
+        },
+        {
+          "entry_day": 2116,
+          "held_days": 1,
+          "ret_pct": -1.38
+        },
+        {
+          "entry_day": 2135,
+          "held_days": 14,
+          "ret_pct": -9.49
+        },
+        {
+          "entry_day": 2215,
+          "held_days": 143,
+          "ret_pct": 36.61
+        },
+        {
+          "entry_day": 2373,
+          "held_days": 58,
+          "ret_pct": -0.24
+        },
+        {
+          "entry_day": 2476,
+          "held_days": 9,
+          "ret_pct": -2.04
+        },
+        {
+          "entry_day": 2768,
+          "held_days": 14,
+          "ret_pct": -5.45
+        },
+        {
+          "entry_day": 2830,
+          "held_days": 12,
+          "ret_pct": -4.33
+        },
+        {
+          "entry_day": 2847,
+          "held_days": 3,
+          "ret_pct": -2.39
+        },
+        {
+          "entry_day": 2852,
+          "held_days": 128,
+          "ret_pct": 63.46
+        },
+        {
+          "entry_day": 3045,
+          "held_days": 125,
+          "ret_pct": 15.93
+        },
+        {
+          "entry_day": 3205,
+          "held_days": 1,
+          "ret_pct": -0.79
+        },
+        {
+          "entry_day": 3207,
+          "held_days": 9,
+          "ret_pct": -2.51
+        },
+        {
+          "entry_day": 3405,
+          "held_days": 1,
+          "ret_pct": -1.82
+        },
+        {
+          "entry_day": 3409,
+          "held_days": 37,
+          "ret_pct": -3.78
+        },
+        {
+          "entry_day": 3529,
+          "held_days": 81,
+          "ret_pct": 11.67
+        }
+      ]
+    },
+    "wk_sma30": {
+      "baseline_entries": 58,
+      "skipped_entries": 33,
+      "skipped_mean_ret_pct": 9.7,
+      "skipped_total_ret_pct": 320.2,
+      "skipped_negative_count": 24,
+      "whipsaw_avoidance_confirmed": false,
+      "skipped_segments": [
+        {
+          "entry_day": 99,
+          "held_days": 1,
+          "ret_pct": -1.08
+        },
+        {
+          "entry_day": 101,
+          "held_days": 106,
+          "ret_pct": 81.73
+        },
+        {
+          "entry_day": 490,
+          "held_days": 1,
+          "ret_pct": -8.31
+        },
+        {
+          "entry_day": 492,
+          "held_days": 15,
+          "ret_pct": -8.91
+        },
+        {
+          "entry_day": 509,
+          "held_days": 2,
+          "ret_pct": -1.36
+        },
+        {
+          "entry_day": 580,
+          "held_days": 11,
+          "ret_pct": -3.85
+        },
+        {
+          "entry_day": 616,
+          "held_days": 9,
+          "ret_pct": -6.05
+        },
+        {
+          "entry_day": 640,
+          "held_days": 1,
+          "ret_pct": -0.17
+        },
+        {
+          "entry_day": 646,
+          "held_days": 1,
+          "ret_pct": -0.76
+        },
+        {
+          "entry_day": 653,
+          "held_days": 6,
+          "ret_pct": 0.35
+        },
+        {
+          "entry_day": 790,
+          "held_days": 191,
+          "ret_pct": 163.63
+        },
+        {
+          "entry_day": 1113,
+          "held_days": 2,
+          "ret_pct": -3.37
+        },
+        {
+          "entry_day": 1116,
+          "held_days": 58,
+          "ret_pct": 3.61
+        },
+        {
+          "entry_day": 1226,
+          "held_days": 76,
+          "ret_pct": -1.46
+        },
+        {
+          "entry_day": 1680,
+          "held_days": 7,
+          "ret_pct": -3.59
+        },
+        {
+          "entry_day": 1688,
+          "held_days": 122,
+          "ret_pct": 30.51
+        },
+        {
+          "entry_day": 1920,
+          "held_days": 15,
+          "ret_pct": -3.16
+        },
+        {
+          "entry_day": 1936,
+          "held_days": 1,
+          "ret_pct": -1.15
+        },
+        {
+          "entry_day": 1952,
+          "held_days": 1,
+          "ret_pct": -5.33
+        },
+        {
+          "entry_day": 2092,
+          "held_days": 1,
+          "ret_pct": -7.22
+        },
+        {
+          "entry_day": 2114,
+          "held_days": 1,
+          "ret_pct": -0.85
+        },
+        {
+          "entry_day": 2116,
+          "held_days": 1,
+          "ret_pct": -1.38
+        },
+        {
+          "entry_day": 2135,
+          "held_days": 14,
+          "ret_pct": -9.49
+        },
+        {
+          "entry_day": 2215,
+          "held_days": 143,
+          "ret_pct": 36.61
+        },
+        {
+          "entry_day": 2476,
+          "held_days": 9,
+          "ret_pct": -2.04
+        },
+        {
+          "entry_day": 2768,
+          "held_days": 14,
+          "ret_pct": -5.45
+        },
+        {
+          "entry_day": 2830,
+          "held_days": 12,
+          "ret_pct": -4.33
+        },
+        {
+          "entry_day": 2847,
+          "held_days": 3,
+          "ret_pct": -2.39
+        },
+        {
+          "entry_day": 2852,
+          "held_days": 128,
+          "ret_pct": 63.46
+        },
+        {
+          "entry_day": 3045,
+          "held_days": 125,
+          "ret_pct": 15.93
+        },
+        {
+          "entry_day": 3405,
+          "held_days": 1,
+          "ret_pct": -1.82
+        },
+        {
+          "entry_day": 3409,
+          "held_days": 37,
+          "ret_pct": -3.78
+        },
+        {
+          "entry_day": 3529,
+          "held_days": 81,
+          "ret_pct": 11.67
+        }
+      ]
+    }
+  },
+  "gate_bind_stats": {
+    "wk_sma20": {
+      "signal_days": 1989,
+      "signal_days_blocked_by_gate": 276,
+      "blocked_pct_of_signal_days": 7.56
+    },
+    "wk_sma30": {
+      "signal_days": 1989,
+      "signal_days_blocked_by_gate": 378,
+      "blocked_pct_of_signal_days": 10.35
+    }
+  },
+  "wiring_check_vs_item2_window100": true,
+  "falsifier_rule": {
+    "quote": "REJECT unless >=3/4 strict-tail OOS RA wins vs sma100_filter. Winner-switch claims additionally require cross-span consistency (mission criteria); single-span wins are leaderboard facts.",
+    "interpretation": "the four comparisons are the four per-span OOS 70/30 tails (program convention, item-1/item-3 precedent); the strict 10y tail RA delta is reported alongside; a mechanical KEEP is flagged for owner decision only if it also beats the baseline cross-span (cycle-4 completion criterion 4)",
+    "nonvacuous_exposure_pct": 5.0,
+    "verdicts": {
+      "wk_sma20": {
+        "oos_ra_wins": "0/4",
+        "oos_detail": {
+          "10y": {
+            "variant_ra": 17.25,
+            "baseline_ra": 51.0,
+            "win": false,
+            "exposure_pct": 47.5,
+            "non_vacuous": true
+          },
+          "5y": {
+            "variant_ra": -40.34,
+            "baseline_ra": -23.48,
+            "win": false,
+            "exposure_pct": 33.2,
+            "non_vacuous": true
+          },
+          "3y": {
+            "variant_ra": -17.8,
+            "baseline_ra": -4.19,
+            "win": false,
+            "exposure_pct": 28.8,
+            "non_vacuous": true
+          },
+          "1y": {
+            "variant_ra": -6.94,
+            "baseline_ra": -6.94,
+            "win": false,
+            "exposure_pct": 60.9,
+            "non_vacuous": true
+          }
+        },
+        "strict_10y_tail_ra": 17.25,
+        "strict_10y_tail_ra_delta_vs_baseline": -33.75,
+        "trades_10y": 76,
+        "fees_10y_aud": 127231.28,
+        "span_final_aud_vs_baseline": {
+          "10y": {
+            "variant_final_aud": 580926.7,
+            "baseline_final_aud": 1060144.59,
+            "beats_baseline": false
+          },
+          "5y": {
+            "variant_final_aud": 17616.59,
+            "baseline_final_aud": 22038.35,
+            "beats_baseline": false
+          },
+          "3y": {
+            "variant_final_aud": 13530.12,
+            "baseline_final_aud": 16954.86,
+            "beats_baseline": false
+          },
+          "1y": {
+            "variant_final_aud": 8877.07,
+            "baseline_final_aud": 10237.68,
+            "beats_baseline": false
+          }
+        },
+        "deferred_entries_10y": {
+          "baseline_entries": 58,
+          "skipped_entries": 37,
+          "skipped_mean_ret_pct": 8.52,
+          "skipped_total_ret_pct": 315.38
+        },
+        "gate_bind": {
+          "signal_days": 1989,
+          "signal_days_blocked_by_gate": 276,
+          "blocked_pct_of_signal_days": 7.56
+        },
+        "verdict": "REJECT"
+      },
+      "wk_sma30": {
+        "oos_ra_wins": "0/4",
+        "oos_detail": {
+          "10y": {
+            "variant_ra": 40.83,
+            "baseline_ra": 51.0,
+            "win": false,
+            "exposure_pct": 47.6,
+            "non_vacuous": true
+          },
+          "5y": {
+            "variant_ra": -24.35,
+            "baseline_ra": -23.48,
+            "win": false,
+            "exposure_pct": 30.8,
+            "non_vacuous": true
+          },
+          "3y": {
+            "variant_ra": -7.41,
+            "baseline_ra": -4.19,
+            "win": false,
+            "exposure_pct": 23.3,
+            "non_vacuous": true
+          },
+          "1y": {
+            "variant_ra": -6.94,
+            "baseline_ra": -6.94,
+            "win": false,
+            "exposure_pct": 60.9,
+            "non_vacuous": true
+          }
+        },
+        "strict_10y_tail_ra": 40.83,
+        "strict_10y_tail_ra_delta_vs_baseline": -10.17,
+        "trades_10y": 70,
+        "fees_10y_aud": 105213.18,
+        "span_final_aud_vs_baseline": {
+          "10y": {
+            "variant_final_aud": 580389.64,
+            "baseline_final_aud": 1060144.59,
+            "beats_baseline": false
+          },
+          "5y": {
+            "variant_final_aud": 25725.03,
+            "baseline_final_aud": 22038.35,
+            "beats_baseline": true
+          },
+          "3y": {
+            "variant_final_aud": 15806.48,
+            "baseline_final_aud": 16954.86,
+            "beats_baseline": false
+          },
+          "1y": {
+            "variant_final_aud": 9915.79,
+            "baseline_final_aud": 10237.68,
+            "beats_baseline": false
+          }
+        },
+        "deferred_entries_10y": {
+          "baseline_entries": 58,
+          "skipped_entries": 33,
+          "skipped_mean_ret_pct": 9.7,
+          "skipped_total_ret_pct": 320.2
+        },
+        "gate_bind": {
+          "signal_days": 1989,
+          "signal_days_blocked_by_gate": 378,
+          "blocked_pct_of_signal_days": 10.35
+        },
+        "verdict": "REJECT"
+      }
+    }
+  }
+}
