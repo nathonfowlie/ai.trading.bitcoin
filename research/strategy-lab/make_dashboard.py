@@ -16,11 +16,17 @@ Features:
   - pre-tax / after-tax basis toggle (Australian CGT, top bracket)
 
 Usage:  python make_dashboard.py            (from research/strategy-lab)
-Regenerate whenever campaign.json changes.
+        python make_dashboard.py --check    (verify only, write nothing)
+
+Regenerate whenever campaign.json OR campaign_tax.json changes. The two
+results files must describe the same dataset: this script refuses to write
+a dashboard built from a mismatched pair, because the after-tax toggle
+would then silently serve stale numbers.
 """
 from __future__ import annotations
 
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -57,6 +63,72 @@ def family_of(name: str) -> str:
         if name.startswith(prefix):
             return label
     return "Other"
+
+
+def check_sync(doc: dict, tax_doc: dict | None) -> list[str]:
+    """Return a list of reasons the two results files must not be joined.
+
+    The dashboard ranks on campaign.json and colours the after-tax view from
+    campaign_tax.json. If the two were produced from different datasets, or
+    one names strategies the other does not, the toggle would quietly show
+    numbers that never coexisted. Better to refuse than to publish that.
+    """
+    problems: list[str] = []
+    pm = doc.get("meta", {})
+    tm = (tax_doc or {}).get("meta", {})
+
+    if tax_doc is None:
+        problems.append(
+            f"{TAX_SRC.name} is missing — run `python tax_campaign.py` "
+            f"before regenerating the dashboard")
+        return problems
+
+    # 1. same dataset on both sides
+    for key in ("data_fetched_at", "data_range", "n_days"):
+        a, b = pm.get(key), tm.get(key)
+        if a != b:
+            problems.append(
+                f"dataset mismatch on {key!r}: campaign.json={a!r} vs "
+                f"campaign_tax.json={b!r} — re-run tax_campaign.py")
+
+    # 2. same pool size
+    n_pre = pm.get("n_strategies")
+    n_tax = tm.get("pool_size")
+    if n_pre is not None and n_tax is not None and n_pre != n_tax:
+        problems.append(
+            f"pool size mismatch: campaign.json has {n_pre} strategies, "
+            f"campaign_tax.json has {n_tax} — re-run tax_campaign.py")
+
+    # 3. every pre-tax strategy is taxed, in every span
+    tax_spans = (tax_doc or {}).get("spans", {})
+    for span, entries in doc["spans"].items():
+        tspan = tax_spans.get(span)
+        if tspan is None:
+            problems.append(f"span {span!r} absent from campaign_tax.json")
+            continue
+        missing = sorted(set(entries) - set(tspan))
+        if missing:
+            problems.append(
+                f"span {span!r}: {len(missing)} untaxed entr"
+                f"{'y' if len(missing) == 1 else 'ies'} "
+                f"({', '.join(missing[:4])}"
+                f"{'...' if len(missing) > 4 else ''})")
+
+    # 4. the overlay must actually mirror the pre-tax numbers it decorates
+    worst = 0.0
+    for span, entries in doc["spans"].items():
+        tspan = tax_spans.get(span, {})
+        for name, m in entries.items():
+            t = tspan.get(name)
+            if not t or "final_aud" not in t:
+                continue
+            worst = max(worst, abs(m["final_aud"] - t["final_aud"]))
+    if worst > 0.01:
+        problems.append(
+            f"final_aud disagrees between the two files (worst delta "
+            f"{worst:,.2f} AUD) — one is stale; re-run tax_campaign.py")
+
+    return problems
 
 
 def build_rows(doc: dict, tax_doc: dict | None = None) -> list[dict]:
@@ -365,11 +437,33 @@ def generated_stamp() -> str:
         return datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z (UTC%z)")
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    check_only = "--check" in argv
+
     doc = json.loads(SRC.read_text(encoding="utf-8"))
     meta = doc.get("meta", {})
     tax_doc = json.loads(TAX_SRC.read_text(encoding="utf-8")) if TAX_SRC.exists() else None
+
+    problems = check_sync(doc, tax_doc)
+    if problems:
+        print(f"SYNC CHECK FAILED — {len(problems)} problem(s):", file=sys.stderr)
+        for p in problems:
+            print(f"  - {p}", file=sys.stderr)
+        if check_only:
+            return 1
+        print("\nRefusing to write dashboard.html: the pre-tax and after-tax "
+              "sources disagree, so the toggle would mix two datasets.",
+              file=sys.stderr)
+        return 1
+
     rows = build_rows(doc, tax_doc)
+
+    if check_only:
+        n_taxed = sum(1 for r in rows if r["post"] is not None)
+        print(f"sync check passed: {len(doc['spans'])} spans, "
+              f"{len(rows)} rows, {n_taxed} carrying after-tax data")
+        return 0
 
     generated = generated_stamp()
     fetched = str(meta.get("data_fetched_at", "?"))
@@ -424,4 +518,4 @@ def rank_of(rows: list, r: dict) -> int:
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
