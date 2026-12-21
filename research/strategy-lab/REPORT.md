@@ -66,10 +66,11 @@ HTML file: download it from the repo (or open
 `research/strategy-lab/results/dashboard.html` locally) and it runs in any
 browser, offline. GitHub shows Markdown tables as static text and strips
 scripts from them, so the filtering itself lives in that file. It also
-carries a **Pre-tax | After tax** toggle (§13): switching it re-ranks the
-whole table on the after-tax figure, relabels the value and return columns,
-and adds a "Tax paid" column — so the §13 leaderboard is browsable per
-window and family, not just as a static table. Regenerate with
+carries a **Pre-tax | After tax** toggle (§13) and **opens on the after-tax
+basis**, since that is the figure that survives the 47% top-bracket rate;
+switching it re-ranks the whole table, relabels the value and return
+columns, and adds a "Tax paid" column — so the §13 leaderboard is browsable
+per window and family, not just as a static table. Regenerate with
 `python make_dashboard.py` whenever `results/campaign.json` or
 `results/campaign_tax.json` changes.
 
@@ -878,7 +879,10 @@ onto the pre-tax one.
   toggle (added 2026-12-21, commit `60338f1`) that re-ranks every table on
   the after-tax figure and adds a "Tax paid" column, so §13 can be
   inspected per window and family rather than only as the static table
-  above. Verified in a browser: the toggle flips the 10-year leader from
+  above. It **opens on the after-tax basis** by default (changed
+  2026-12-21), because the after-tax figure is the one that survives the
+  47% top-bracket rate; pre-tax stays one click away. Verified in a
+  browser: the toggle flips the 10-year leader from
   `supertrend_20_3` (1,303,013) to `buy_hold` (349,268) and reproduces
   §13.2 row for row.
 
@@ -2279,4 +2283,23 @@ completed weeks only); evaluated next tick in queue order.
   `results/campaign.json` (unchanged this tick — cycle-4 items are
   standalone scripts); recomputed per-span top-3 and consistency ranks
   match the report.
+- **Research only — not financial advice.**
+
+### 2026-12-21 21:25 AEDT — dashboard opens on the after-tax basis
+
+- **Change:** the filterable dashboard now defaults to **after tax** on
+  load instead of pre-tax, per owner direction. The after-tax figure is
+  the one that survives the 47% top-bracket rate, so it is the figure the
+  rankings should lead with. Pre-tax remains one click away.
+- **Implementation:** `make_dashboard.py` initialises the basis from
+  `HAS_TAX` rather than hard-coding it, so the default follows whichever
+  overlay is actually present. TLDR (§ opening) and §13.5 updated to match.
+- **Verified in a browser:** on load the "After tax" button is active, the
+  headers read "Final value, after tax (AUD)" / "Return, after tax", and
+  #1 is `buy_hold` at 349,268. Clicking Pre-tax still restores
+  `supertrend_20_3` at 1,303,013, and clicking back returns to after tax.
+- **Note:** with the sync guard in place, a missing `campaign_tax.json`
+  now blocks the build outright rather than falling back to a pre-tax-only
+  page — so the pre-tax default is only reachable when the overlay is
+  present but the owner has clicked over.
 - **Research only — not financial advice.**

@@ -13,7 +13,8 @@ Features:
   - sortable columns; default rank = final AUD within the selected span
   - buy & hold is IN the ranking pool (badged as the benchmark)
   - green ▲ / red ▼ status lozenges on final value, return and worst fall
-  - pre-tax / after-tax basis toggle (Australian CGT, top bracket)
+  - pre-tax / after-tax basis toggle (Australian CGT, top bracket);
+    opens on the after-tax basis when the overlay is present
 
 Usage:  python make_dashboard.py            (from research/strategy-lab)
         python make_dashboard.py --check    (verify only, write nothing)
@@ -287,8 +288,14 @@ const SPANS = ["10y", "5y", "3y", "1y"];
 const SPAN_LABELS = __SPAN_LABELS__;
 const START = 10000;
 
-let state = { span: "all", family: "all", q: "", sortKey: "final", sortDir: -1, basis: "pre" };
 const HAS_TAX = DATA.some(r => r.post !== null && r.post !== undefined);
+
+// After tax is the default basis whenever the overlay is present: it is the
+// figure that survives the 47% top-bracket rate, so it is the one worth
+// ranking on. Pre-tax remains one click away, and stays the default only
+// when the tax overlay is missing entirely.
+let state = { span: "all", family: "all", q: "", sortKey: "final", sortDir: -1,
+              basis: HAS_TAX ? "post" : "pre" };
 
 // the figures the current basis ranks and scores by
 const curVal = r => (state.basis === "post" && r.post !== null) ? r.post : r.final;
