@@ -740,6 +740,54 @@
         "item 2 (data_refresh_revalidation) done on a fresh daily bar: winner rankings + strict-tail RA confirmed or flagged",
         "then declare cycle 3 complete; winner stands unless fresh evidence displaces it (no silent switch); pause cron unless the user directs otherwise"
       ]
+    },
+    "cycle4": {
+      "seeded_at": "2026-12-21T18:59:20+11:00",
+      "seeded_by": "review agent (btc-strategy-lab) on user instruction (chat, 2026-12-21): comprehensively cover the in-scope unexplored territory",
+      "goal": "Test the in-scope strategy territory unexplored by cycles 1-3: day-of-week / daily-bar-shape signals, volatility-regime sizing variants, post-stop-out re-entry/recovery rules, and weekly-timeframe confirmation on daily entries. All under the frozen model (10,000 AUD start, 0.5%/side, close fills, long-only, 4 spans + strict 10y tail).",
+      "data_policy": "Evaluate on the campaign #4 dataset (3,653 bars, fetched 2026-12-20 22:00 AEDT). Baseline for every variant = sma100_filter on the same dataset (each variant is a gate/overlay on sma100_filter entries or exits, so the comparison is clean). Independent of cycle-3 item 2's data gate: if the 2026-12-22 refresh later flags the winner, record a caveat on cycle-4 verdicts (no silent re-runs).",
+      "scope_note": "Time-of-day effects are NOT testable under the frozen daily-bar close-fill model (no intraday resolution); an intraday-data study would be a labelled deviation needing explicit owner approval. Day-of-week coverage uses weekday gates + daily-bar-shape signals (close location value, gap filters) instead. Multiple comparisons: ~10 pre-specified variants against the same winner on the same data - the >=3/4 OOS rule is the guard; selection bias must be stated in the report. No further sma100 x DD-scaling combos (cycle-2 item 5 REJECT: fee drag from zero-exposure churn); the vol-regime item carries that lesson as a trade-count guard instead.",
+      "items": [
+        {
+          "id": "weekday_bar_shape",
+          "status": "pending",
+          "hypothesis": "H4a: day-of-week gating (skip entries on historically weak weekdays) improves strict-tail RA vs ungated sma100_filter. H4b: daily-bar-shape filters (require close-location-value >= 0.5 on the entry bar; skip entries after |overnight gap| > 2%) reduce chop entries and improve strict-tail RA vs ungated sma100_filter.",
+          "design": "Descriptive first: mean daily return by weekday on the frozen dataset, all 4 spans, reported with a multiplicity caveat. H4a gate rule (pre-specified, no grid): skip entries on weekday W only if W's mean return is negative in >=3/4 spans; if no weekday qualifies, H4a is a recorded null result (no gate). H4b: two pre-specified single-threshold filters on sma100_filter entries (CLV >= 0.5; skip |gap| > 2%), no tuning.",
+          "falsifier": "Variant REJECT unless it wins >=3/4 strict-tail OOS RA comparisons vs sma100_filter on the same dataset. Single-span wins are leaderboard facts, not evidence. Record trade counts + fee drag.",
+          "verdict": null
+        },
+        {
+          "id": "vol_regime_sizing",
+          "status": "pending",
+          "hypothesis": "Position sizing by volatility regime (not DD distance, not constant vol-target) captures crash protection sma100_filter lacks. Variants: (a) 3-bucket 60d realized-vol percentile exposure {<33rd: 1.0, 33rd-67th: 0.75, >67th: 0.5}; (b) continuous inverse-vol scaling capped to [0.25, 1.0] (floor avoids the zero-exposure churn that fee-dragged combo #6); (c) vol-of-vol gate (exposure x0.5 when 20d vol-of-vol percentile > 67th). Expected: shallower 10y maxDD with bounded upside give-up.",
+          "design": "Sizing overlays on sma100_filter entries/exits (signals unchanged). No forced exits at low exposure (combo #6 lesson: zero-size states caused 1,985-trade churn). Trade-count guard: >20% more trades than sma100_filter = automatic fail (fee drag).",
+          "falsifier": "REJECT unless >=3/4 strict-tail OOS RA wins vs sma100_filter AND 10y maxDD improves vs sma100_filter (the hypothesis's target metric). Record upside give-up (10y final AUD).",
+          "verdict": null
+        },
+        {
+          "id": "reentry_recovery",
+          "status": "pending",
+          "hypothesis": "sma100_filter re-enters on signal recross and can whipsaw after stop-outs. Pre-specified re-entry rules reduce whipsaw losses: (a) 10-bar cooldown after exit; (b) re-entry requires close >= exit_price x 1.02; (c) re-entry requires a new 20-day high after exit. Expected: fewer trades, higher strict-tail RA.",
+          "design": "Single pre-specified value per variant (no grid). Compare trade sequences vs sma100_filter to confirm the whipsaw mechanism (which trades get skipped and why).",
+          "falsifier": "REJECT unless >=3/4 strict-tail OOS RA wins vs sma100_filter. If a variant wins, the skipped-trade analysis must show whipsaw avoidance, not luck in one window.",
+          "verdict": null
+        },
+        {
+          "id": "weekly_confirmation",
+          "status": "pending",
+          "hypothesis": "Gating sma100_filter daily entries with a weekly trend filter (long only when weekly close > weekly SMA) reduces chop/bear losses and improves cross-span consistency (the mission's primary criterion). Variants: weekly SMA 20 and 30 on completed weeks only (no partial-week lookahead).",
+          "design": "Aggregate daily closes to completed weekly bars; entry allowed only when the latest completed weekly close > weekly SMA_k, k in {20, 30}. Expect later entries in fast bull runs (recorded) and fewer bear-market trades.",
+          "falsifier": "REJECT unless >=3/4 strict-tail OOS RA wins vs sma100_filter. Winner-switch claims additionally require cross-span consistency (mission criteria); single-span wins are leaderboard facts.",
+          "verdict": null
+        }
+      ],
+      "completion_criteria": [
+        "All 4 items done with recorded verdicts (KEEP/REJECT + numbers)",
+        "REPORT.md section 16 written (parallel format: hypothesis, design, verdict per item); experiment-log entries per tick",
+        "Variants follow the combo #6 registration precedent (custom/ strategies auto-discovered, or cycle-item scripts); pool growth flagged in report tables",
+        "If any variant beats sma100_filter on the OOS-surviving + cross-span-consistent basis: flag for owner decision (no silent winner switch)",
+        "Then declare cycle 4 complete; winner stands unless fresh evidence displaces it"
+      ]
     }
   }
 }
