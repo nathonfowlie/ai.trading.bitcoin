@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Generate results/dashboard.html — the filterable top-10 dashboard.
 
-Reads results/campaign.json (the authoritative ranking source) and writes a
-self-contained HTML file: no external dependencies, works offline. GitHub
+Reads results/campaign.json (the authoritative ranking source) and, when
+present, results/campaign_tax.json (the after-tax overlay documented in §13
+of REPORT.md), and writes a self-contained HTML file: no external
+dependencies, works offline. GitHub
 renders REPORT.md tables as plain text, so the *filterable* top-10 view with
 colour-coded status lozenges lives here; the report links to it.
 
@@ -11,6 +13,7 @@ Features:
   - sortable columns; default rank = final AUD within the selected span
   - buy & hold is IN the ranking pool (badged as the benchmark)
   - green ▲ / red ▼ status lozenges on final value, return and worst fall
+  - pre-tax / after-tax basis toggle (Australian CGT, top bracket)
 
 Usage:  python make_dashboard.py            (from research/strategy-lab)
 Regenerate whenever campaign.json changes.
@@ -23,6 +26,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "results" / "campaign.json"
+TAX_SRC = HERE / "results" / "campaign_tax.json"
 OUT = HERE / "results" / "dashboard.html"
 START_AUD = 10_000.0
 
@@ -55,10 +59,22 @@ def family_of(name: str) -> str:
     return "Other"
 
 
-def build_rows(doc: dict) -> list[dict]:
+def build_rows(doc: dict, tax_doc: dict | None = None) -> list[dict]:
+    """One row per strategy x span, carrying pre-tax and after-tax figures.
+
+    After-tax values come from results/campaign_tax.json, produced by
+    tax_engine.py: FIFO cost base, Australian financial years, capital
+    losses netted and carried forward, a flat top-bracket rate and no CGT
+    discount. When that file is absent the after-tax fields are null and
+    the dashboard degrades to pre-tax only.
+    """
+    tax_spans = (tax_doc or {}).get("spans", {})
     rows = []
     for span, entries in doc["spans"].items():
+        tspan = tax_spans.get(span, {})
         for name, m in entries.items():
+            t = tspan.get(name)
+            post = t["final_aud_after_tax_realised"] if t else None
             rows.append({
                 "strategy": name,
                 "family": family_of(name),
@@ -69,6 +85,10 @@ def build_rows(doc: dict) -> list[dict]:
                 "expo": round(m["exposure_pct"], 1),
                 "trades": int(m["trades"]),
                 "fees": round(m["fees_aud"], 2),
+                "post": round(post, 2) if post is not None else None,
+                "ret_post": (round((post / START_AUD - 1) * 100, 1)
+                             if post is not None else None),
+                "tax": round(t["total_tax_aud"], 2) if t else None,
                 "bench": name == "buy_hold",
             })
     return rows
@@ -115,6 +135,7 @@ HTML = """<!DOCTYPE html>
   }
   input[type="search"] { min-width: 200px; }
   .count { color: var(--muted); margin: 0 0 8px; }
+  .sep { display: inline-block; width: 1px; height: 22px; background: var(--border); margin: 0 6px; vertical-align: middle; }
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   th, td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
   th:first-child, td:first-child, th:nth-child(2), td:nth-child(2),
@@ -144,10 +165,13 @@ HTML = """<!DOCTYPE html>
 <div class="wrap">
   <h1>BTC-AUD Strategy Lab — top 10 results</h1>
   <p class="sub">Paper-trading backtest · 10,000 AUD start · 0.5% fee per side · long-only · daily closes ·
-  buy &amp; hold is included in the ranking pool. Generated __GENERATED__ from <code>results/campaign.json</code>.</p>
+  buy &amp; hold is included in the ranking pool. Generated __GENERATED__ from
+  <code>results/campaign.json</code>__TAX_SRC__.</p>
 
   <div class="controls">
     <span id="spanBtns"></span>
+    <span class="sep"></span>
+    <span id="basisBtns" title="Rank and score by pre-tax or after-tax value"></span>
     <select id="familySel" title="Filter by family"></select>
     <input type="search" id="q" placeholder="Search strategy…">
   </div>
@@ -159,9 +183,10 @@ HTML = """<!DOCTYPE html>
         <th data-key="rank">#</th>
         <th data-key="strategy">Strategy</th>
         <th data-key="span">Span</th>
-        <th data-key="final" class="sorted">Final value (AUD) <span class="arrow">▼</span></th>
-        <th data-key="ret">Return</th>
+        <th data-key="final" class="sorted"><span id="finalHdr">Final value (AUD)</span> <span class="arrow">▼</span></th>
+        <th data-key="ret"><span id="retHdr">Return</span></th>
         <th data-key="dd">Worst fall from peak</th>
+        <th data-key="tax">Tax paid (AUD)</th>
         <th data-key="expo">Exposure</th>
         <th data-key="trades">Trades</th>
         <th data-key="fees">Fees paid (AUD)</th>
@@ -177,6 +202,7 @@ HTML = """<!DOCTYPE html>
     same-day close fills · long-only · no leverage · no slippage or spread modelled · paper trading only —
     nothing here can place a real order.</p>
     <p><strong>Data:</strong> __DATA_RANGE__ daily BTC-AUD bars (__N_DAYS__ days), fetched __FETCHED__.</p>
+    <p><strong>After-tax basis:</strong> __TAX_NOTE__</p>
     <p>Ranking is by final AUD within the selected span. The "All spans" view ranks every result
     (strategy × span) together — its top 10 is necessarily dominated by the longest window.
     Exports are a record-keeping aid, not tax or financial advice.</p>
@@ -189,12 +215,17 @@ const SPANS = ["10y", "5y", "3y", "1y"];
 const SPAN_LABELS = __SPAN_LABELS__;
 const START = 10000;
 
-let state = { span: "all", family: "all", q: "", sortKey: "final", sortDir: -1 };
+let state = { span: "all", family: "all", q: "", sortKey: "final", sortDir: -1, basis: "pre" };
+const HAS_TAX = DATA.some(r => r.post !== null && r.post !== undefined);
+
+// the figures the current basis ranks and scores by
+const curVal = r => (state.basis === "post" && r.post !== null) ? r.post : r.final;
+const curRet = r => (state.basis === "post" && r.ret_post !== null) ? r.ret_post : r.ret;
 
 // rank by final AUD within the current span filter (independent of sort column)
 function rankMap(span) {
   const rows = DATA.filter(r => span === "all" || r.span === span)
-                   .slice().sort((a, b) => b.final - a.final);
+                   .slice().sort((a, b) => curVal(b) - curVal(a));
   const m = new Map();
   rows.forEach((r, i) => m.set(r.strategy + "|" + r.span, i + 1));
   return m;
@@ -235,6 +266,8 @@ function render() {
     if (k === "rank") { va = ranks.get(a.strategy + "|" + a.span); vb = ranks.get(b.strategy + "|" + b.span); }
     else if (k === "strategy") { return dir * a.strategy.localeCompare(b.strategy); }
     else if (k === "span") { va = SPANS.indexOf(a.span); vb = SPANS.indexOf(b.span); }
+    else if (k === "final") { va = curVal(a); vb = curVal(b); }
+    else if (k === "ret") { va = curRet(a); vb = curRet(b); }
     else { va = a[k]; vb = b[k]; }
     return dir * (va - vb);
   });
@@ -252,14 +285,20 @@ function render() {
       <td class="muted">${rank}</td>
       <td><code>${r.strategy}</code>${bench}<br><span class="muted" style="font-size:11px">${r.family}</span></td>
       <td>${SPAN_LABELS[r.span]}</td>
-      <td>${pill("aud", r.final)}</td>
-      <td>${pill("ret", r.ret)}</td>
+      <td>${pill("aud", curVal(r))}</td>
+      <td>${pill("ret", curRet(r))}</td>
       <td>${pill("dd", r.dd)}</td>
+      <td class="muted">${r.tax === null ? "—" : fmtAud(r.tax)}</td>
       <td class="muted">${r.expo.toFixed(1)}%</td>
       <td class="muted">${r.trades.toLocaleString("en-AU")}</td>
       <td class="muted">${fmtAud(r.fees)}</td>
     </tr>`;
   }).join("");
+
+  document.getElementById("finalHdr").textContent =
+    state.basis === "post" ? "Final value, after tax (AUD)" : "Final value (AUD)";
+  document.getElementById("retHdr").textContent =
+    state.basis === "post" ? "Return, after tax" : "Return";
 
   document.querySelectorAll("th").forEach(th => {
     const on = th.dataset.key === state.sortKey;
@@ -279,6 +318,19 @@ function initControls() {
     spanBox.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
     render();
   });
+
+  const basisBox = document.getElementById("basisBtns");
+  if (HAS_TAX) {
+    basisBox.innerHTML = [["pre", "Pre-tax"], ["post", "After tax"]].map(([v, l]) =>
+      `<button class="btn${state.basis === v ? " active" : ""}" data-basis="${v}">${l}</button>`).join(" ");
+    basisBox.querySelectorAll("button").forEach(b => b.onclick = () => {
+      state.basis = b.dataset.basis;
+      basisBox.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+      render();
+    });
+  } else {
+    basisBox.innerHTML = `<span class="muted" style="font-size:12px">after-tax data unavailable</span>`;
+  }
 
   const fams = [...new Set(DATA.map(r => r.family))].sort();
   const sel = document.getElementById("familySel");
@@ -316,11 +368,24 @@ def generated_stamp() -> str:
 def main() -> None:
     doc = json.loads(SRC.read_text(encoding="utf-8"))
     meta = doc.get("meta", {})
-    rows = build_rows(doc)
+    tax_doc = json.loads(TAX_SRC.read_text(encoding="utf-8")) if TAX_SRC.exists() else None
+    rows = build_rows(doc, tax_doc)
 
     generated = generated_stamp()
     fetched = str(meta.get("data_fetched_at", "?"))
     data_range = meta.get("data_range", ["?", "?"])
+
+    has_tax = any(r["post"] is not None for r in rows)
+    tax_src_note = (" and <code>results/campaign_tax.json</code>" if has_tax else "")
+    tax_note = (
+        "Australian CGT at the top bracket — 47% flat (45% top rate + 2% Medicare "
+        "levy), <strong>no CGT discount</strong>, FIFO cost base, capital losses "
+        "netted within each financial year and carried forward indefinitely, and "
+        "the open position deemed sold at the end of each window. Use the toggle "
+        "to rank the whole table by after-tax value. Record-keeping aid, not tax "
+        "advice." if has_tax else
+        "<code>results/campaign_tax.json</code> not found — run "
+        "<code>python tax_campaign.py</code> to enable the after-tax basis.")
 
     html = (HTML
             .replace("__DATA__", json.dumps(rows, separators=(",", ":")))
@@ -328,7 +393,9 @@ def main() -> None:
             .replace("__GENERATED__", generated)
             .replace("__DATA_RANGE__", f"{data_range[0]} .. {data_range[1]}")
             .replace("__N_DAYS__", str(meta.get("n_days", "?")))
-            .replace("__FETCHED__", fetched))
+            .replace("__FETCHED__", fetched)
+            .replace("__TAX_SRC__", tax_src_note)
+            .replace("__TAX_NOTE__", tax_note))
     OUT.write_text(html, encoding="utf-8")
 
     # verification summary
@@ -340,7 +407,15 @@ def main() -> None:
         tag = "  <-- BENCHMARK" if r["bench"] else ""
         print(f"  {i:>2} {r['strategy']:<22} {r['span']:>3} {r['final']:>12,.0f}{tag}")
     bh = [r for r in rows if r["bench"]]
-    print("buy & hold ranks:", {r["span"]: rank_of(rows, r) for r in bh})
+    print("buy & hold ranks (pre-tax):", {r["span"]: rank_of(rows, r) for r in bh})
+    if any(r["post"] is not None for r in rows):
+        post = sorted((r for r in rows if r["post"] is not None),
+                      key=lambda r: -r["post"])[:10]
+        print("overall top 10 (all spans, by AFTER-TAX AUD):")
+        for i, r in enumerate(post, 1):
+            tag = "  <-- BENCHMARK" if r["bench"] else ""
+            print(f"  {i:>2} {r['strategy']:<22} {r['span']:>3} "
+                  f"{r['post']:>12,.0f}  (tax {r['tax']:>10,.0f}){tag}")
 
 
 def rank_of(rows: list, r: dict) -> int:
