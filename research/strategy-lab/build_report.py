@@ -25,8 +25,11 @@ contain; a rebuild now dies on the pre-tax assertion (campaign_tax.json
 vs stale input tables) and would regress the refreshed results.
 REPORT.md is hand-maintained from d5299ce onward; gain/loss cells use
 coloured KaTeX math ($\color{#2dba4e}+N$ / $\color{#f85149}-N$, %
-escaped as \% — owner-verified rendering on GitHub, issue #8), not the
-old dot/arrow glyphs.
+escaped as \% — owner-verified rendering on GitHub, issues #8 and #9),
+not the old dot/arrow glyphs. Signed percentages in table cells
+(returns, drawdowns) use the same coloured convention with ASCII
+signs; unsigned figures (fees, exposure, tax rates) and prose stay
+plain.
 """
 import json
 import re
