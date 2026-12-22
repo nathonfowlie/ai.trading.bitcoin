@@ -1,0 +1,912 @@
+{
+  "item": "data_refresh_revalidation",
+  "data": {
+    "range": [
+      "2016-12-22",
+      "2026-12-22"
+    ],
+    "bars": 3652,
+    "fetched_at": "2026-12-22T01:03:40.417085+00:00"
+  },
+  "gap_check": {
+    "has_2026_12_20": true,
+    "close_2026_12_20": 71785.67,
+    "has_2026_12_21": false,
+    "gaps": [
+      [
+        "2026-12-20",
+        "2026-12-22",
+        1
+      ]
+    ],
+    "note": "Computed at run time from the fetched series. Any gap is disclosed per the span-coverage rule; the dataset is not treated as gap-free while gaps remain."
+  },
+  "pool_tail": {
+    "sma100_filter": {
+      "spans": {
+        "10y": {
+          "final_aud": 1082524.5,
+          "return_pct": 10725.24,
+          "max_dd_pct": -66.1,
+          "exposure_pct": 54.4,
+          "trades": 114
+        },
+        "5y": {
+          "final_aud": 22038.35,
+          "return_pct": 120.38,
+          "max_dd_pct": -38.25,
+          "exposure_pct": 49.7,
+          "trades": 60
+        },
+        "3y": {
+          "final_aud": 16968.79,
+          "return_pct": 69.69,
+          "max_dd_pct": -38.25,
+          "exposure_pct": 54.2,
+          "trades": 38
+        },
+        "1y": {
+          "final_aud": 10237.68,
+          "return_pct": 2.38,
+          "max_dd_pct": -13.14,
+          "exposure_pct": 32.6,
+          "trades": 6
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-22",
+        "return_pct": 69.69,
+        "max_dd_pct": -38.25,
+        "risk_adjusted": 50.56,
+        "exposure_pct": 54.2,
+        "trades": 38
+      }
+    },
+    "macd_17_21_12": {
+      "spans": {
+        "10y": {
+          "final_aud": 577942.03,
+          "return_pct": 5679.42,
+          "max_dd_pct": -66.19,
+          "exposure_pct": 50.5,
+          "trades": 213
+        },
+        "5y": {
+          "final_aud": 7358.49,
+          "return_pct": -26.42,
+          "max_dd_pct": -63.82,
+          "exposure_pct": 50.5,
+          "trades": 113
+        },
+        "3y": {
+          "final_aud": 14822.27,
+          "return_pct": 48.22,
+          "max_dd_pct": -27.61,
+          "exposure_pct": 47.9,
+          "trades": 61
+        },
+        "1y": {
+          "final_aud": 9286.03,
+          "return_pct": -7.14,
+          "max_dd_pct": -18.36,
+          "exposure_pct": 51.8,
+          "trades": 17
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-22",
+        "return_pct": 48.22,
+        "max_dd_pct": -27.61,
+        "risk_adjusted": 34.41,
+        "exposure_pct": 47.9,
+        "trades": 61
+      }
+    },
+    "st_20_4.0": {
+      "spans": {
+        "10y": {
+          "final_aud": 1570625.23,
+          "return_pct": 15606.25,
+          "max_dd_pct": -61.84,
+          "exposure_pct": 54.7,
+          "trades": 78
+        },
+        "5y": {
+          "final_aud": 14489.4,
+          "return_pct": 44.89,
+          "max_dd_pct": -47.31,
+          "exposure_pct": 52.9,
+          "trades": 46
+        },
+        "3y": {
+          "final_aud": 15173.63,
+          "return_pct": 51.74,
+          "max_dd_pct": -41.1,
+          "exposure_pct": 53.0,
+          "trades": 28
+        },
+        "1y": {
+          "final_aud": 10558.03,
+          "return_pct": 5.58,
+          "max_dd_pct": -17.53,
+          "exposure_pct": 51.8,
+          "trades": 8
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-22",
+        "return_pct": 51.74,
+        "max_dd_pct": -41.1,
+        "risk_adjusted": 31.19,
+        "exposure_pct": 53.0,
+        "trades": 28
+      }
+    },
+    "donchian_100_50": {
+      "spans": {
+        "10y": {
+          "final_aud": 860179.42,
+          "return_pct": 8501.79,
+          "max_dd_pct": -48.63,
+          "exposure_pct": 41.2,
+          "trades": 26
+        },
+        "5y": {
+          "final_aud": 23486.2,
+          "return_pct": 134.86,
+          "max_dd_pct": -31.16,
+          "exposure_pct": 36.1,
+          "trades": 14
+        },
+        "3y": {
+          "final_aud": 15950.12,
+          "return_pct": 59.5,
+          "max_dd_pct": -31.16,
+          "exposure_pct": 40.1,
+          "trades": 10
+        },
+        "1y": {
+          "final_aud": 9740.14,
+          "return_pct": -2.6,
+          "max_dd_pct": -13.14,
+          "exposure_pct": 20.8,
+          "trades": 2
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-22",
+        "return_pct": 59.5,
+        "max_dd_pct": -31.16,
+        "risk_adjusted": 43.92,
+        "exposure_pct": 40.1,
+        "trades": 10
+      }
+    },
+    "momentum_trend_hybrid": {
+      "spans": {
+        "10y": {
+          "final_aud": 121212.48,
+          "return_pct": 1112.12,
+          "max_dd_pct": -65.67,
+          "exposure_pct": 42.2,
+          "trades": 100
+        },
+        "5y": {
+          "final_aud": 20916.81,
+          "return_pct": 109.17,
+          "max_dd_pct": -38.25,
+          "exposure_pct": 41.7,
+          "trades": 46
+        },
+        "3y": {
+          "final_aud": 15009.98,
+          "return_pct": 50.1,
+          "max_dd_pct": -38.25,
+          "exposure_pct": 46.0,
+          "trades": 34
+        },
+        "1y": {
+          "final_aud": 9055.89,
+          "return_pct": -9.44,
+          "max_dd_pct": -9.82,
+          "exposure_pct": 7.9,
+          "trades": 2
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-22",
+        "return_pct": 50.1,
+        "max_dd_pct": -38.25,
+        "risk_adjusted": 30.98,
+        "exposure_pct": 46.0,
+        "trades": 34
+      }
+    },
+    "drawdown_scaled_sizing": {
+      "spans": {
+        "10y": {
+          "final_aud": 250684.26,
+          "return_pct": 2406.84,
+          "max_dd_pct": -55.12,
+          "exposure_pct": 60.3,
+          "trades": 3568
+        },
+        "5y": {
+          "final_aud": 10486.19,
+          "return_pct": 4.86,
+          "max_dd_pct": -50.78,
+          "exposure_pct": 64.3,
+          "trades": 1813
+        },
+        "3y": {
+          "final_aud": 11618.91,
+          "return_pct": 16.19,
+          "max_dd_pct": -50.78,
+          "exposure_pct": 76.8,
+          "trades": 1083
+        },
+        "1y": {
+          "final_aud": 6887.56,
+          "return_pct": -31.12,
+          "max_dd_pct": -36.47,
+          "exposure_pct": 54.5,
+          "trades": 365
+        }
+      },
+      "strict_10y_tail": {
+        "split_date": "2023-12-22",
+        "return_pct": 16.19,
+        "max_dd_pct": -50.78,
+        "risk_adjusted": -9.2,
+        "exposure_pct": 76.8,
+        "trades": 1083
+      }
+    },
+    "buy_hold": {
+      "strict_10y_tail": {
+        "return_pct": 6.29,
+        "max_dd_pct": -65.34,
+        "risk_adjusted": -26.38,
+        "exposure_pct": 100.0
+      }
+    }
+  },
+  "wiring_check": {
+    "sma100_reproduces_campaign_json": true
+  },
+  "rank_diff": {
+    "10y": {
+      "pool_size_new": 38,
+      "pool_size_old": 37,
+      "moves": [
+        {
+          "name": "bollinger_rev_10_2",
+          "old": 35,
+          "new": 36
+        },
+        {
+          "name": "bollinger_rev_20_2",
+          "old": 36,
+          "new": 37
+        },
+        {
+          "name": "bollinger_rev_20_25",
+          "old": 33,
+          "new": 34
+        },
+        {
+          "name": "buy_hold",
+          "old": 7,
+          "new": 8
+        },
+        {
+          "name": "calendar_seasonality",
+          "old": 21,
+          "new": 23
+        },
+        {
+          "name": "combo_filter_x_ddscaling",
+          "old": null,
+          "new": 11,
+          "note": "new to pool"
+        },
+        {
+          "name": "const_mix_25",
+          "old": 28,
+          "new": 29
+        },
+        {
+          "name": "const_mix_50",
+          "old": 24,
+          "new": 26
+        },
+        {
+          "name": "const_mix_75",
+          "old": 12,
+          "new": 15
+        },
+        {
+          "name": "golden_cross_50_200",
+          "old": 27,
+          "new": 28
+        },
+        {
+          "name": "kama_filter_10",
+          "old": 29,
+          "new": 30
+        },
+        {
+          "name": "kama_filter_20",
+          "old": 23,
+          "new": 21
+        },
+        {
+          "name": "rsi_meanrev_14",
+          "old": 30,
+          "new": 31
+        },
+        {
+          "name": "rsi_meanrev_7",
+          "old": 37,
+          "new": 38
+        },
+        {
+          "name": "sma200_filter",
+          "old": 17,
+          "new": 19
+        },
+        {
+          "name": "sma_cross_5_20",
+          "old": 19,
+          "new": 20
+        },
+        {
+          "name": "supertrend_10_2",
+          "old": 20,
+          "new": 22
+        },
+        {
+          "name": "supertrend_10_3",
+          "old": 15,
+          "new": 17
+        },
+        {
+          "name": "trailing_stop_10",
+          "old": 31,
+          "new": 32
+        },
+        {
+          "name": "trailing_stop_20",
+          "old": 32,
+          "new": 33
+        },
+        {
+          "name": "trailing_stop_30",
+          "old": 34,
+          "new": 35
+        },
+        {
+          "name": "tsmom_126",
+          "old": 11,
+          "new": 12
+        },
+        {
+          "name": "tsmom_252",
+          "old": 22,
+          "new": 24
+        },
+        {
+          "name": "vol_target_20_2pct",
+          "old": 26,
+          "new": 27
+        },
+        {
+          "name": "vol_target_20_6pct",
+          "old": 8,
+          "new": 7
+        }
+      ],
+      "top5_new": [
+        "supertrend_20_3",
+        "sma100_filter",
+        "donchian_100_50",
+        "asymmetric_trend_exit",
+        "sma_cross_10_30"
+      ]
+    },
+    "5y": {
+      "pool_size_new": 38,
+      "pool_size_old": 37,
+      "moves": [
+        {
+          "name": "bollinger_rev_10_2",
+          "old": 35,
+          "new": 36
+        },
+        {
+          "name": "bollinger_rev_20_2",
+          "old": 33,
+          "new": 35
+        },
+        {
+          "name": "bollinger_rev_20_25",
+          "old": 30,
+          "new": 31
+        },
+        {
+          "name": "buy_hold",
+          "old": 19,
+          "new": 21
+        },
+        {
+          "name": "combo_filter_x_ddscaling",
+          "old": null,
+          "new": 9,
+          "note": "new to pool"
+        },
+        {
+          "name": "const_mix_25",
+          "old": 17,
+          "new": 18
+        },
+        {
+          "name": "const_mix_50",
+          "old": 15,
+          "new": 16
+        },
+        {
+          "name": "const_mix_75",
+          "old": 16,
+          "new": 17
+        },
+        {
+          "name": "donchian_20_10",
+          "old": 12,
+          "new": 13
+        },
+        {
+          "name": "donchian_55_20",
+          "old": 9,
+          "new": 10
+        },
+        {
+          "name": "drawdown_scaled_sizing",
+          "old": 21,
+          "new": 20
+        },
+        {
+          "name": "golden_cross_50_200",
+          "old": 14,
+          "new": 15
+        },
+        {
+          "name": "kama_filter_10",
+          "old": 37,
+          "new": 38
+        },
+        {
+          "name": "macd_cross_12_26_9",
+          "old": 22,
+          "new": 24
+        },
+        {
+          "name": "momentum_trend_hybrid",
+          "old": 7,
+          "new": 6
+        },
+        {
+          "name": "regime_gated_donchian",
+          "old": 11,
+          "new": 12
+        },
+        {
+          "name": "rsi_meanrev_14",
+          "old": 32,
+          "new": 33
+        },
+        {
+          "name": "rsi_meanrev_7",
+          "old": 36,
+          "new": 37
+        },
+        {
+          "name": "sma200_filter",
+          "old": 6,
+          "new": 7
+        },
+        {
+          "name": "sma_cross_20_60",
+          "old": 10,
+          "new": 11
+        },
+        {
+          "name": "sma_cross_5_20",
+          "old": 31,
+          "new": 32
+        },
+        {
+          "name": "supertrend_10_3",
+          "old": 27,
+          "new": 28
+        },
+        {
+          "name": "supertrend_20_3",
+          "old": 13,
+          "new": 14
+        },
+        {
+          "name": "trailing_stop_10",
+          "old": 25,
+          "new": 27
+        },
+        {
+          "name": "trailing_stop_20",
+          "old": 28,
+          "new": 29
+        },
+        {
+          "name": "trailing_stop_30",
+          "old": 29,
+          "new": 30
+        },
+        {
+          "name": "vol_target_20",
+          "old": 18,
+          "new": 19
+        },
+        {
+          "name": "vol_target_20_2pct",
+          "old": 24,
+          "new": 25
+        },
+        {
+          "name": "vol_target_20_6pct",
+          "old": 20,
+          "new": 22
+        }
+      ],
+      "top5_new": [
+        "asymmetric_trend_exit",
+        "donchian_100_50",
+        "tsmom_252",
+        "sma100_filter",
+        "calendar_seasonality"
+      ]
+    },
+    "3y": {
+      "pool_size_new": 38,
+      "pool_size_old": 37,
+      "moves": [
+        {
+          "name": "bollinger_rev_10_2",
+          "old": 32,
+          "new": 33
+        },
+        {
+          "name": "bollinger_rev_20_2",
+          "old": 35,
+          "new": 36
+        },
+        {
+          "name": "bollinger_rev_20_25",
+          "old": 33,
+          "new": 34
+        },
+        {
+          "name": "buy_hold",
+          "old": 24,
+          "new": 25
+        },
+        {
+          "name": "combo_filter_x_ddscaling",
+          "old": null,
+          "new": 9,
+          "note": "new to pool"
+        },
+        {
+          "name": "const_mix_25",
+          "old": 26,
+          "new": 27
+        },
+        {
+          "name": "const_mix_50",
+          "old": 22,
+          "new": 23
+        },
+        {
+          "name": "const_mix_75",
+          "old": 21,
+          "new": 22
+        },
+        {
+          "name": "donchian_55_20",
+          "old": 10,
+          "new": 11
+        },
+        {
+          "name": "drawdown_scaled_sizing",
+          "old": 18,
+          "new": 19
+        },
+        {
+          "name": "golden_cross_50_200",
+          "old": 29,
+          "new": 30
+        },
+        {
+          "name": "kama_filter_10",
+          "old": 36,
+          "new": 37
+        },
+        {
+          "name": "kama_filter_20",
+          "old": 31,
+          "new": 32
+        },
+        {
+          "name": "macd_cross_12_26_9",
+          "old": 12,
+          "new": 15
+        },
+        {
+          "name": "rsi_meanrev_14",
+          "old": 34,
+          "new": 35
+        },
+        {
+          "name": "rsi_meanrev_7",
+          "old": 37,
+          "new": 38
+        },
+        {
+          "name": "sma200_filter",
+          "old": 16,
+          "new": 17
+        },
+        {
+          "name": "sma_cross_10_30",
+          "old": 20,
+          "new": 21
+        },
+        {
+          "name": "sma_cross_5_20",
+          "old": 17,
+          "new": 18
+        },
+        {
+          "name": "supertrend_10_2",
+          "old": 9,
+          "new": 10
+        },
+        {
+          "name": "supertrend_10_3",
+          "old": 30,
+          "new": 31
+        },
+        {
+          "name": "trailing_stop_10",
+          "old": 28,
+          "new": 29
+        },
+        {
+          "name": "trailing_stop_20",
+          "old": 15,
+          "new": 16
+        },
+        {
+          "name": "tsmom_126",
+          "old": 19,
+          "new": 20
+        },
+        {
+          "name": "tsmom_252",
+          "old": 11,
+          "new": 12
+        },
+        {
+          "name": "vol_target_20",
+          "old": 23,
+          "new": 24
+        },
+        {
+          "name": "vol_target_20_2pct",
+          "old": 27,
+          "new": 28
+        },
+        {
+          "name": "vol_target_20_6pct",
+          "old": 25,
+          "new": 26
+        }
+      ],
+      "top5_new": [
+        "trailing_stop_30",
+        "asymmetric_trend_exit",
+        "donchian_20_10",
+        "sma100_filter",
+        "donchian_100_50"
+      ]
+    },
+    "1y": {
+      "pool_size_new": 38,
+      "pool_size_old": 37,
+      "moves": [
+        {
+          "name": "asymmetric_trend_exit",
+          "old": 4,
+          "new": 5
+        },
+        {
+          "name": "bollinger_rev_20_2",
+          "old": 35,
+          "new": 37
+        },
+        {
+          "name": "bollinger_rev_20_25",
+          "old": 22,
+          "new": 25
+        },
+        {
+          "name": "buy_hold",
+          "old": 33,
+          "new": 34
+        },
+        {
+          "name": "combo_filter_x_ddscaling",
+          "old": null,
+          "new": 4,
+          "note": "new to pool"
+        },
+        {
+          "name": "const_mix_25",
+          "old": 15,
+          "new": 17
+        },
+        {
+          "name": "const_mix_50",
+          "old": 24,
+          "new": 26
+        },
+        {
+          "name": "const_mix_75",
+          "old": 29,
+          "new": 30
+        },
+        {
+          "name": "donchian_100_50",
+          "old": 8,
+          "new": 9
+        },
+        {
+          "name": "donchian_20_10",
+          "old": 7,
+          "new": 8
+        },
+        {
+          "name": "donchian_55_20",
+          "old": 5,
+          "new": 6
+        },
+        {
+          "name": "drawdown_scaled_sizing",
+          "old": 26,
+          "new": 27
+        },
+        {
+          "name": "golden_cross_50_200",
+          "old": 28,
+          "new": 29
+        },
+        {
+          "name": "kama_filter_10",
+          "old": 25,
+          "new": 24
+        },
+        {
+          "name": "kama_filter_20",
+          "old": 19,
+          "new": 22
+        },
+        {
+          "name": "macd_cross_12_26_9",
+          "old": 13,
+          "new": 15
+        },
+        {
+          "name": "regime_gated_donchian",
+          "old": 6,
+          "new": 7
+        },
+        {
+          "name": "rsi_meanrev_14",
+          "old": 31,
+          "new": 33
+        },
+        {
+          "name": "rsi_meanrev_7",
+          "old": 37,
+          "new": 38
+        },
+        {
+          "name": "sma200_filter",
+          "old": 9,
+          "new": 10
+        },
+        {
+          "name": "sma_cross_20_60",
+          "old": 18,
+          "new": 19
+        },
+        {
+          "name": "sma_cross_5_20",
+          "old": 11,
+          "new": 12
+        },
+        {
+          "name": "supertrend_10_3",
+          "old": 12,
+          "new": 13
+        },
+        {
+          "name": "trailing_stop_10",
+          "old": 10,
+          "new": 11
+        },
+        {
+          "name": "trailing_stop_20",
+          "old": 17,
+          "new": 18
+        },
+        {
+          "name": "trailing_stop_30",
+          "old": 27,
+          "new": 28
+        },
+        {
+          "name": "vol_target_20_2pct",
+          "old": 30,
+          "new": 31
+        },
+        {
+          "name": "vol_target_20_6pct",
+          "old": 34,
+          "new": 35
+        }
+      ],
+      "top5_new": [
+        "supertrend_10_2",
+        "supertrend_20_3",
+        "sma100_filter",
+        "combo_filter_x_ddscaling",
+        "asymmetric_trend_exit"
+      ]
+    }
+  },
+  "pool_tail_ranking": [
+    [
+      "sma100_filter",
+      50.56
+    ],
+    [
+      "donchian_100_50",
+      43.92
+    ],
+    [
+      "macd_17_21_12",
+      34.41
+    ],
+    [
+      "st_20_4.0",
+      31.19
+    ],
+    [
+      "momentum_trend_hybrid",
+      30.98
+    ],
+    [
+      "drawdown_scaled_sizing",
+      -9.2
+    ]
+  ],
+  "winner_holds": true
+}
