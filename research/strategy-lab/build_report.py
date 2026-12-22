@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-shot migration: restructure REPORT.md to the concise 12-section layout
+r"""One-shot migration: restructure REPORT.md to the concise 12-section layout
 (owner-approved 2026-12-21; issue #3).
 
 REQUIRES the pre-restructure REPORT.md (2,650 lines @ d891b76). It reads that
@@ -17,6 +17,16 @@ Assertions before any write:
 
 Read-only on results/*.json. Run from anywhere:
   python research/strategy-lab/build_report.py
+
+NOTE (2026-12-22, issue #8): this migration is SPENT — do not rerun.
+The data-gate refresh (d5299ce) updated REPORT.md numbers by hand that
+this script's pre-restructure input (/tmp/REPORT.pre.md) does not
+contain; a rebuild now dies on the pre-tax assertion (campaign_tax.json
+vs stale input tables) and would regress the refreshed results.
+REPORT.md is hand-maintained from d5299ce onward; gain/loss cells use
+coloured KaTeX math ($\color{#2dba4e}+N$ / $\color{#f85149}-N$, %
+escaped as \% — owner-verified rendering on GitHub, issue #8), not the
+old dot/arrow glyphs.
 """
 import json
 import re

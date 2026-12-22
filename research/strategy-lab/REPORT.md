@@ -50,25 +50,25 @@ overall list. The per-window top 10s are in §7.1; the most consistent
 performers are in §4.
 
 Legend:
-- 🟢 ▲ = gain vs the 10,000 start
-- 🔴 ▼ = loss vs the 10,000 start
+- $\color{#2dba4e}+N$ = gain vs the 10,000 start
+- $\color{#f85149}-N$ = loss vs the 10,000 start
 
-The final-value column shows pre-tax / after-tax (realised CGT, §8);
-the return column is pre-tax. Worst fall from peak is always a loss
-figure, so it stays unmarked.
+The sign marks direction vs the 10,000 start. The final-value column
+shows pre-tax / after-tax (realised CGT, §8); the return column is pre-tax.
+Worst fall from peak is always a loss figure, so it stays unmarked.
 
 | # | Strategy | Span | Final value (AUD) | Return | Worst fall from peak | Trades |
 | --- | --- | --- | --- | --- | ---: | ---: |
-| 1 | `buy_hold` *(benchmark)* | 10 years | 🟢 ▲ 574,350 / 🟢 ▲ 310,455 | 🟢 ▲ +5,644% | −82.3% | 1 |
-| 2 | `sma100_filter` | 10 years | 🟢 ▲ 1,082,524 / 🟢 ▲ 222,270 | 🟢 ▲ +10,725% | −66.1% | 114 |
-| 3 | `supertrend_20_3` | 10 years | 🟢 ▲ 1,303,013 / 🟢 ▲ 220,829 | 🟢 ▲ +12,930% | −60.7% | 104 |
-| 4 | `vol_target_20_6pct` | 10 years | 🟢 ▲ 612,227 / 🟢 ▲ 194,101 | 🟢 ▲ +6,022% | −80.8% | 172 |
-| 5 | `donchian_100_50` | 10 years | 🟢 ▲ 860,179 / 🟢 ▲ 176,419 | 🟢 ▲ +8,502% | −48.6% | 26 |
-| 6 | `asymmetric_trend_exit` *(custom — OOS REJECT, §7.3)* | 10 years | 🟢 ▲ 710,742 / 🟢 ▲ 151,193 | 🟢 ▲ +7,007% | −64.6% | 74 |
-| 7 | `sma_cross_10_30` | 10 years | 🟢 ▲ 707,796 / 🟢 ▲ 142,306 | 🟢 ▲ +6,978% | −57.8% | 128 |
-| 8 | `donchian_55_20` | 10 years | 🟢 ▲ 689,207 / 🟢 ▲ 136,779 | 🟢 ▲ +6,792% | −55.1% | 66 |
-| 9 | `vol_target_20` | 10 years | 🟢 ▲ 439,923 / 🟢 ▲ 115,558 | 🟢 ▲ +4,299% | −75.0% | 781 |
-| 10 | `sma_cross_20_60` | 10 years | 🟢 ▲ 362,357 / 🟢 ▲ 97,407 | 🟢 ▲ +3,524% | −67.2% | 70 |
+| 1 | `buy_hold` *(benchmark)* | 10 years | $\color{#2dba4e}+574,350$ / $\color{#2dba4e}+310,455$ | $\color{#2dba4e}+5,644\%$ | −82.3% | 1 |
+| 2 | `sma100_filter` | 10 years | $\color{#2dba4e}+1,082,524$ / $\color{#2dba4e}+222,270$ | $\color{#2dba4e}+10,725\%$ | −66.1% | 114 |
+| 3 | `supertrend_20_3` | 10 years | $\color{#2dba4e}+1,303,013$ / $\color{#2dba4e}+220,829$ | $\color{#2dba4e}+12,930\%$ | −60.7% | 104 |
+| 4 | `vol_target_20_6pct` | 10 years | $\color{#2dba4e}+612,227$ / $\color{#2dba4e}+194,101$ | $\color{#2dba4e}+6,022\%$ | −80.8% | 172 |
+| 5 | `donchian_100_50` | 10 years | $\color{#2dba4e}+860,179$ / $\color{#2dba4e}+176,419$ | $\color{#2dba4e}+8,502\%$ | −48.6% | 26 |
+| 6 | `asymmetric_trend_exit` *(custom — OOS REJECT, §7.3)* | 10 years | $\color{#2dba4e}+710,742$ / $\color{#2dba4e}+151,193$ | $\color{#2dba4e}+7,007\%$ | −64.6% | 74 |
+| 7 | `sma_cross_10_30` | 10 years | $\color{#2dba4e}+707,796$ / $\color{#2dba4e}+142,306$ | $\color{#2dba4e}+6,978\%$ | −57.8% | 128 |
+| 8 | `donchian_55_20` | 10 years | $\color{#2dba4e}+689,207$ / $\color{#2dba4e}+136,779$ | $\color{#2dba4e}+6,792\%$ | −55.1% | 66 |
+| 9 | `vol_target_20` | 10 years | $\color{#2dba4e}+439,923$ / $\color{#2dba4e}+115,558$ | $\color{#2dba4e}+4,299\%$ | −75.0% | 781 |
+| 10 | `sma_cross_20_60` | 10 years | $\color{#2dba4e}+362,357$ / $\color{#2dba4e}+97,407$ | $\color{#2dba4e}+3,524\%$ | −67.2% | 70 |
 
 Buy & hold's other ranks: #22 of 38 over 5 years, #26 over 3 years,
 #35 over 1 year. It only reaches an overall top 10 through the
@@ -90,10 +90,10 @@ Best strategy per span (final AUD from 10,000 start) vs buy & hold:
 
 | Span | Window | Winner | Final AUD | Return | Max DD | Buy & hold | B&H return | B&H max DD |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10y | 2016-12-22 → 2026-12-22 | `supertrend_20_3` | 🟢 ▲  1,303,013 | 🟢 ▲ +12930.1% | −60.7% | 🟢 ▲  574,350 | 🟢 ▲ +5643.5% | −82.3% |
-| 5y | 2021-12-22 → 2026-12-22 | `asymmetric_trend_exit`† | 🟢 ▲  27,191 | 🟢 ▲ +171.9% | −28.4% | 🟢 ▲  10,201 | 🟢 ▲ +2.0% | −66.0% |
-| 3y | 2023-12-22 → 2026-12-22 | `trailing_stop_30`* | 🟢 ▲  20,171 | 🟢 ▲ +101.7% | −30.4% | 🟢 ▲  10,629 | 🟢 ▲ +6.3% | −65.3% |
-| 1y | 2025-12-22 → 2026-12-22 | `supertrend_10_2` | 🟢 ▲  10,873 | 🟢 ▲ +8.7% | −12.8% | 🔴 ▼  5,175 | 🔴 ▼ **−48.2%** | −55.0% |
+| 10y | 2016-12-22 → 2026-12-22 | `supertrend_20_3` | $\color{#2dba4e}+1,303,013$ | $\color{#2dba4e}+12930.1\%$ | −60.7% | $\color{#2dba4e}+574,350$ | $\color{#2dba4e}+5643.5\%$ | −82.3% |
+| 5y | 2021-12-22 → 2026-12-22 | `asymmetric_trend_exit`† | $\color{#2dba4e}+27,191$ | $\color{#2dba4e}+171.9\%$ | −28.4% | $\color{#2dba4e}+10,201$ | $\color{#2dba4e}+2.0\%$ | −66.0% |
+| 3y | 2023-12-22 → 2026-12-22 | `trailing_stop_30`* | $\color{#2dba4e}+20,171$ | $\color{#2dba4e}+101.7\%$ | −30.4% | $\color{#2dba4e}+10,629$ | $\color{#2dba4e}+6.3\%$ | −65.3% |
+| 1y | 2025-12-22 → 2026-12-22 | `supertrend_10_2` | $\color{#2dba4e}+10,873$ | $\color{#2dba4e}+8.7\%$ | −12.8% | $\color{#f85149}-5,175$ | **$\color{#f85149}-48.2\%$** | −55.0% |
 
 \* `trailing_stop_30` made only **2 trades** in the 3y span, and its
 result depends on the window state. Treat its 3y win as low-evidence
@@ -392,63 +392,63 @@ Supporting tables, carried over verbatim. Selection-bias note: the study scored 
 
 ### 7.1 Per-span top 10 (campaign #6, 38-entry pool)
 
-Ordered by after-tax gain (realised CGT, §8); membership = pre-tax top 10; each final value marked 🟢 ▲ / 🔴 ▼ vs the 10,000 start.
+Ordered by after-tax gain (realised CGT, §8); membership = pre-tax top 10; each final value marked $\color{#2dba4e}+N$ / $\color{#f85149}-N$ vs the 10,000 start.
 
 | # | Strategy | Final AUD | Return | Max DD | Exposure | Trades | Fees |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | **buy_hold** *(benchmark)* | 🟢 ▲  574,350 / 🟢 ▲ 310,455 | 🟢 ▲ +5,644% | −82.3% | 100.0% | 1 | 50 |
-| 2 | sma100_filter | 🟢 ▲  1,082,524 / 🟢 ▲ 222,270 | 🟢 ▲ +10,725% | −66.1% | 54.4% | 114 | 260,869 |
-| 3 | supertrend_20_3 | 🟢 ▲  1,303,013 / 🟢 ▲ 220,829 | 🟢 ▲ +12,930% | −60.7% | 53.6% | 104 | 350,303 |
-| 4 | vol_target_20_6pct | 🟢 ▲  612,227 / 🟢 ▲ 194,101 | 🟢 ▲ +6,022% | −80.8% | 98.6% | 172 | 3,036 |
-| 5 | donchian_100_50 | 🟢 ▲  860,179 / 🟢 ▲ 176,419 | 🟢 ▲ +8,502% | −48.6% | 41.2% | 26 | 59,781 |
-| 6 | asymmetric_trend_exit *(custom — OOS REJECT, §7.3)* | 🟢 ▲  710,742 / 🟢 ▲ 151,193 | 🟢 ▲ +7,007% | −64.6% | 51.4% | 74 | 98,145 |
-| 7 | sma_cross_10_30 | 🟢 ▲  707,796 / 🟢 ▲ 142,306 | 🟢 ▲ +6,978% | −57.8% | 53.1% | 128 | 313,608 |
-| 8 | donchian_55_20 | 🟢 ▲  689,207 / 🟢 ▲ 136,779 | 🟢 ▲ +6,792% | −55.1% | 36.6% | 66 | 127,300 |
-| 9 | vol_target_20 | 🟢 ▲  439,923 / 🟢 ▲ 115,558 | 🟢 ▲ +4,299% | −75.0% | 95.1% | 781 | 15,382 |
-| 10 | sma_cross_20_60 | 🟢 ▲  362,357 / 🟢 ▲ 97,407 | 🟢 ▲ +3,524% | −67.2% | 52.8% | 70 | 67,651 |
-| — | *buy & hold — #8 of 38 (benchmark)* | *🟢 ▲  574,350 / 🟢 ▲ 310,455* | *🟢 ▲ +5,644%* | *−82.3%* | *100.0%* | *1* | *50* |
+| 1 | **buy_hold** *(benchmark)* | $\color{#2dba4e}+574,350$ / $\color{#2dba4e}+310,455$ | $\color{#2dba4e}+5,644\%$ | −82.3% | 100.0% | 1 | 50 |
+| 2 | sma100_filter | $\color{#2dba4e}+1,082,524$ / $\color{#2dba4e}+222,270$ | $\color{#2dba4e}+10,725\%$ | −66.1% | 54.4% | 114 | 260,869 |
+| 3 | supertrend_20_3 | $\color{#2dba4e}+1,303,013$ / $\color{#2dba4e}+220,829$ | $\color{#2dba4e}+12,930\%$ | −60.7% | 53.6% | 104 | 350,303 |
+| 4 | vol_target_20_6pct | $\color{#2dba4e}+612,227$ / $\color{#2dba4e}+194,101$ | $\color{#2dba4e}+6,022\%$ | −80.8% | 98.6% | 172 | 3,036 |
+| 5 | donchian_100_50 | $\color{#2dba4e}+860,179$ / $\color{#2dba4e}+176,419$ | $\color{#2dba4e}+8,502\%$ | −48.6% | 41.2% | 26 | 59,781 |
+| 6 | asymmetric_trend_exit *(custom — OOS REJECT, §7.3)* | $\color{#2dba4e}+710,742$ / $\color{#2dba4e}+151,193$ | $\color{#2dba4e}+7,007\%$ | −64.6% | 51.4% | 74 | 98,145 |
+| 7 | sma_cross_10_30 | $\color{#2dba4e}+707,796$ / $\color{#2dba4e}+142,306$ | $\color{#2dba4e}+6,978\%$ | −57.8% | 53.1% | 128 | 313,608 |
+| 8 | donchian_55_20 | $\color{#2dba4e}+689,207$ / $\color{#2dba4e}+136,779$ | $\color{#2dba4e}+6,792\%$ | −55.1% | 36.6% | 66 | 127,300 |
+| 9 | vol_target_20 | $\color{#2dba4e}+439,923$ / $\color{#2dba4e}+115,558$ | $\color{#2dba4e}+4,299\%$ | −75.0% | 95.1% | 781 | 15,382 |
+| 10 | sma_cross_20_60 | $\color{#2dba4e}+362,357$ / $\color{#2dba4e}+97,407$ | $\color{#2dba4e}+3,524\%$ | −67.2% | 52.8% | 70 | 67,651 |
+| — | *buy & hold — #8 of 38 (benchmark)* | *$\color{#2dba4e}+574,350$ / $\color{#2dba4e}+310,455$* | *$\color{#2dba4e}+5,644\%$* | *−82.3%* | *100.0%* | *1* | *50* |
 
 | # | Strategy | Final AUD | Return | Max DD | Trades |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | asymmetric_trend_exit *(custom — OOS REJECT, §7.3)* | 🟢 ▲  27,191 / 🟢 ▲ 18,053 | 🟢 ▲ +171.9% | −28.4% | 36 |
-| 2 | tsmom_252 | 🟢 ▲  23,324 / 🟢 ▲ 16,035 | 🟢 ▲ +133.2% | −52.8% | 28 |
-| 3 | sma100_filter | 🟢 ▲  22,038 / 🟢 ▲ 15,913 | 🟢 ▲ +120.4% | −38.2% | 60 |
-| 4 | sma200_filter | 🟢 ▲  20,718 / 🟢 ▲ 15,761 | 🟢 ▲ +107.2% | −41.5% | 40 |
-| 5 | calendar_seasonality *(custom — OOS REJECT, §7.3)* | 🟢 ▲  21,967 / 🟢 ▲ 15,701 | 🟢 ▲ +119.7% | −51.4% | 803 |
-| 6 | donchian_100_50 | 🟢 ▲  23,486 / 🟢 ▲ 15,147 | 🟢 ▲ +134.9% | −31.2% | 14 |
-| 7 | momentum_trend_hybrid *(custom — KEEP, §7.3)* | 🟢 ▲  20,917 / 🟢 ▲ 14,736 | 🟢 ▲ +109.2% | −38.2% | 46 |
-| 8 | tsmom_126 | 🟢 ▲  19,044 / 🟢 ▲ 13,382 | 🟢 ▲ +90.4% | −49.4% | 52 |
-| 9 | combo_filter_x_ddscaling *(custom — REJECT, §7.3)* | 🟢 ▲  16,814 / 🟢 ▲ 13,086 | 🟢 ▲ +68.1% | −37.0% | 924 |
-| 10 | donchian_55_20 | 🟢 ▲  14,744 / 🟢 ▲ 11,210 | 🟢 ▲ +47.4% | −42.2% | 38 |
-| — | *buy & hold — #22 of 38 (benchmark)* | *🟢 ▲  10,201 / 🟢 ▲ 10,130* | *🟢 ▲ +2.0%* | *−66.0%* | *1* |
+| 1 | asymmetric_trend_exit *(custom — OOS REJECT, §7.3)* | $\color{#2dba4e}+27,191$ / $\color{#2dba4e}+18,053$ | $\color{#2dba4e}+171.9\%$ | −28.4% | 36 |
+| 2 | tsmom_252 | $\color{#2dba4e}+23,324$ / $\color{#2dba4e}+16,035$ | $\color{#2dba4e}+133.2\%$ | −52.8% | 28 |
+| 3 | sma100_filter | $\color{#2dba4e}+22,038$ / $\color{#2dba4e}+15,913$ | $\color{#2dba4e}+120.4\%$ | −38.2% | 60 |
+| 4 | sma200_filter | $\color{#2dba4e}+20,718$ / $\color{#2dba4e}+15,761$ | $\color{#2dba4e}+107.2\%$ | −41.5% | 40 |
+| 5 | calendar_seasonality *(custom — OOS REJECT, §7.3)* | $\color{#2dba4e}+21,967$ / $\color{#2dba4e}+15,701$ | $\color{#2dba4e}+119.7\%$ | −51.4% | 803 |
+| 6 | donchian_100_50 | $\color{#2dba4e}+23,486$ / $\color{#2dba4e}+15,147$ | $\color{#2dba4e}+134.9\%$ | −31.2% | 14 |
+| 7 | momentum_trend_hybrid *(custom — KEEP, §7.3)* | $\color{#2dba4e}+20,917$ / $\color{#2dba4e}+14,736$ | $\color{#2dba4e}+109.2\%$ | −38.2% | 46 |
+| 8 | tsmom_126 | $\color{#2dba4e}+19,044$ / $\color{#2dba4e}+13,382$ | $\color{#2dba4e}+90.4\%$ | −49.4% | 52 |
+| 9 | combo_filter_x_ddscaling *(custom — REJECT, §7.3)* | $\color{#2dba4e}+16,814$ / $\color{#2dba4e}+13,086$ | $\color{#2dba4e}+68.1\%$ | −37.0% | 924 |
+| 10 | donchian_55_20 | $\color{#2dba4e}+14,744$ / $\color{#2dba4e}+11,210$ | $\color{#2dba4e}+47.4\%$ | −42.2% | 38 |
+| — | *buy & hold — #22 of 38 (benchmark)* | *$\color{#2dba4e}+10,201$ / $\color{#2dba4e}+10,130$* | *$\color{#2dba4e}+2.0\%$* | *−66.0%* | *1* |
 
 | # | Strategy | Final AUD | Return | Max DD | Trades |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | trailing_stop_30 | 🟢 ▲  20,171 / 🟢 ▲ 15,391 | 🟢 ▲ +101.7% | −30.4% | 2 |
-| 2 | asymmetric_trend_exit *(custom — OOS REJECT, §7.3)* | 🟢 ▲  19,943 / 🟢 ▲ 14,878 | 🟢 ▲ +99.4% | −28.4% | 22 |
-| 3 | sma100_filter | 🟢 ▲  16,969 / 🟢 ▲ 13,561 | 🟢 ▲ +69.7% | −38.2% | 38 |
-| 4 | donchian_20_10 | 🟢 ▲  17,614 / 🟢 ▲ 13,187 | 🟢 ▲ +76.1% | −30.9% | 42 |
-| 5 | combo_filter_x_ddscaling *(custom — REJECT, §7.3)* | 🟢 ▲  14,840 / 🟢 ▲ 12,175 | 🟢 ▲ +48.4% | −37.0% | 600 |
-| 6 | supertrend_20_3 | 🟢 ▲  15,086 / 🟢 ▲ 12,022 | 🟢 ▲ +50.9% | −42.0% | 34 |
-| 7 | donchian_100_50 | 🟢 ▲  15,950 / 🟢 ▲ 12,012 | 🟢 ▲ +59.5% | −31.2% | 10 |
-| 8 | momentum_trend_hybrid *(custom — KEEP, §7.3)* | 🟢 ▲  15,010 / 🟢 ▲ 11,995 | 🟢 ▲ +50.1% | −38.2% | 34 |
-| 9 | supertrend_10_2 | 🟢 ▲  14,286 / 🟢 ▲ 11,854 | 🟢 ▲ +42.9% | −48.7% | 64 |
-| 10 | regime_gated_donchian *(custom — OOS REJECT, §7.3)* | 🟢 ▲  15,424 / 🟢 ▲ 11,555 | 🟢 ▲ +54.2% | −38.6% | 22 |
-| — | *buy & hold — #26 of 38 (benchmark)* | *🟢 ▲  10,629 / 🟢 ▲ 10,358* | *🟢 ▲ +6.3%* | *−65.3%* | *1* |
+| 1 | trailing_stop_30 | $\color{#2dba4e}+20,171$ / $\color{#2dba4e}+15,391$ | $\color{#2dba4e}+101.7\%$ | −30.4% | 2 |
+| 2 | asymmetric_trend_exit *(custom — OOS REJECT, §7.3)* | $\color{#2dba4e}+19,943$ / $\color{#2dba4e}+14,878$ | $\color{#2dba4e}+99.4\%$ | −28.4% | 22 |
+| 3 | sma100_filter | $\color{#2dba4e}+16,969$ / $\color{#2dba4e}+13,561$ | $\color{#2dba4e}+69.7\%$ | −38.2% | 38 |
+| 4 | donchian_20_10 | $\color{#2dba4e}+17,614$ / $\color{#2dba4e}+13,187$ | $\color{#2dba4e}+76.1\%$ | −30.9% | 42 |
+| 5 | combo_filter_x_ddscaling *(custom — REJECT, §7.3)* | $\color{#2dba4e}+14,840$ / $\color{#2dba4e}+12,175$ | $\color{#2dba4e}+48.4\%$ | −37.0% | 600 |
+| 6 | supertrend_20_3 | $\color{#2dba4e}+15,086$ / $\color{#2dba4e}+12,022$ | $\color{#2dba4e}+50.9\%$ | −42.0% | 34 |
+| 7 | donchian_100_50 | $\color{#2dba4e}+15,950$ / $\color{#2dba4e}+12,012$ | $\color{#2dba4e}+59.5\%$ | −31.2% | 10 |
+| 8 | momentum_trend_hybrid *(custom — KEEP, §7.3)* | $\color{#2dba4e}+15,010$ / $\color{#2dba4e}+11,995$ | $\color{#2dba4e}+50.1\%$ | −38.2% | 34 |
+| 9 | supertrend_10_2 | $\color{#2dba4e}+14,286$ / $\color{#2dba4e}+11,854$ | $\color{#2dba4e}+42.9\%$ | −48.7% | 64 |
+| 10 | regime_gated_donchian *(custom — OOS REJECT, §7.3)* | $\color{#2dba4e}+15,424$ / $\color{#2dba4e}+11,555$ | $\color{#2dba4e}+54.2\%$ | −38.6% | 22 |
+| — | *buy & hold — #26 of 38 (benchmark)* | *$\color{#2dba4e}+10,629$ / $\color{#2dba4e}+10,358$* | *$\color{#2dba4e}+6.3\%$* | *−65.3%* | *1* |
 
 | # | Strategy | Final AUD | Return | Max DD | Trades |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | supertrend_10_2 | 🟢 ▲  10,873 / 🟢 ▲ 10,463 | 🟢 ▲ +8.7% | −12.8% | 18 |
-| 2 | supertrend_20_3 | 🟢 ▲  10,281 / 🟢 ▲ 10,149 | 🟢 ▲ +2.8% | −17.5% | 10 |
-| 3 | sma100_filter | 🟢 ▲  10,238 / 🟢 ▲ 10,126 | 🟢 ▲ +2.4% | −13.1% | 6 |
-| 4 | combo_filter_x_ddscaling *(custom — REJECT, §7.3)* | 🟢 ▲  10,024 / 🟢 ▲ 10,013 | 🟢 ▲ +0.2% | −8.5% | 122 |
-| 5 | asymmetric_trend_exit *(custom — OOS REJECT, §7.3)* | 🔴 ▼  9,997 / 🔴 ▼ 9,997 | 🔴 ▼ −0.0% | −13.1% | 6 |
-| 6 | regime_gated_donchian *(custom — OOS REJECT, §7.3)* | 🔴 ▼  9,857 / 🔴 ▼ 9,857 | 🔴 ▼ −1.4% | −13.8% | 8 |
-| 7 | donchian_55_20 | 🔴 ▼  9,857 / 🔴 ▼ 9,857 | 🔴 ▼ −1.4% | −13.8% | 8 |
-| 8 | donchian_20_10 | 🔴 ▼  9,769 / 🔴 ▼ 9,769 | 🔴 ▼ −2.3% | −17.9% | 14 |
-| 9 | donchian_100_50 | 🔴 ▼  9,740 / 🔴 ▼ 9,740 | 🔴 ▼ −2.6% | −13.1% | 2 |
-| 10 | sma200_filter | 🔴 ▼  9,727 / 🔴 ▼ 9,727 | 🔴 ▼ −2.7% | −19.4% | 2 |
-| — | *buy & hold — #35 of 38 (benchmark)* | *🔴 ▼  5,175 / 🔴 ▼ 5,175* | *🔴 ▼ −48.2%* | *−55.0%* | *1* |
+| 1 | supertrend_10_2 | $\color{#2dba4e}+10,873$ / $\color{#2dba4e}+10,463$ | $\color{#2dba4e}+8.7\%$ | −12.8% | 18 |
+| 2 | supertrend_20_3 | $\color{#2dba4e}+10,281$ / $\color{#2dba4e}+10,149$ | $\color{#2dba4e}+2.8\%$ | −17.5% | 10 |
+| 3 | sma100_filter | $\color{#2dba4e}+10,238$ / $\color{#2dba4e}+10,126$ | $\color{#2dba4e}+2.4\%$ | −13.1% | 6 |
+| 4 | combo_filter_x_ddscaling *(custom — REJECT, §7.3)* | $\color{#2dba4e}+10,024$ / $\color{#2dba4e}+10,013$ | $\color{#2dba4e}+0.2\%$ | −8.5% | 122 |
+| 5 | asymmetric_trend_exit *(custom — OOS REJECT, §7.3)* | $\color{#f85149}-9,997$ / $\color{#f85149}-9,997$ | $\color{#f85149}-0.0\%$ | −13.1% | 6 |
+| 6 | regime_gated_donchian *(custom — OOS REJECT, §7.3)* | $\color{#f85149}-9,857$ / $\color{#f85149}-9,857$ | $\color{#f85149}-1.4\%$ | −13.8% | 8 |
+| 7 | donchian_55_20 | $\color{#f85149}-9,857$ / $\color{#f85149}-9,857$ | $\color{#f85149}-1.4\%$ | −13.8% | 8 |
+| 8 | donchian_20_10 | $\color{#f85149}-9,769$ / $\color{#f85149}-9,769$ | $\color{#f85149}-2.3\%$ | −17.9% | 14 |
+| 9 | donchian_100_50 | $\color{#f85149}-9,740$ / $\color{#f85149}-9,740$ | $\color{#f85149}-2.6\%$ | −13.1% | 2 |
+| 10 | sma200_filter | $\color{#f85149}-9,727$ / $\color{#f85149}-9,727$ | $\color{#f85149}-2.7\%$ | −19.4% | 2 |
+| — | *buy & hold — #35 of 38 (benchmark)* | *$\color{#f85149}-5,175$ / $\color{#f85149}-5,175$* | *$\color{#f85149}-48.2\%$* | *−55.0%* | *1* |
 
 ### 7.2 Systematic sweep (226 configs × 12 families; `sweep.py`, commit `21cfae6`)
 
